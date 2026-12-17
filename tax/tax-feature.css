@@ -1,0 +1,20 @@
+.tax-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .7fr);
+  gap: 28px;
+  margin-top: 20px;
+  padding: clamp(24px, 4vw, 40px);
+  background: #102a43;
+  color: #fff;
+  border-radius: 16px;
+}
+.tax-feature h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; margin: 12px 0; max-width: 22ch; }
+.tax-feature p { line-height: 1.6; max-width: 65ch; }
+.tax-feature-kicker { color: #a9d8fa; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; font-size: .75rem; }
+.tax-feature .sl-btn { background: #fff; color: #102a43; margin-top: 8px; }
+.tax-feature-note { font-size: .88rem; line-height: 1.5; }
+.tax-feature .tax-feature-note { color: #dceaf5; margin-bottom: 0; }
+.tax-feature-steps { display: grid; align-content: center; gap: 10px; }
+.tax-feature-steps span { display: block; padding: 14px; border: 1px solid #7595ac; border-radius: 8px; font-weight: 600; }
+.tax-feature-steps b { color: #a9d8fa; margin-right: 12px; }
+@media (max-width: 700px) { .tax-feature { grid-template-columns: 1fr; } .tax-feature-steps { grid-template-columns: repeat(2, 1fr); } }

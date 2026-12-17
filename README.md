@@ -14,13 +14,16 @@ Power Platform integration points are wired through:
 - `assets/js/site-config.js`
 - `assets/js/powerplatform-subscriptions.js`
 
-Set your Power Automate HTTP trigger URLs in `assets/js/site-config.js`:
+Subscriptions are currently unavailable: the earlier HTTP flow acknowledged requests without saving them. The public configuration intentionally has no endpoints; a working, policy-approved service must be deployed and verified before enabling signup, preferences, unsubscribe, or email delivery.
+
+The frontend supports these configuration fields:
 
 - `subscribeFlowUrl`
 - `preferencesFlowUrl`
 - `unsubscribeFlowUrl`
 
 Use `enableEmailFallback: false` (default) to keep subscription online-only and prevent mail app popups.
+Do not put signed Power Automate callback URLs or other secrets in this public repository or browser-delivered configuration. A public subscription service needs a policy-approved server-side integration, address verification, secure preference links, abuse protection, and tested delivery and unsubscribe handling.
 
 Expected JSON payload from website forms:
 

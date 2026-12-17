@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A practical tax document processing workflow using Microsoft Azure Document Intelligence, with review controls and a proposed architecture.">
+  <title>Tax document intake, explained | Satish Paul Brief</title>
+  <script>
+    (() => {
+      const param = new URLSearchParams(window.location.search).get("scoutTheme");
+      const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --cp-bg: #f7f4ef;
+      --cp-bg-elevated: #fcfbf8;
+      --cp-surface: #ffffff;
+      --cp-surface-soft: #f5f5f5;
+      --cp-border: #dedede;
+      --cp-border-strong: #919191;
+      --cp-text: #242424;
+      --cp-text-muted: #5c5c5c;
+      --cp-text-soft: #6f6f6f;
+      --cp-accent: #b11f4b;
+      --cp-accent-hover: #9a1a41;
+      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent-fg: #ffffff;
+      --cp-success: #16a34a;
+      --cp-danger: #dc2626;
+      --cp-warning: #f59e0b;
+      --cp-link: #0078d4;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+      --cp-overlay: rgba(255, 255, 255, 0.8);
+      --cp-panel: rgba(255, 255, 255, 0.86);
+      --cp-panel-strong: rgba(255, 255, 255, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.55);
+      --cp-highlight: rgba(177, 31, 75, 0.12);
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --cp-bg: #3d3b3a;
+      --cp-bg-elevated: #343231;
+      --cp-surface: #292929;
+      --cp-surface-soft: #2e2e2e;
+      --cp-border: #474747;
+      --cp-border-strong: #5f5f5f;
+      --cp-text: #dedede;
+      --cp-text-muted: #919191;
+      --cp-text-soft: #b0b0b0;
+      --cp-accent: #fd8ea1;
+      --cp-accent-hover: #fb7b91;
+      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent-fg: #1a1a1a;
+      --cp-success: #4ade80;
+      --cp-danger: #f87171;
+      --cp-warning: #fbbf24;
+      --cp-link: #4da6ff;
+      --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+      --cp-overlay: rgba(41, 41, 41, 0.88);
+      --cp-panel: rgba(41, 41, 41, 0.72);
+      --cp-panel-strong: rgba(41, 41, 41, 0.96);
+      --cp-sheen: rgba(255, 255, 255, 0.04);
+      --cp-highlight: rgba(253, 142, 161, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cp-bg); color: var(--cp-text); font: 1rem/1.65 "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; }
+    a { color: var(--cp-link); text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: auto; padding: 0 24px; }
+    .top { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--cp-border); font-size: .9rem; }
+    .top strong { color: var(--cp-text); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); gap: 48px; align-items: center; padding: 70px 0 62px; }
+    .eyebrow { color: var(--cp-accent); text-transform: uppercase; font-size: .76rem; font-weight: 750; letter-spacing: .13em; }
+    h1 { font-size: clamp(2.5rem, 5vw, 4.7rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 15ch; }
+    h2 { font-size: clamp(1.6rem, 2.8vw, 2.45rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 18px; }
+    h3 { line-height: 1.3; }
+    .lead { font-size: 1.17rem; max-width: 60ch; color: var(--cp-text-muted); }
+    .meta { font-size: .86rem; color: var(--cp-text-muted); }
+    .cover { border: 1px solid var(--cp-border); background: var(--cp-surface); border-radius: 16px; padding: 28px; }
+    .cover-head { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: var(--cp-text-muted); border-bottom: 1px solid var(--cp-border); padding-bottom: 16px; }
+    .cover h2 { font-size: 1.4rem; margin: 24px 0 4px; }
+    .cover p { margin: 0; }
+    .fake-lines { display: grid; gap: 12px; margin: 28px 0; }
+    .fake-lines span { display: block; height: 9px; border-radius: 9px; background: var(--cp-border); }
+    .fake-lines span:nth-child(2) { width: 78%; }
+    .fake-lines span:nth-child(3) { width: 90%; }
+    .cover-footer { background: var(--cp-accent-soft); color: var(--cp-text); padding: 15px; border-radius: 10px; font-size: .88rem; }
+    .jump { display: flex; flex-wrap: wrap; gap: 10px 24px; border-block: 1px solid var(--cp-border); padding: 16px 0; font-size: .9rem; }
+    .main { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 64px; padding: 20px 0 80px; }
+    .content { min-width: 0; }
+    section { scroll-margin-top: 20px; }
+    .content > section { padding-top: 58px; }
+    .content p, .content li { max-width: 74ch; }
+    .content li + li { margin-top: 10px; }
+    .callout { padding: 20px 24px; border-left: 4px solid var(--cp-accent); background: var(--cp-accent-soft); margin: 25px 0; }
+    .callout p { margin: 0; }
+    .steps { display: grid; gap: 0; border-top: 1px solid var(--cp-border); }
+    .step { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--cp-border); }
+    .step b { font-size: 1.3rem; color: var(--cp-accent); }
+    .step h3, .step p { margin: 0 0 6px; }
+    .architecture { border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); padding: 24px; }
+    .architecture svg { width: 100%; height: auto; display: block; }
+    .architecture figcaption { color: var(--cp-text-muted); font-size: .86rem; margin-top: 14px; }
+    svg text { fill: var(--cp-text); font-family: "Segoe UI", Aptos, sans-serif; }
+    svg rect { fill: var(--cp-surface-soft); stroke: var(--cp-border-strong); }
+    svg path { stroke: var(--cp-accent); fill: none; stroke-width: 3; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: .93rem; }
+    th, td { padding: 13px 10px; border-bottom: 1px solid var(--cp-border); text-align: left; vertical-align: top; }
+    th { color: var(--cp-text-muted); }
+    .aside { padding-top: 58px; }
+    .aside-inner { border-top: 3px solid var(--cp-accent); padding-top: 18px; }
+    .aside h2 { font-size: 1rem; }
+    .aside p { font-size: .92rem; color: var(--cp-text-muted); }
+    .sources li { overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--cp-border); padding: 24px 0 40px; font-size: .85rem; color: var(--cp-text-muted); }
+    @media (max-width: 800px) { .hero, .main { grid-template-columns: 1fr; gap: 24px; } .hero { padding: 45px 0; } .main { padding-top: 0; } .aside { padding-top: 0; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a href="../">← Tax edition</a>
+      <strong>Satish Paul Brief / Field guide</strong>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Tax technology · Document intake</div>
+          <h1>From tax forms to a review-ready workpaper</h1>
+          <p class="lead">A practical guide to using Microsoft Document Intelligence to extract information from US tax documents—and keeping a tax professional in control of the outcome.</p>
+          <p class="meta">Published December 17, 2026 · 10-minute read · US tax forms</p>
+        </div>
+        <div class="cover" role="img" aria-label="Illustration of a sample tax document passing into a human review queue">
+          <div class="cover-head"><span>EXAMPLE DOCUMENT</span><span>REVIEW QUEUE</span></div>
+          <h2>1099-NEC</h2>
+          <p class="meta">Illustrative, synthetic information</p>
+          <div class="fake-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="cover-footer"><strong>Extract → compare → review</strong><br>Nothing is filed without a professional's approval.</div>
+        </div>
+      </div>
+      <nav class="jump" aria-label="On this page">
+        <a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
+      </nav>
+      <div class="main">
+        <div class="content">
+          <section id="problem">
+            <div class="eyebrow">01 / The opportunity</div>
+            <h2>A familiar bottleneck, not an autonomous tax return</h2>
+            <p>A tax team may receive many forms in different formats, then manually find the relevant numbers, enter them into a workpaper, and ask for missing or inconsistent information. Each handoff creates another opportunity for a misplaced document or a transcription error.</p>
+            <p>Microsoft's <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/tax-document?view=doc-intel-4.0.0">Document Intelligence US tax models</a> extract fields from supported forms and return structured data. The v4.0 unified US tax model identifies supported W-2, 1098, 1040, and 1099 forms; Microsoft also lists specialized models such as <code>prebuilt-tax.us.1099NEC</code>. Support varies by model and version, and the documentation describes certain English-language forms—not every jurisdiction or tax document.</p>
+            <p><strong>Why it matters to a professional-services firm:</strong> extraction can take repetitive keying out of the first pass, giving preparers a structured queue for their judgment. The opportunity is better traceability and less manual re-entry—not a guarantee of savings or tax accuracy.</p>
+            <div class="callout"><p><strong>Scope:</strong> This is a proposed design and an illustrative example, not a deployed Diamond tenant demo. It does not prepare or file a return, determine tax treatment, or replace professional review.</p></div>
+          </section>
+          <section id="workflow">
+            <div class="eyebrow">02 / A day in the workflow</div>
+            <h2>One form, four deliberate handoffs</h2>
+            <p>Imagine a preparer receiving a synthetic 1099-NEC for an engagement. A fictional form reports nonemployee compensation of <strong>$8,740</strong>. The following flow shows a possible design, not an observed production result.</p>
+            <div class="steps">
+              <div class="step"><b>01</b><div><h3>Receive and register</h3><p>Place the document in an access-controlled engagement folder. Record its engagement, tax year, original filename, and receipt time; route unknown or duplicate documents to a person rather than silently replacing an original.</p></div></div>
+              <div class="step"><b>02</b><div><h3>Extract, then preserve the evidence</h3><p>Submit a supported PDF or image to the selected Document Intelligence model. Capture the model version, extracted values, any available confidence scores, and a link back to the original page. A failed or unsupported document goes to the exception queue.</p></div></div>
+              <div class="step"><b>03</b><div><h3>Compare and investigate</h3><p>Show the proposed amount alongside the source document and the client-provided ledger. If the ledger says $8,470 while the form says $8,740, flag the $270 difference. Do not decide which is correct until the preparer checks the evidence and contacts the client if needed.</p></div></div>
+              <div class="step"><b>04</b><div><h3>Approve and hand off</h3><p>The preparer verifies the fields, explains any correction, and records the reviewer and time. Only approved information moves to the workpaper or a separately governed downstream process. A person remains responsible for tax treatment and filing.</p></div></div>
+            </div>
+          </section>
+          <section id="architecture">
+            <div class="eyebrow">03 / Proposed architecture</div>
+            <h2>Build a review queue around the model</h2>
+            <p>Document Intelligence provides extraction. The firm must separately design the intake process, orchestration, secure storage, review interface, authorization, and audit trail. The diagram is an example of how Microsoft components <em>could</em> fit together; it is not evidence that these resources are deployed.</p>
+            <figure class="architecture">
+              <svg viewBox="0 0 720 410" role="img" aria-labelledby="diagram-title diagram-description">
+                <title id="diagram-title">Proposed tax document processing architecture</title>
+                <desc id="diagram-description">An access-controlled document store leads to orchestration, Azure Document Intelligence extraction and a review queue. A preparer reviews the source and extracted results before an approved workpaper handoff. Security and audit controls span all stages.</desc>
+                <rect x="10" y="25" width="205" height="80" rx="10"/><text x="26" y="55" font-weight="700">1. Controlled intake</text><text x="26" y="80" font-size="13">Engagement documents</text>
+                <path d="M215 65 H250"/><path d="M243 59 L250 65 L243 71"/>
+                <rect x="250" y="25" width="210" height="80" rx="10"/><text x="266" y="55" font-weight="700">2. Orchestration</text><text x="266" y="80" font-size="13">Validate, log, route</text>
+                <path d="M460 65 H495"/><path d="M488 59 L495 65 L488 71"/>
+                <rect x="495" y="25" width="215" height="80" rx="10"/><text x="511" y="55" font-weight="700">3. Azure Document</text><text x="511" y="78" font-weight="700">Intelligence</text>
+                <path d="M602 105 V160 H460"/><path d="M467 154 L460 160 L467 166"/>
+                <rect x="250" y="125" width="210" height="85" rx="10"/><text x="266" y="156" font-weight="700">4. Review queue</text><text x="266" y="180" font-size="13">Values + source + exceptions</text>
+                <path d="M250 166 H215"/><path d="M222 160 L215 166 L222 172"/>
+                <rect x="10" y="125" width="205" height="85" rx="10"/><text x="26" y="156" font-weight="700">5. Tax professional</text><text x="26" y="180" font-size="13">Verify and approve</text>
+                <path d="M112 210 V265 H250"/><path d="M243 259 L250 265 L243 271"/>
+                <rect x="250" y="230" width="210" height="75" rx="10"/><text x="266" y="260" font-weight="700">6. Workpaper handoff</text><text x="266" y="282" font-size="13">Approved values only</text>
+                <rect x="10" y="335" width="700" height="54" rx="10"/><text x="28" y="368" font-size="15" font-weight="700">Across every stage: access controls · encryption · audit trail · retention</text>
+              </svg>
+              <figcaption>Illustrative architecture. A review queue could be implemented with Power Apps and a suitable data store; orchestration could use Power Automate or another approved integration. Confirm connector, licensing, regional availability, and policy requirements first.</figcaption>
+            </figure>
+          </section>
+          <section id="controls">
+            <div class="eyebrow">04 / Controls and limitations</div>
+            <h2>Make exceptions visible</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Risk</th><th>Recommended control</th></tr></thead>
+                <tbody>
+                  <tr><td>Wrong or unsupported form</td><td>Check document type and tax year; send unsupported or unclear forms for manual handling.</td></tr>
+                  <tr><td>Incorrect or missing field</td><td>Show source evidence beside each value. Use confidence where available as a review signal, not proof of correctness. Require review of missing scores and critical fields.</td></tr>
+                  <tr><td>Amounts disagree</td><td>Reconcile to an independent source. Record the explanation and approver; never overwrite the original automatically.</td></tr>
+                  <tr><td>Exposure of taxpayer data</td><td>Apply least-privilege access, encryption, retention rules, and approved data residency; avoid identifiers in logs or demos.</td></tr>
+                  <tr><td>Unreviewed downstream action</td><td>Require a named preparer or reviewer to approve before export. Keep the decision and supporting evidence.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Microsoft notes that not every field returns a confidence score. Establish review thresholds only after testing representative documents and agreeing on a firm's risk tolerance; even a high score does not establish correct tax treatment. Consult <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0">Microsoft's confidence guidance</a>.</p>
+          </section>
+          <section id="pilot">
+            <div class="eyebrow">05 / Try it responsibly</div>
+            <h2>A practical first pilot</h2>
+            <ol>
+              <li><strong>Agree on a narrow scope:</strong> one engagement workflow, one supported form type, named preparers, and synthetic documents with no real taxpayer identifiers.</li>
+              <li><strong>Check prerequisites:</strong> an approved Azure subscription and Document Intelligence resource, authorized access to the intended tenant, suitable storage and review tooling, and permission to use the chosen connectors. Validate cost, licensing, data handling, and regional availability.</li>
+              <li><strong>Run extraction:</strong> use <a href="https://formrecognizer.appliedai.azure.com/studio">Document Intelligence Studio</a> or the documented API with a supported sample. Save the result and link it to the sample source.</li>
+              <li><strong>Test failures:</strong> include a poor scan, missing value, unsupported form, duplicate, and ledger mismatch. Confirm each is visible to a human and cannot silently reach the workpaper.</li>
+              <li><strong>Measure before expanding:</strong> record document handling time, field-level correction rate, exception rate, and reviewer time against a manual baseline. Do not claim a percentage improvement until measured.</li>
+            </ol>
+            <div class="callout"><p><strong>Demo status:</strong> A Diamond tenant build and public demo video are not yet available. They will be added only after access, the working flow, and permission to publish the recording are verified.</p></div>
+          </section>
+          <section id="sources">
+            <div class="eyebrow">06 / Further reading</div>
+            <h2>Source material</h2>
+            <ul class="sources">
+              <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/tax-document?view=doc-intel-4.0.0">Microsoft Learn: US tax document data extraction</a> — supported models, file formats, and model IDs.</li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0">Microsoft Learn: Interpret confidence scores</a> — how to use model confidence and human review.</li>
+              <li><a href="https://github.com/Azure-Samples/document-intelligence-code-samples/tree/main/schema/2024-11-30-ga/us-tax">Microsoft sample schemas</a> — fields available by supported tax form.</li>
+            </ul>
+            <p class="meta">This guide is general technology information, not legal or tax advice. Product availability and capabilities may change; verify against current Microsoft documentation.</p>
+          </section>
+        </div>
+        <aside class="aside" aria-label="At a glance">
+          <div class="aside-inner">
+            <h2>At a glance</h2>
+            <p><strong>Who it's for</strong><br>Tax operations leaders, preparers, reviewers, and technology architects.</p>
+            <p><strong>Starting point</strong><br>US 1099-NEC document intake, with a fictional mismatch.</p>
+            <p><strong>Microsoft capability</strong><br>Document Intelligence tax models; review and orchestration are additional components.</p>
+            <p><strong>Decision stays with</strong><br>A qualified tax professional.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer><a href="../">Back to Tax edition</a> · Satish Paul Brief</footer>
+  </div>
+</body>
+</html>
