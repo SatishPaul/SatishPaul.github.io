@@ -111,11 +111,10 @@
         var endpoint = endpointFor(formType);
         try {
           if (!endpoint) {
-            localStorage.setItem("satishBrief:lastPayload", JSON.stringify(payload));
             if (enableEmailFallback && openFallbackMailto(payload)) {
               setMessage(form, "No flow URL configured yet. Opened email fallback.", false);
             } else {
-              setMessage(form, "Online subscription is not configured yet. Please add the Power Automate flow URL in site-config.js.", true);
+              setMessage(form, "Online subscriptions are temporarily unavailable. Your request was not saved; please try again later.", true);
             }
             return;
           }
