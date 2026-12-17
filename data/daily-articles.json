@@ -1,39 +1,10 @@
 {
-  "generatedAt": "2026-12-17T16:45:33.688Z",
+  "generatedAt": "2026-12-17T17:16:15.651Z",
   "dates": [
     {
       "date": "2026-12-17",
-      "scannedAtUtc": "2026-12-17T16:45:33.688Z",
+      "scannedAtUtc": "2026-12-17T17:16:15.651Z",
       "articles": [
-        {
-          "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
-          "link": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
-          "source": "Azure Blog",
-          "publishedDate": "2026-12-16",
-          "summary": "AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can verify: How Microsoft and Intel® build trust into every layer appeared first on Microsoft Azure Blog .",
-          "industries": [
-            {
-              "name": "IT Consulting",
-              "score": 2,
-              "serviceLines": [
-                "Cloud & Platform Engineering",
-                "Data & AI Transformation"
-              ],
-              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
-              "detailedWriteUp": "AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can verify: How Microsoft and Intel® build trust into every layer appeared first on Microsoft Azure Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure and ai.",
-              "applicationAngles": [
-                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
-                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
-                "Embed this capability in managed-service offers and modernization sprints."
-              ],
-              "recommendedActions": [
-                "Add this announcement to your IT Consulting weekly client update narrative.",
-                "Identify one active engagement where this capability can be piloted immediately.",
-                "Prepare a client conversation starter focused on measurable business outcomes."
-              ]
-            }
-          ]
-        },
         {
           "title": "Microsoft named an Overall Leader in the KuppingerCole Analysts Leadership Compass AI-SPM 2026",
           "link": "https://www.microsoft.com/en-us/security/blog/2026/12/15/microsoft-named-an-overall-leader-in-the-kuppingercole-analysts-leadership-compass-ai-spm-2026/",
@@ -831,6 +802,52 @@
               ],
               "recommendedActions": [
                 "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building the next generation of multimodal AI experiences with fal in Microsoft Foundry",
+          "link": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-the-next-generation-of-multimodal-ai-experiences-with-fal-in-microsoft-/4570032",
+          "source": "Azure Blog",
+          "publishedDate": "2026-11-06",
+          "summary": "Microsoft and fal partner to expand video generation in Microsoft Foundry, helping developers bring creative ideas into enterprise applications. The post Building the next generation of multimodal AI experiences with fal in Microsoft Foundry appeared first on Microsoft Azure Blog .",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 2,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "Microsoft and fal partner to expand video generation in Microsoft Foundry, helping developers bring creative ideas into enterprise applications. The post Building the next generation of multimodal AI experiences with fal in Microsoft Foundry appeared first on Microsoft Azure Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure and ai.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Tax",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for tax teams because it impacts compliance, provision quality, or tax technology workflows (erp).",
+              "detailedWriteUp": "Microsoft and fal partner to expand video generation in Microsoft Foundry, helping developers bring creative ideas into enterprise applications. The post Building the next generation of multimodal AI experiences with fal in Microsoft Foundry appeared first on Microsoft Azure Blog . For Tax teams, this announcement can be translated into better compliance execution, stronger evidence continuity, and more scalable tax-technology operating models. Primary fit: core service delivery workstreams. Key signal: erp.",
+              "applicationAngles": [
+                "Map Tax opportunities where workflow automation or control evidence is still manual.",
+                "Use this as a trigger to refine your tax-data governance and close-calendar playbook.",
+                "Package a pilot use case with measurable cycle-time and quality outcomes."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Tax weekly client update narrative.",
                 "Identify one active engagement where this capability can be piloted immediately.",
                 "Prepare a client conversation starter focused on measurable business outcomes."
               ]
