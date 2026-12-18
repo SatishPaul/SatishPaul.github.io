@@ -29,3 +29,12 @@ test("deduplicates snapshots and keeps original publication dates", () => {
   assert.deepEqual(plain(rows.map((item) => item.publishedDate)), ["2026-12-15", "2026-12-14"]);
   assert.equal(rows.length, 2);
 });
+
+test("keeps the curated tax announcement's month distinct from an exact publication date", async () => {
+  context.fetch = async () => ({ ok: true, json: async () => ({ dates: [], generatedAt: "2026-12-18T00:00:00Z" }) });
+  const { curated } = await context.window.BriefAnnouncements.load();
+  assert.equal(curated.length, 1);
+  assert.equal(curated[0].publishedMonth, "2026-12");
+  assert.equal(curated[0].publishedDate, undefined);
+  assert.equal(curated[0].briefingPath, "../tax/document-intelligence/");
+});

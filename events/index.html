@@ -4,209 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>(() => { const param = new URLSearchParams(window.location.search).get("scoutTheme"); const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.setAttribute("data-theme", theme); })();</script>
-  <title>Satish Paul Brief · Landing</title>
-  <meta name="description" content="Microsoft updates decoded for Tax, Audit, Advisory, and IT Consulting.">
-  <link rel="icon" href="../favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
-  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="../assets/css/frontier-style.css">
+  <title>Satish Paul Brief · Microsoft updates for professional services</title>
+  <meta name="description" content="Explore Microsoft updates for Tax, Audit, Advisory, and IT Consulting by product and date.">
+  <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/css/announcement-explorer.css">
-  <style>
-    :root{--ink:#111827;--muted:#51607a;--line:#d7e0ee;--bg:#f3f7fc;--c1:#0b1f4d;--c2:#1d3f8f;--acc:#5db0ef;--hot:#e8774a}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",SegoeUI,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
-    .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--c1),var(--c2));color:#fff;padding:34px 0 36px;border-bottom:4px solid transparent;border-image:linear-gradient(90deg,#f25022 0 25%,#7fba00 25% 50%,#00a4ef 50% 75%,#ffb900 75%) 1}
-    .hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center}
-    .pill{display:inline-flex;padding:6px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
-    h1{margin:12px 0 10px;font-size:clamp(28px,3.5vw,44px);line-height:1.08}
-    .lede{margin:0 0 16px;max-width:680px;color:#dce8f9;line-height:1.55}
-    .cta{display:flex;flex-wrap:wrap;gap:10px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;border-radius:999px;height:42px;padding:0 16px}
-    .btn.primary{background:var(--hot);color:#fff}
-    .btn.ghost{border:1px solid rgba(255,255,255,.46);color:#fff}
-    .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .fact{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
-    .fact b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#b7d9ff;margin-bottom:4px}
-    .fact span{font-weight:700;font-size:15px}
-    .block{padding:28px 0}
-    .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
-    .head h2{margin:0;font-size:clamp(22px,2.5vw,30px)}
-    .head p{margin:0;color:var(--muted)}
-    .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-    .card img{width:100%;height:170px;object-fit:cover;display:block}
-    .card .pad{padding:12px}
-    .card h3{margin:0 0 6px;font-size:18px}
-    .card p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
-    .card .row{display:flex;gap:8px;flex-wrap:wrap}
-    .chip{display:inline-block;font-size:12px;padding:3px 8px;border-radius:999px;background:#eaf2ff;color:#0a4e9a}
-    .quick{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-    .quick ul{margin:0;padding-left:20px;color:var(--muted)}
-    .quick li{margin:7px 0}
-    .latest{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-    .latest .status{margin:0 0 12px;color:var(--muted);font-size:13px}
-    .latest .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px}
-    .latest label{font-size:13px;font-weight:600;color:#33425c}
-    .latest input[type="date"]{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1c2b44}
-    .latest .count{margin:0 0 12px;color:#4e5d77;font-size:13px}
-    .latest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-    .news{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fbfdff}
-    .news h4{margin:0 0 5px;font-size:15px;line-height:1.35}
-    .news h4 a{text-decoration:none;color:#0f1f3e}
-    .news h4 a:hover{text-decoration:underline}
-    .news p{margin:0;color:#55647e;font-size:12.5px}
-    .news-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-    .subscribe{background:linear-gradient(130deg,#0f2861,#224799);color:#fff;border-radius:20px;padding:22px}
-    .subscribe h2{margin:0 0 8px}
-    .subscribe p{margin:0 0 12px;color:#d8e5fb}
-    .sub-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
-    .sub-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-    .sub-list li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px}
-    .sub-list b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hot);font-size:12px}
-    footer{padding:18px 0 30px;color:#5e6d86;font-size:13px}
-    @media (max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (max-width:860px){.hero-grid,.sub-grid,.latest-grid{grid-template-columns:1fr}}
-    @media (max-width:600px){.grid4,.facts{grid-template-columns:1fr}.wrap{padding:0 16px}}
-  </style>
+  <link rel="stylesheet" href="../assets/css/landing-explorer.css">
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill">Satish Paul Brief</span>
-        <h1>Microsoft announcements that matter to <span style="color:#81c8ff">Tax, Audit, Advisory, and IT Consulting</span></h1>
-        <p class="lede">The same visual landing style you asked for, now focused on Big-4 service-line outcomes: controls, compliance, transformation, and client delivery actions.</p>
-        <div class="cta">
-          <a class="btn primary" href="#explore">Explore announcements</a>
-          <a class="btn ghost" href="../brief/">Browse editions</a>
-          <a class="btn ghost" href="#subscribe">Subscribe</a>
-        </div>
-      </div>
-      <div class="facts">
-        <div class="fact"><b>Coverage</b><span>Tax · Audit · Advisory · IT Consulting</span></div>
-        <div class="fact"><b>Refresh</b><span>Daily Microsoft feed scan</span></div>
-        <div class="fact"><b>Navigation</b><span>Date, search, and service-line detail pages</span></div>
-        <div class="fact"><b>Actionability</b><span>Why it matters + recommended actions</span></div>
-      </div>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="../">SATISH PAUL <span>BRIEF</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#explore">Explore updates</a><a href="../tax/document-intelligence/">Tax field guide</a><a href="../brief/#subscribe">Subscribe</a>
+      </nav>
     </div>
   </header>
-
-  <main class="wrap">
-    <section class="block explorer" id="explore" aria-labelledby="explorer-heading">
-      <div class="explorer-intro">
-        <div><p class="explorer-kicker">The announcement explorer</p>
-          <h2 id="explorer-heading">Find the updates that matter to your work</h2>
-          <p>Choose a publication date, product area, and service line. Open a briefing for the source summary and practical questions to explore.</p>
-        </div>
-        <a class="explorer-guide" href="../tax/document-intelligence/"><span>FEATURED FIELD GUIDE</span><strong>Tax document intelligence</strong><small>Explore the architecture and review workflow →</small></a>
+  <main class="page-width">
+    <section class="landing-hero">
+      <div>
+        <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES</p>
+        <h1>Find the update.<br><em>See what it means for your work.</em></h1>
+        <p>Start with your practice, then choose a Microsoft product. Browse the latest announcements and explore a detailed Tax example.</p>
       </div>
-      <div class="explorer-controls">
-        <div class="explorer-field"><label for="explorer-date">1. Publication date</label><input id="explorer-date" type="date"><span>Dates reflect the original publication, not the scan.</span></div>
-        <div class="explorer-field"><label for="explorer-product">2. Product area</label><select id="explorer-product"><option value="">All product areas</option><option>Azure</option><option>Modern Work</option><option>Business Process</option><option>Security</option><option>Fabric</option><option>Other</option></select><span>Product tags are automatically inferred.</span></div>
-        <div class="explorer-field"><label for="explorer-service">3. Service line</label><select id="explorer-service"><option value="">All service lines</option><option>Tax</option><option>Audit</option><option>Advisory</option><option>IT Consulting</option></select><span>Relevance is automatically suggested.</span></div>
+      <a class="hero-feature" href="../tax/document-intelligence/">
+        <span>IN-DEPTH PILOT · TAX + AZURE</span>
+        <strong>From tax forms to a review-ready workpaper</strong>
+        <small>See the workflow, architecture and controls →</small>
+      </a>
+    </section>
+    <section class="explorer" id="explore" aria-labelledby="explorer-heading">
+      <div class="section-heading">
+        <p class="explorer-kicker">BUILD YOUR VIEW</p>
+        <h2 id="explorer-heading">Start with your service line</h2>
+        <p>Choose the team you work in. You can change your selection at any time.</p>
       </div>
-      <div class="explorer-toolbar"><div class="explorer-dates"><button type="button" id="explorer-prev">← Previous available date</button><button type="button" id="explorer-next">Next available date →</button></div><button type="button" id="explorer-clear">Reset filters</button></div>
+      <div class="filter-options service-options" role="group" aria-label="Service line">
+        <button type="button" data-filter="explorer-service" data-value="" aria-pressed="true"><strong>All practices</strong><span>See the complete feed</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Tax" aria-pressed="false"><strong>Tax</strong><span>Compliance &amp; tax technology</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Audit" aria-pressed="false"><strong>Audit</strong><span>Evidence &amp; assurance</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Advisory" aria-pressed="false"><strong>Advisory</strong><span>Risk &amp; transformation</span></button>
+        <button type="button" data-filter="explorer-service" data-value="IT Consulting" aria-pressed="false"><strong>IT Consulting</strong><span>Cloud &amp; delivery</span></button>
+      </div>
+      <label class="sr-only" for="explorer-service">Service line</label>
+      <select class="sr-only" id="explorer-service" tabindex="-1" aria-hidden="true"><option value="">All service lines</option><option>Tax</option><option>Audit</option><option>Advisory</option><option>IT Consulting</option></select>
+      <div class="section-heading topic-heading">
+        <p class="explorer-kicker">THEN CHOOSE A PRODUCT</p>
+        <h2 id="product-heading">What are you interested in?</h2>
+      </div>
+      <div class="filter-options topic-options" role="group" aria-label="Microsoft product area">
+        <button type="button" data-filter="explorer-product" data-value="" aria-pressed="true">All products</button>
+        <button type="button" data-filter="explorer-product" data-value="Azure" aria-pressed="false">Azure</button>
+        <button type="button" data-filter="explorer-product" data-value="Modern Work" aria-pressed="false">Modern Work</button>
+        <button type="button" data-filter="explorer-product" data-value="Security" aria-pressed="false">Security</button>
+        <button type="button" data-filter="explorer-product" data-value="Fabric" aria-pressed="false">Fabric</button>
+        <button type="button" data-filter="explorer-product" data-value="Business Process" aria-pressed="false">Business Process</button>
+        <button type="button" data-filter="explorer-product" data-value="Other" aria-pressed="false">Other</button>
+      </div>
+      <label class="sr-only" for="explorer-product">Product area</label>
+      <select class="sr-only" id="explorer-product" tabindex="-1" aria-hidden="true"><option value="">All product areas</option><option>Azure</option><option>Modern Work</option><option>Business Process</option><option>Security</option><option>Fabric</option><option>Other</option></select>
+      <div class="date-panel">
+        <div><label for="explorer-date">Publication date <span>Optional</span></label><p>Leave empty for all dates. Month-only updates appear in the all-dates view.</p></div>
+        <input id="explorer-date" type="date">
+        <button type="button" id="explorer-clear">Clear filters</button>
+      </div>
+      <div class="explorer-dates date-nav"><button type="button" id="explorer-prev">← Previous available date</button><button type="button" id="explorer-next">Next available date →</button></div>
       <div class="explorer-results-heading"><h3 id="explorer-count" aria-live="polite">Loading announcements…</h3><p id="explorer-status" role="status"></p></div>
+      <p class="preview-note"><strong>Try the pilot:</strong> Select Tax + Azure, then open the in-depth guide. Other announcement pages are short previews, not finished articles.</p>
       <div id="explorer-results" class="explorer-results"></div>
     </section>
-    <section class="block">
-      <div class="head">
-        <div>
-          <h2>Pick your service-line view</h2>
-          <p>Browse each practice or use the explorer above to filter all four together.</p>
-        </div>
-      </div>
-      <div class="grid4">
-        <article class="card">
-          <img src="../assets/img/ed-finserv.jpg?v=b18e7c91" alt="">
-          <div class="pad">
-            <h3>Tax</h3>
-            <p>Tax compliance, provision, and tax-technology transformation insights from new Microsoft releases.</p>
-            <div class="row">
-              <a class="btn primary" href="../tax/">Open Tax</a>
-              <a class="btn ghost" href="../brief/?industry=Tax#subscribe">Subscribe</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="../assets/img/ed-profserv.jpg?v=2bcd5fc1" alt="">
-          <div class="pad">
-            <h3>Audit</h3>
-            <p>Control testing, evidence quality, and assurance-readiness implications mapped to Microsoft changes.</p>
-            <div class="row">
-              <a class="btn primary" href="../audit/">Open Audit</a>
-              <a class="btn ghost" href="../brief/?industry=Audit#subscribe">Subscribe</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="../assets/img/ed-retail.jpg?v=af29d324" alt="">
-          <div class="pad">
-            <h3>Advisory</h3>
-            <p>Risk, performance, and transformation perspectives tied to AI, security, data, and platform updates.</p>
-            <div class="row">
-              <a class="btn primary" href="../advisory/">Open Advisory</a>
-              <a class="btn ghost" href="../brief/?industry=Advisory#subscribe">Subscribe</a>
-            </div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="../assets/img/ed-hightech.jpg?v=60916a57" alt="">
-          <div class="pad">
-            <h3>IT Consulting</h3>
-            <p>Cloud, data/AI, and managed-service delivery guidance from current Microsoft announcements.</p>
-            <div class="row">
-              <a class="btn primary" href="../it-consulting/">Open IT</a>
-              <a class="btn ghost" href="../brief/?industry=IT%20Consulting#subscribe">Subscribe</a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="block">
-      <div class="quick">
-        <div class="head">
-          <div>
-            <h2>How to use this landing page</h2>
-            <p>Designed to feel like the events-style front page, but tuned to your service-line briefing workflow.</p>
-          </div>
-        </div>
-        <ul>
-          <li><span class="chip">1</span> Open a service line to see detailed write-ups, application angles, and recommended actions.</li>
-          <li><span class="chip">2</span> Use date and search controls inside each edition to review past published updates.</li>
-          <li><span class="chip">3</span> Subscription is not yet available; the service is being configured.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="block subscribe" id="subscribe">
-      <div class="sub-grid">
-        <div>
-          <h2>Subscribe to your brief</h2>
-          <p>Online subscriptions are not yet available. Please check back when the subscription service is ready.</p>
-          <div class="cta">
-            <a class="btn primary" href="../brief/#subscribe">Open subscription form</a>
-            <a class="btn ghost" href="../manage-preferences/">Manage preferences</a>
-            <a class="btn ghost" href="../unsubscribe/">Unsubscribe</a>
-          </div>
-        </div>
-        <ol class="sub-list">
-          <li><b>1</b> Browse updates by publication date.</li>
-          <li><b>2</b> Narrow them by product and service line.</li>
-          <li><b>3</b> Open a briefing and verify the original source.</li>
-        </ol>
-      </div>
+    <section class="site-footer-note" id="subscribe">
+      <div><strong>Stay informed</strong><p>Online subscriptions are not yet available.</p></div>
+      <div><a href="../brief/">Browse editions</a> · <a href="../manage-preferences/">Manage preferences</a> · <a href="../unsubscribe/">Unsubscribe</a></div>
     </section>
   </main>
-
-  <footer class="wrap">
-    Built for SatishPaul.github.io · Powered by daily Microsoft scanning + service-line relevance mapping.
-  </footer>
-
-  <script src="../assets/js/site-config.js"></script>
-  <script src="../assets/js/powerplatform-subscriptions.js"></script>
+  <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives</footer>
   <script src="../assets/js/announcement-data.js"></script>
   <script src="../assets/js/announcement-explorer.js"></script>
 </body>

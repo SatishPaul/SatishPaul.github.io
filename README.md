@@ -48,8 +48,8 @@ Daily auto-update and calendar view:
 
 1. `npm run daily:update` fetches Microsoft RSS feeds, tags relevance for Tax/Audit/Advisory/IT Consulting, and writes `data/daily-articles.json`.
 2. `.github/workflows/daily-tax-audit-it-update.yml` runs this job daily and commits refreshed data.
-3. `events/#explore` filters the deduplicated archive by original publication date, inferred product area, and suggested service-line relevance. The date is not the scan date. Product and service-line tags are keyword-based and may be incomplete or inaccurate.
-4. Announcement links open an on-site, automatically assembled briefing with the source summary and discussion prompts. These are not individually researched field guides; the Tax Document Intelligence guide is separately authored.
+3. `events/#explore` starts with service-line and product choices and filters the deduplicated archive by original publication date. The date is not the scan date. Product and service-line tags are keyword-based and may be incomplete or inaccurate.
+4. The separately authored Tax Document Intelligence guide is linked to Microsoft's December 2026 release note. The source supplies only a month, so that item appears only in the all-dates view, not on a fabricated day. Other announcement links open automatically assembled preview briefings, not individually researched field guides.
 5. Snapshots are retained going forward. The archive only contains items captured by the feed, not every Microsoft announcement or dates before collection began. If all feeds fail, the update fails without overwriting the archive.
 
 **What's new from Microsoft, and why it matters to you.** A free, five-minute weekly digest of *public* Microsoft updates, curated by industry: what's new and why it matters, in five minutes or less.

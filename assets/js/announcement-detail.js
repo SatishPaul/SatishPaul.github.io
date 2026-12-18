@@ -54,11 +54,9 @@
     const grid = document.createElement("div");
     grid.className = "detail-grid";
     const order = Object.keys(perspectives);
-    if (order.includes(params.get("service"))) {
-      order.splice(order.indexOf(params.get("service")), 1);
-      order.unshift(params.get("service"));
-    }
-    order.forEach((name) => {
+    const selectedService = params.get("service");
+    const shown = order.includes(selectedService) ? [selectedService] : order;
+    shown.forEach((name) => {
       const section = document.createElement("section");
       const matched = (item.industries || []).some((entry) => entry.name === name);
       add(section, "p", matched ? "AUTOMATICALLY TAGGED" : "ADDITIONAL PERSPECTIVE", "detail-label");

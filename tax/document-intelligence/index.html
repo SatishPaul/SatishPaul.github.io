@@ -125,15 +125,15 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a href="../">← Tax edition</a>
+      <a href="../../events/?service=Tax&amp;product=Azure#explore">← Tax + Azure updates</a>
       <strong>Satish Paul Brief / Field guide</strong>
     </header>
     <main>
       <div class="hero">
         <div>
-          <div class="eyebrow">Tax technology · Document intake</div>
+          <div class="eyebrow">Tax · Azure · In-depth announcement guide</div>
           <h1>From tax forms to a review-ready workpaper</h1>
-          <p class="lead">A practical guide to using Microsoft Document Intelligence to extract information from US tax documents—and keeping a tax professional in control of the outcome.</p>
+          <p class="lead">Microsoft updated its prebuilt models for selected 2026 US tax forms. Here is how a tax practice could use the capability to build a controlled, review-first intake process.</p>
           <p class="meta">Published December 17, 2026 · 10-minute read · US tax forms</p>
         </div>
         <div class="cover" role="img" aria-label="Illustration of a sample tax document passing into a human review queue">
@@ -145,10 +145,24 @@
         </div>
       </div>
       <nav class="jump" aria-label="On this page">
-        <a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
+        <a href="#announcement">What's new</a><a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
       </nav>
       <div class="main">
         <div class="content">
+          <section id="announcement">
+            <div class="eyebrow">The announcement · December 2026</div>
+            <h2>Selected 2026 US tax forms are now supported</h2>
+            <p>Microsoft says its Document Intelligence v4.0 GA API (<code>2024-11-30</code>) can extract data from updated 2026 versions of Forms W-2 and W-4 and Forms 1099-G, 1099-K, 1099-MISC, 1099-NEC, 1099-R, and 1099-S. Microsoft says support for more 2026 tax forms is coming. The release notes specify the month, not an exact announcement day.</p>
+            <p><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/whats-new?view=doc-intel-4.0.0#december-2026">Read Microsoft's release note ↗</a></p>
+            <div class="callout"><p><strong>Tax takeaway:</strong> A practice can evaluate the updated models against representative 2026 forms before the next intake cycle. Extraction produces proposed data; it does not determine whether an amount belongs on a return or whether the document is complete.</p></div>
+            <h3>Who should care?</h3>
+            <ul>
+              <li><strong>Tax preparers:</strong> check whether the form types you routinely receive are supported and whether extracted fields help populate your review workpaper.</li>
+              <li><strong>Tax technology leads:</strong> assess model version, document volumes, exception handling, and integration into existing engagement systems before designing an intake service.</li>
+              <li><strong>Engagement leaders:</strong> set quality and security expectations, define who signs off, and compare the pilot with today's manual process.</li>
+            </ul>
+            <p>The form-specific list is not a promise that every field, variation, or scan quality will work for your practice. Check the linked schema, test the actual inputs, and confirm current regional and licensing requirements.</p>
+          </section>
           <section id="problem">
             <div class="eyebrow">01 / The opportunity</div>
             <h2>A familiar bottleneck, not an autonomous tax return</h2>
@@ -208,6 +222,8 @@
               </table>
             </div>
             <p>Microsoft notes that not every field returns a confidence score. Establish review thresholds only after testing representative documents and agreeing on a firm's risk tolerance; even a high score does not establish correct tax treatment. Consult <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0">Microsoft's confidence guidance</a>.</p>
+            <h3>What a reviewer should see</h3>
+            <p>The source image, proposed value, confidence if present, and any reconciliation difference should be visible together. The reviewer should be able to correct a value, record the reason, and send an unresolved exception back for investigation. Keep the original and the approved value distinct so a correction does not erase the evidence.</p>
           </section>
           <section id="pilot">
             <div class="eyebrow">05 / Try it responsibly</div>
@@ -220,11 +236,16 @@
               <li><strong>Measure before expanding:</strong> record document handling time, field-level correction rate, exception rate, and reviewer time against a manual baseline. Do not claim a percentage improvement until measured.</li>
             </ol>
             <div class="callout"><p><strong>Demo status:</strong> A Microsoft sample form has been analyzed in Document Intelligence Studio. The review queue and downstream workflow are proposed, and a public demo video is not yet available.</p></div>
+            <h3>What to measure</h3>
+            <p>Compare a representative set against the current process: minutes per form, corrections per field, exception rate, and reviewer time. Break down the results by form type and scan quality; measure accuracy on critical fields rather than assuming that a model confidence score is an accuracy percentage. Use the results to decide whether the workflow is fit for a controlled pilot—not to promise a savings target.</p>
+            <h3>Questions for a client conversation</h3>
+            <ul><li>Which form types account for the most manual re-entry, and which of them are actually supported?</li><li>Where do source documents live today, and who is allowed to see them?</li><li>How are missing information and mismatches resolved before values enter a workpaper?</li><li>What error rate and review effort would make a pilot worthwhile?</li></ul>
           </section>
           <section id="sources">
             <div class="eyebrow">06 / Further reading</div>
             <h2>Source material</h2>
             <ul class="sources">
+              <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/whats-new?view=doc-intel-4.0.0#december-2026">Microsoft Learn: December 2026 update</a> — the announced 2026 tax form models and API version.</li>
               <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/tax-document?view=doc-intel-4.0.0">Microsoft Learn: US tax document data extraction</a> — supported models, file formats, and model IDs.</li>
               <li><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept/accuracy-confidence?view=doc-intel-4.0.0">Microsoft Learn: Interpret confidence scores</a> — how to use model confidence and human review.</li>
               <li><a href="https://github.com/Azure-Samples/document-intelligence-code-samples/tree/main/schema/2024-11-30-ga/us-tax">Microsoft sample schemas</a> — fields available by supported tax form.</li>

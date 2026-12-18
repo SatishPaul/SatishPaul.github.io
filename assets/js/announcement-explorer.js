@@ -7,6 +7,7 @@
   const service = $("explorer-service");
   const results = $("explorer-results");
   let rows = [];
+  let curated = [];
   let dates = [];
 
   function node(tag, className, text) {
@@ -22,21 +23,26 @@
   }
 
   function render() {
-    const selected = rows.filter((item) => item.publishedDate === date.value &&
+    const selected = rows.filter((item) => (!date.value || item.publishedDate === date.value) &&
       (!product.value || item.products.includes(product.value)) &&
       (!service.value || (item.industries || []).some((entry) => entry.name === service.value)));
-    $("explorer-count").textContent = `${selected.length} ${selected.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : ""}`;
+    const featured = curated.filter((item) => !date.value &&
+      (!product.value || item.products.includes(product.value)) &&
+      (!service.value || item.industries.some((entry) => entry.name === service.value)));
+    $("explorer-count").textContent = `${selected.length + featured.length} ${selected.length + featured.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : " · all dates"}`;
     results.replaceChildren();
-    if (!selected.length) {
+    if (!selected.length && !featured.length) {
       results.appendChild(node("p", "explorer-empty", "No matching announcements on this publication date. Try another date or clear a filter."));
     }
-    selected.forEach((item) => {
+    featured.concat(selected).forEach((item) => {
       const card = node("article", "explorer-card");
-      card.appendChild(node("p", "explorer-meta", `${item.source} · ${prettyDate(item.publishedDate)}`));
+      card.appendChild(node("p", "explorer-meta", item.publishedDate
+        ? `${item.source} · ${prettyDate(item.publishedDate)}`
+        : `${item.source} · December 2026 (exact date not specified)`));
       const heading = node("h4");
       const link = node("a", "", item.title);
       const query = new URLSearchParams({ id: item.link, date: date.value, product: product.value, service: service.value });
-      link.href = "../announcement/?" + query.toString();
+      link.href = item.briefingPath || "../announcement/?" + query.toString();
       heading.appendChild(link);
       card.appendChild(heading);
       card.appendChild(node("p", "explorer-summary", (item.summary || "Source summary unavailable.").replace(/\s+The post .+ appeared first on .+\.?\s*$/i, "")));
@@ -44,11 +50,14 @@
       item.products.forEach((area) => tags.appendChild(node("span", "", area)));
       (item.industries || []).forEach((entry) => tags.appendChild(node("span", "service-tag", entry.name)));
       card.appendChild(tags);
-      card.appendChild(node("span", "explorer-read", "Read the briefing →"));
+      card.appendChild(node("span", "explorer-read", item.briefingPath ? "Read the in-depth Tax guide →" : "Open preview briefing →"));
       results.appendChild(card);
     });
-    $("explorer-prev").disabled = !dates.some((d) => d < date.value);
-    $("explorer-next").disabled = !dates.some((d) => d > date.value);
+    $("explorer-prev").disabled = !dates.length || (!!date.value && !dates.some((d) => d < date.value));
+    $("explorer-next").disabled = !date.value || !dates.some((d) => d > date.value);
+    document.querySelectorAll("[data-filter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String($(button.dataset.filter).value === button.dataset.value));
+    });
   }
 
   function setOption(select, value) {
@@ -56,7 +65,7 @@
   }
 
   function navigate(direction) {
-    const candidates = dates.filter((d) => direction < 0 ? d < date.value : d > date.value);
+    const candidates = dates.filter((d) => !date.value || (direction < 0 ? d < date.value : d > date.value));
     if (candidates.length) {
       date.value = direction < 0 ? candidates[candidates.length - 1] : candidates[0];
       render();
@@ -64,10 +73,17 @@
   }
 
   [date, product, service].forEach((control) => control.addEventListener("change", render));
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      $(button.dataset.filter).value = button.dataset.value;
+      render();
+      if (button.dataset.filter === "explorer-service") $("product-heading").scrollIntoView({ behavior: "auto", block: "nearest" });
+    });
+  });
   $("explorer-prev").addEventListener("click", () => navigate(-1));
   $("explorer-next").addEventListener("click", () => navigate(1));
   $("explorer-clear").addEventListener("click", () => {
-    date.value = dates[dates.length - 1] || "";
+    date.value = "";
     product.value = "";
     service.value = "";
     render();
@@ -75,6 +91,7 @@
 
   BriefAnnouncements.load().then((data) => {
     rows = data.rows;
+    curated = data.curated;
     dates = Array.from(new Set(rows.map((item) => item.publishedDate))).sort();
     if (!dates.length) {
       $("explorer-count").textContent = "No announcements available yet";
@@ -83,11 +100,10 @@
     }
     date.min = dates[0];
     date.max = dates[dates.length - 1];
-    date.value = params.get("date") || dates[dates.length - 1];
-    if (!date.value) date.value = dates[dates.length - 1];
+    date.value = params.get("date") || "";
     setOption(product, params.get("product"));
     setOption(service, params.get("service"));
-    $("explorer-status").textContent = "Feed updated " + new Date(data.generatedAt).toLocaleString() + ". Coverage and tags are automated; verify details in the source.";
+    $("explorer-status").textContent = "Feed updated " + new Date(data.generatedAt).toLocaleString() + ". Tags are automated; preview briefings are not in-depth guides. Month-only updates appear under all dates.";
     render();
   }).catch((error) => {
     $("explorer-count").textContent = "Announcements could not be loaded";

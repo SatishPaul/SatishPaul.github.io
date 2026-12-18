@@ -9,6 +9,17 @@
     ["Fabric", /microsoft fabric|\bfabric\b|\bonelake\b/i]
   ];
 
+  const curated = [{
+    title: "2026 US tax forms: a review-first approach to Document Intelligence",
+    link: "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/whats-new?view=doc-intel-4.0.0#december-2026",
+    source: "Microsoft Learn",
+    publishedMonth: "2026-12",
+    summary: "Microsoft updated its prebuilt models for selected 2026 US tax forms. See how a tax team could turn extracted data into a review-ready workpaper.",
+    industries: [{ name: "Tax" }],
+    products: ["Azure"],
+    briefingPath: "../tax/document-intelligence/"
+  }];
+
   function products(article) {
     const text = [article.title, article.summary, article.source].join(" ");
     const matches = areas.filter((area) => area[1].test(text)).map((area) => area[0]);
@@ -32,7 +43,7 @@
     const response = await fetch("../data/daily-articles.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Article feed returned HTTP " + response.status);
     const payload = await response.json();
-    return { rows: flatten(payload), generatedAt: payload.generatedAt };
+    return { rows: flatten(payload), curated, generatedAt: payload.generatedAt };
   }
 
   root.BriefAnnouncements = { load, flatten, products };
