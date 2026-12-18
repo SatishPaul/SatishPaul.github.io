@@ -5,6 +5,7 @@
   const date = $("explorer-date");
   const product = $("explorer-product");
   const service = $("explorer-service");
+  const stage = $("explorer-stage");
   const results = $("explorer-results");
   let rows = [];
   let curated = [];
@@ -25,14 +26,16 @@
   function render() {
     const selected = rows.filter((item) => (!date.value || item.publishedDate === date.value) &&
       (!product.value || item.products.includes(product.value)) &&
-      (!service.value || (item.industries || []).some((entry) => entry.name === service.value)));
+      (!service.value || (item.industries || []).some((entry) => entry.name === service.value)) &&
+      (!stage.value || item.releaseStage === stage.value));
     const featured = curated.filter((item) => !date.value &&
       (!product.value || item.products.includes(product.value)) &&
-      (!service.value || item.industries.some((entry) => entry.name === service.value)));
+      (!service.value || item.industries.some((entry) => entry.name === service.value)) &&
+      (!stage.value || item.releaseStage === stage.value));
     $("explorer-count").textContent = `${selected.length + featured.length} ${selected.length + featured.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : " · all dates"}`;
     results.replaceChildren();
     if (!selected.length && !featured.length) {
-      results.appendChild(node("p", "explorer-empty", "No matching announcements on this publication date. Try another date or clear a filter."));
+      results.appendChild(node("p", "explorer-empty", "No matching announcements. Try another date or release stage, or clear a filter."));
     }
     featured.concat(selected).forEach((item) => {
       const card = node("article", "explorer-card");
@@ -41,13 +44,14 @@
         : `${item.source} · December 2026 (exact date not specified)`));
       const heading = node("h4");
       const link = node("a", "", item.title);
-      const query = new URLSearchParams({ id: item.link, date: date.value, product: product.value, service: service.value });
+      const query = new URLSearchParams({ id: item.link, date: date.value, product: product.value, service: service.value, stage: stage.value });
       link.href = item.briefingPath || "../announcement/?" + query.toString();
       heading.appendChild(link);
       card.appendChild(heading);
       card.appendChild(node("p", "explorer-summary", (item.summary || "Source summary unavailable.").replace(/\s+The post .+ appeared first on .+\.?\s*$/i, "")));
       const tags = node("div", "explorer-tags");
       item.products.forEach((area) => tags.appendChild(node("span", "", area)));
+      tags.appendChild(node("span", "service-tag", item.releaseStage === "Unspecified" ? "Stage unspecified" : item.releaseStage + " · title signal"));
       (item.industries || []).forEach((entry) => tags.appendChild(node("span", "service-tag", entry.name)));
       card.appendChild(tags);
       card.appendChild(node("span", "explorer-read", item.briefingPath ? "Read the in-depth Tax guide →" : "Open preview briefing →"));
@@ -72,7 +76,7 @@
     }
   }
 
-  [date, product, service].forEach((control) => control.addEventListener("change", render));
+  [date, product, service, stage].forEach((control) => control.addEventListener("change", render));
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       $(button.dataset.filter).value = button.dataset.value;
@@ -86,6 +90,7 @@
     date.value = "";
     product.value = "";
     service.value = "";
+    stage.value = "";
     render();
   });
 
@@ -103,7 +108,9 @@
     date.value = params.get("date") || "";
     setOption(product, params.get("product"));
     setOption(service, params.get("service"));
+    setOption(stage, params.get("stage"));
     $("explorer-status").textContent = "Feed updated " + new Date(data.generatedAt).toLocaleString() + ". Tags are automated; preview briefings are not in-depth guides. Month-only updates appear under all dates.";
+    if (data.failedSources.length) $("explorer-status").textContent += " Latest scan could not read: " + data.failedSources.join(", ") + ". Results may be incomplete.";
     render();
   }).catch((error) => {
     $("explorer-count").textContent = "Announcements could not be loaded";

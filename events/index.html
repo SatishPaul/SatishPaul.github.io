@@ -8,7 +8,7 @@
   <meta name="description" content="Explore Microsoft updates for Tax, Audit, Advisory, and IT Consulting by product and date.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/css/announcement-explorer.css">
-  <link rel="stylesheet" href="../assets/css/landing-explorer.css">
+  <link rel="stylesheet" href="../assets/css/landing-explorer.css?v=release-stage-1">
 </head>
 <body>
   <header class="site-header">
@@ -22,9 +22,9 @@
   <main class="page-width">
     <section class="landing-hero">
       <div>
-        <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES</p>
+        <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES INDUSTRY</p>
         <h1>Find the update.<br><em>See what it means for your work.</em></h1>
-        <p>Start with your practice, then choose a Microsoft product. Browse the latest announcements and explore a detailed Tax example.</p>
+        <p>Microsoft updates for the professional services industry: <strong>Tax, Audit, Advisory and IT Consulting.</strong> Choose your practice and a product to explore what may matter to your work.</p>
         <a class="hero-action" href="#explore">Explore updates <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-visual">
@@ -83,6 +83,20 @@
       </div>
       <label class="sr-only" for="explorer-product">Product area</label>
       <select class="sr-only" id="explorer-product" tabindex="-1" aria-hidden="true"><option value="">All product areas</option><option>Azure</option><option>Modern Work</option><option>Business Process</option><option>Security</option><option>Fabric</option><option>Other</option></select>
+      <div class="section-heading topic-heading">
+        <p class="explorer-kicker">REFINE BY AVAILABILITY</p>
+        <h2>Choose a release stage</h2>
+        <p>Stages are inferred from announcement titles, not verified per feature. Confirm availability in the original source.</p>
+      </div>
+      <div class="filter-options topic-options" role="group" aria-label="Release stage">
+        <button type="button" data-filter="explorer-stage" data-value="" aria-pressed="true">All stages</button>
+        <button type="button" data-filter="explorer-stage" data-value="Private preview" aria-pressed="false">Private preview</button>
+        <button type="button" data-filter="explorer-stage" data-value="Preview" aria-pressed="false">Preview</button>
+        <button type="button" data-filter="explorer-stage" data-value="Generally available" aria-pressed="false">Generally available</button>
+        <button type="button" data-filter="explorer-stage" data-value="Unspecified" aria-pressed="false">Unspecified</button>
+      </div>
+      <label class="sr-only" for="explorer-stage">Release stage</label>
+      <select class="sr-only" id="explorer-stage" tabindex="-1" aria-hidden="true"><option value="">All stages</option><option>Private preview</option><option>Preview</option><option>Generally available</option><option>Unspecified</option></select>
       <div class="date-panel">
         <div><label for="explorer-date">Publication date <span>Optional</span></label><p>Leave empty for all dates. Month-only updates appear in the all-dates view.</p></div>
         <input id="explorer-date" type="date">
@@ -92,6 +106,12 @@
       <div class="explorer-results-heading"><h3 id="explorer-count" aria-live="polite">Loading announcements…</h3><p id="explorer-status" role="status"></p></div>
       <p class="preview-note"><strong>Try the pilot:</strong> Select Tax + Azure, then open the in-depth guide. Other announcement pages are short previews, not finished articles.</p>
       <div id="explorer-results" class="explorer-results"></div>
+      <details class="official-sources">
+        <summary>Official Microsoft sources scanned</summary>
+        <p>These public RSS feeds are scanned for recent items; coverage depends on feed availability and is not exhaustive. Roadmaps and release plans are useful references but are not yet scanned automatically.</p>
+        <p><a href="https://azure.microsoft.com/en-us/updates/">Azure Updates</a> · <a href="https://azure.microsoft.com/en-us/blog/">Azure Blog</a> · <a href="https://www.microsoft.com/en-us/dynamics-365/blog/">Dynamics 365 Blog</a> · <a href="https://www.microsoft.com/en-us/power-platform/blog/">Power Platform Blog</a> · <a href="https://blog.fabric.microsoft.com/">Fabric Blog</a> · <a href="https://devblogs.microsoft.com/foundry/">Foundry Blog</a> · <a href="https://www.microsoft.com/en-us/microsoft-365/blog/">Microsoft 365 Blog</a> · <a href="https://devblogs.microsoft.com/microsoft365dev/">Microsoft 365 Developer Blog</a> · <a href="https://www.microsoft.com/en-us/security/blog/">Security Blog</a></p>
+        <p>Further reference: <a href="https://www.microsoft.com/microsoft-365/roadmap">Microsoft Copilot Roadmap</a> · <a href="https://learn.microsoft.com/dynamics365/release-plans/">Dynamics 365 release plans</a> · <a href="https://learn.microsoft.com/power-platform/release-plan/">Power Platform release plans</a> · <a href="https://learn.microsoft.com/fabric/fundamentals/whats-new">Fabric what's new</a>.</p>
+      </details>
     </section>
     <section class="site-footer-note" id="subscribe">
       <div><strong>Stay informed</strong><p>Online subscriptions are not yet available.</p></div>
@@ -99,7 +119,7 @@
     </section>
   </main>
   <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives · Not an official Microsoft website</footer>
-  <script src="../assets/js/announcement-data.js?v=tax-pilot-1"></script>
-  <script src="../assets/js/announcement-explorer.js?v=tax-pilot-1"></script>
+  <script src="../assets/js/announcement-data.js?v=release-stage-1"></script>
+  <script src="../assets/js/announcement-explorer.js?v=release-stage-1"></script>
 </body>
 </html>

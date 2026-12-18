@@ -8,13 +8,96 @@ const vm = require("node:vm");
 
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "assets", "js", "announcement-data.js"), "utf8"), context);
-const { products, flatten } = context.window.BriefAnnouncements;
+const { products, flatten, releaseStage } = context.window.BriefAnnouncements;
+const { excerpt, isoDate, parseRssItems, twelveMonthsAgoIso, retainArchive, fetchHistory, secureLink, changedArticles } = require("../scripts/daily-tax-audit-it-update.js");
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
 test("classifies explicit product mentions and permits multiple areas", () => {
   assert.deepEqual(plain(products({ title: "Microsoft Fabric on Azure", source: "Azure Blog" })), ["Azure", "Fabric"]);
   assert.deepEqual(plain(products({ title: "Updates to Power Automate", source: "Microsoft 365 Blog" })), ["Modern Work", "Business Process"]);
+  assert.deepEqual(plain(products({ title: "Dataverse updates", source: "Power Platform Blog" })), ["Business Process"]);
   assert.deepEqual(plain(products({ title: "General update" })), ["Other"]);
+});
+
+test("classifies only unambiguous title signals for release stage", () => {
+  for (const [title, expected] of [
+    ["New agent in private preview", "Private preview"],
+    ["Introducing feature in public preview", "Preview"],
+    ["New feature (Preview)", "Preview"],
+    ["Feature is generally available", "Generally available"],
+    ["Feature reaches GA", "Generally available"],
+    ["Feature coming to public preview", "Unspecified"],
+    ["Feature is not generally available", "Unspecified"],
+    ["GA and public preview updates", "Unspecified"],
+    ["A preview of our conference", "Unspecified"],
+    ["A product announcement", "Unspecified"]
+  ]) assert.equal(releaseStage({ title }), expected, title);
+});
+
+test("RSS parsing keeps source dates and does not invent missing dates", () => {
+  const [item] = parseRssItems("<rss><channel><item><title>Power Apps</title><link>https://example.test/a</link><description>Update</description></item></channel></rss>");
+  assert.equal(item.title, "Power Apps");
+  assert.equal(isoDate(item.pubDate), null);
+  assert.equal(isoDate("invalid"), null);
+  assert.equal(isoDate("Fri, 18 Dec 2026 10:00:00 GMT"), "2026-12-18");
+});
+
+test("accepts HTTPS sources and upgrades the Microsoft short-link host", () => {
+  assert.equal(secureLink("http://aka.ms/example"), "https://aka.ms/example");
+  assert.equal(secureLink("https://learn.microsoft.com/a"), "https://learn.microsoft.com/a");
+  assert.equal(secureLink("https://example.test/a"), null);
+  assert.equal(secureLink("https://notmicrosoft.com/a"), null);
+  assert.equal(secureLink("http://example.test/a"), null);
+  assert.equal(secureLink("not a URL"), null);
+});
+
+test("limits lengthy feed summaries without cutting a word", () => {
+  assert.equal(excerpt("A short update", 20), "A short update");
+  assert.equal(excerpt("One two three four five", 14), "One two three…");
+});
+
+test("retains a rolling calendar year and handles leap day", () => {
+  assert.equal(twelveMonthsAgoIso("2026-12-18T12:00:00Z"), "2025-12-18");
+  assert.equal(twelveMonthsAgoIso("2024-02-29T12:00:00Z"), "2023-02-28");
+  const retained = retainArchive([
+    { date: "2025-12-17", articles: [{ publishedDate: "2025-12-18" }] },
+    { date: "2026-12-18", articles: [
+      { title: "expired", publishedDate: "2025-12-17" },
+      { title: "boundary", publishedDate: "2025-12-18" },
+      { title: "undated" }
+    ] }
+  ], "2025-12-18");
+  assert.deepEqual(retained.map(s => s.articles.map(a => a.title)), [["boundary", "undated"]]);
+});
+
+test("daily snapshots keep new and changed articles without repeating unchanged items", () => {
+  const original = { link: "https://example.test/a", title: "Original" };
+  const earlier = [
+    { date: "2026-12-16", articles: [{ ...original, title: "Older" }] },
+    { date: "2026-12-17", articles: [original] }
+  ];
+  assert.deepEqual(changedArticles([original], earlier), []);
+  const changed = { ...original, title: "Updated" };
+  const added = { link: "https://example.test/b", title: "New" };
+  assert.deepEqual(changedArticles([changed, added], earlier), [changed, added]);
+});
+
+test("backfill follows paginated feeds until two pages predate the cutoff", async () => {
+  const originalFetch = global.fetch;
+  const requested = [];
+  global.fetch = async (url) => {
+    const page = Number(url.searchParams.get("paged") || 1);
+    requested.push(page);
+    const date = page === 1 ? "2026-01-01" : "2025-01-01";
+    return { ok: true, text: async () => `<rss><item><title>Page ${page}</title><link>https://example.test/${page}</link><pubDate>${date}</pubDate></item></rss>` };
+  };
+  try {
+    const items = await fetchHistory({ name: "Example", url: "https://example.test/feed" }, "2025-12-18");
+    assert.deepEqual(requested, [1, 2, 3]);
+    assert.equal(items.length, 3);
+  } finally {
+    global.fetch = originalFetch;
+  }
 });
 
 test("deduplicates snapshots and keeps original publication dates", () => {

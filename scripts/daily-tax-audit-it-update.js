@@ -9,11 +9,15 @@ const DATA_DIR = path.join(ROOT, "data");
 const DAILY_FILE = path.join(DATA_DIR, "daily-articles.json");
 
 const SOURCES = [
-  { name: "Azure Updates", url: "https://azure.microsoft.com/en-us/updates/feed/" },
-  { name: "Microsoft 365 Blog", url: "https://www.microsoft.com/en-us/microsoft-365/blog/feed/" },
-  { name: "Azure Blog", url: "https://azure.microsoft.com/en-us/blog/feed/" },
-  { name: "Dynamics 365 Blog", url: "https://cloudblogs.microsoft.com/dynamics365/feed/" },
-  { name: "Microsoft Security Blog", url: "https://www.microsoft.com/en-us/security/blog/feed/" }
+  { name: "Azure Updates", url: "https://www.microsoft.com/releasecommunications/api/v2/azure/rss" },
+  { name: "Microsoft 365 Blog", url: "https://www.microsoft.com/en-us/microsoft-365/blog/feed/", pageable: true },
+  { name: "Azure Blog", url: "https://azure.microsoft.com/en-us/blog/feed/", pageable: true },
+  { name: "Dynamics 365 Blog", url: "https://www.microsoft.com/en-us/dynamics-365/blog/feed/", pageable: true },
+  { name: "Power Platform Blog", url: "https://www.microsoft.com/en-us/power-platform/blog/feed/", pageable: true },
+  { name: "Microsoft Fabric Blog", url: "https://blog.fabric.microsoft.com/en-us/blog/feed/" },
+  { name: "Microsoft Foundry Blog", url: "https://devblogs.microsoft.com/foundry/feed/" },
+  { name: "Microsoft 365 Developer Blog", url: "https://devblogs.microsoft.com/microsoft365dev/feed/" },
+  { name: "Microsoft Security Blog", url: "https://www.microsoft.com/en-us/security/blog/feed/", pageable: true }
 ];
 
 const SERVICE_LINE_RULES = {
@@ -54,7 +58,8 @@ const SERVICE_LINE_RULES = {
     keywords: [
       "consulting", "architecture", "migration", "deployment", "automation", "azure", "devops",
       "ai", "copilot", "dynamics", "power platform", "integration", "managed service", "platform",
-      "infrastructure", "application modernization"
+      "infrastructure", "application modernization", "power apps", "power automate", "power pages",
+      "dataverse", "business central", "business applications"
     ],
     offerings: [
       { name: "Cloud & Platform Engineering", keywords: ["azure", "infrastructure", "platform", "deployment"] },
@@ -65,15 +70,28 @@ const SERVICE_LINE_RULES = {
 };
 
 function isoDate(value) {
-  const d = value ? new Date(value) : new Date();
-  if (Number.isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
+  if (!value) return null;
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return null;
   return d.toISOString().slice(0, 10);
 }
 
-function daysAgoIso(days) {
-  const d = new Date();
-  d.setUTCDate(d.getUTCDate() - days);
-  return d.toISOString().slice(0, 10);
+function twelveMonthsAgoIso(value) {
+  const date = new Date(value);
+  const year = date.getUTCFullYear() - 1;
+  const month = date.getUTCMonth();
+  const day = Math.min(date.getUTCDate(), new Date(Date.UTC(year, month + 1, 0)).getUTCDate());
+  return new Date(Date.UTC(year, month, day)).toISOString().slice(0, 10);
+}
+
+function retainArchive(dates, cutoff) {
+  return dates
+    .filter(snapshot => snapshot.date >= cutoff)
+    .map(snapshot => ({
+      ...snapshot,
+      articles: (snapshot.articles || []).filter(article =>
+        !article.publishedDate || article.publishedDate >= cutoff)
+    }));
 }
 
 function stripTags(text) {
@@ -90,6 +108,27 @@ function decodeXml(text) {
   return decoded
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
     .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCharCode(parseInt(n, 16)));
+}
+
+function excerpt(text, maxLength = 320) {
+  const clean = String(text || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const cut = clean.slice(0, maxLength);
+  const boundary = cut.lastIndexOf(" ");
+  return cut.slice(0, boundary > 0 ? boundary : maxLength) + "…";
+}
+
+function secureLink(value) {
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  if (url.protocol === "http:" && host === "aka.ms") url.protocol = "https:";
+  const official = host === "aka.ms" || host === "microsoft.com" || host.endsWith(".microsoft.com");
+  return url.protocol === "https:" && official ? url.href : null;
 }
 
 function parseRssItems(xml) {
@@ -198,12 +237,32 @@ function recommendedActions(industry) {
   ];
 }
 
-async function fetchSource(source) {
-  const res = await fetch(source.url, { headers: { "User-Agent": "SatishPaulBriefBot/1.0" } });
+async function fetchSource(source, page = 1) {
+  const url = new URL(source.url);
+  if (page > 1) url.searchParams.set("paged", String(page));
+  const res = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; SatishPaulBriefBot/1.0; +https://satishpaul.github.io/)" }, signal: AbortSignal.timeout(30000) });
   if (!res.ok) throw new Error(`Fetch failed ${source.url}: ${res.status}`);
   const xml = await res.text();
   const items = parseRssItems(xml);
+  if (!items.length) throw new Error(`No RSS items found at ${source.url}`);
   return items.map(item => ({ ...item, source: source.name }));
+}
+
+async function fetchHistory(source, cutoff) {
+  const items = [];
+  const seen = new Set();
+  let olderPages = 0;
+  for (let page = 1; page <= 100; page++) {
+    const batch = await fetchSource(source, page);
+    const fresh = batch.filter(item => !seen.has(item.link));
+    if (!fresh.length) throw new Error(`${source.name} repeated page ${page}; historical coverage is incomplete.`);
+    fresh.forEach(item => seen.add(item.link));
+    items.push(...fresh);
+    const dates = fresh.map(item => isoDate(item.pubDate));
+    olderPages = dates.every(date => date && date < cutoff) ? olderPages + 1 : 0;
+    if (olderPages === 2) return items;
+  }
+  throw new Error(`${source.name} reached the 100-page backfill limit; historical coverage is incomplete.`);
 }
 
 function ensureDataDir() {
@@ -228,24 +287,53 @@ function dedupeByLink(items) {
   return out;
 }
 
+function changedArticles(items, earlierSnapshots) {
+  const latest = new Map();
+  for (const snapshot of [...earlierSnapshots].sort((a, b) => b.date.localeCompare(a.date))) {
+    for (const article of snapshot.articles || []) {
+      if (!latest.has(article.link)) latest.set(article.link, article);
+    }
+  }
+  return items.filter(article => !latest.has(article.link) ||
+    JSON.stringify(article) !== JSON.stringify(latest.get(article.link)));
+}
+
 async function main() {
   ensureDataDir();
   const existing = loadExisting();
   const today = isoDate(new Date());
+  const cutoff = twelveMonthsAgoIso(new Date());
+  const backfill = process.argv.includes("--backfill");
 
-  const fetched = await Promise.allSettled(SOURCES.map(fetchSource));
+  const fetched = await Promise.allSettled(SOURCES.map(source =>
+    backfill && source.pageable ? fetchHistory(source, cutoff) : fetchSource(source)));
   const sourceItems = [];
+  const failedSources = [];
   for (const [index, r] of fetched.entries()) {
     if (r.status === "fulfilled") sourceItems.push(...r.value);
-    else console.error(`Source failed: ${SOURCES[index].name}: ${r.reason.message}`);
+    else {
+      failedSources.push(SOURCES[index].name);
+      console.error(`Source failed: ${SOURCES[index].name}: ${r.reason.message}`);
+    }
   }
   if (fetched.every(r => r.status === "rejected")) throw new Error("All daily sources failed; retaining the existing archive.");
 
   const filtered = [];
   for (const item of sourceItems) {
+    const link = secureLink(item.link);
+    if (!link) {
+      console.error(`Skipping item with invalid, non-HTTPS, or non-Microsoft link: ${item.link}`);
+      continue;
+    }
+    const publishedDate = isoDate(item.pubDate);
+    if (!publishedDate) {
+      console.error(`Skipping item with missing or invalid publication date: ${item.link}`);
+      continue;
+    }
     const text = `${item.title} ${item.description}`;
     const scored = scoreIndustries(text);
     if (!scored.length) continue;
+    const summary = excerpt(item.description);
     const industries = scored.map(s => {
       const serviceLines = matchServiceLines(s.industry, text);
       return {
@@ -253,22 +341,21 @@ async function main() {
         score: s.score,
         serviceLines,
         whyItMatters: whyItMatters(s.industry, s.matched, serviceLines),
-        detailedWriteUp: detailedWriteUp(s.industry, item.title, item.description, serviceLines, s.matched),
+        detailedWriteUp: detailedWriteUp(s.industry, item.title, summary, serviceLines, s.matched),
         applicationAngles: applicationAngles(s.industry, serviceLines),
         recommendedActions: recommendedActions(s.industry)
       };
     });
     filtered.push({
       title: item.title,
-      link: item.link,
+      link,
       source: item.source,
-      publishedDate: isoDate(item.pubDate),
-      summary: item.description,
+      publishedDate,
+      summary,
       industries
     });
   }
 
-  const cutoff = daysAgoIso(60);
   const recent = filtered.filter(item => item.publishedDate >= cutoff);
   const ranked = recent.sort((a, b) => {
     const ad = a.publishedDate || "";
@@ -278,15 +365,19 @@ async function main() {
     const bs = (b.industries || []).reduce((sum, i) => sum + (i.score || 0), 0);
     return bs - as;
   });
-  const top = dedupeByLink(ranked).slice(0, 60);
+  const retained = retainArchive(existing.dates || [], cutoff);
+  const previousToday = retained.find(d => d.date === today);
+  const earlier = retained.filter(d => d.date !== today);
+  const top = changedArticles(dedupeByLink(ranked.concat(previousToday ? previousToday.articles : [])), earlier);
   const dateEntry = { date: today, scannedAtUtc: new Date().toISOString(), articles: top };
 
-  const keep = (existing.dates || []).filter(d => d.date !== today);
+  const keep = retained.filter(d => d.date !== today);
   keep.push(dateEntry);
   keep.sort((a, b) => b.date.localeCompare(a.date));
 
   const out = {
     generatedAt: new Date().toISOString(),
+    failedSources,
     dates: keep
   };
 
@@ -294,7 +385,11 @@ async function main() {
   console.log(`Wrote ${DAILY_FILE} with ${top.length} articles for ${today}.`);
 }
 
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(err => {
+    console.error(err);
+    process.exit(1);
+  });
+}
+
+module.exports = { excerpt, isoDate, parseRssItems, twelveMonthsAgoIso, retainArchive, fetchHistory, secureLink, changedArticles };

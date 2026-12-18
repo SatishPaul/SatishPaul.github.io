@@ -4,7 +4,7 @@
   const areas = [
     ["Azure", /\bazure\b|document intelligence|azure ai/i],
     ["Modern Work", /microsoft 365|office 365|\bteams\b|sharepoint|onedrive|microsoft (?:word|excel|outlook)|\bmodern work\b/i],
-    ["Business Process", /dynamics 365|power platform|power apps|power automate|copilot studio|business central/i],
+    ["Business Process", /dynamics 365|power platform|power apps|power automate|power pages|copilot studio|business central|business applications|dataverse/i],
     ["Security", /microsoft security|security blog|\bsecurity\b|\bdefender\b|\bpurview\b|\bentra\b|\bsentinel\b/i],
     ["Fabric", /microsoft fabric|\bfabric\b|\bonelake\b/i]
   ];
@@ -26,6 +26,17 @@
     return matches.length ? matches : ["Other"];
   }
 
+  function releaseStage(article) {
+    const title = article.title || "";
+    if (/\b(?:not|isn.t|is not|will be|coming|planned|expected|previously|formerly)\s+(?:yet\s+|soon\s+|to\s+|in\s+)*(?:generally available|general availability|ga|(?:public |private )?preview)\b/i.test(title)) return "Unspecified";
+    const privatePreview = /\bprivate preview\b/i.test(title);
+    const preview = /\bpublic preview\b|\bin preview\b|\bpreview (?:is )?(?:now )?available\b|[\[(]\s*preview\s*[\])]/i.test(title.replace(/\bprivate preview\b/ig, ""));
+    const ga = /\bgenerally available\b|\bgeneral availability\b|\bGA\b/.test(title) ||
+      /\bgenerally available\b|\bgeneral availability\b/i.test(title);
+    if ([privatePreview, preview, ga].filter(Boolean).length !== 1) return "Unspecified";
+    return privatePreview ? "Private preview" : preview ? "Preview" : "Generally available";
+  }
+
   function flatten(payload) {
     const seen = new Set();
     const rows = [];
@@ -33,7 +44,7 @@
       (snapshot.articles || []).forEach((article) => {
         if (!article.link || seen.has(article.link) || !/^\d{4}-\d{2}-\d{2}$/.test(article.publishedDate || "")) return;
         seen.add(article.link);
-        rows.push({ ...article, products: products(article) });
+        rows.push({ ...article, products: products(article), releaseStage: releaseStage(article) });
       });
     });
     return rows.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.title.localeCompare(b.title));
@@ -43,8 +54,8 @@
     const response = await fetch("../data/daily-articles.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Article feed returned HTTP " + response.status);
     const payload = await response.json();
-    return { rows: flatten(payload), curated, generatedAt: payload.generatedAt };
+    return { rows: flatten(payload), curated: curated.map((item) => ({ ...item, releaseStage: releaseStage(item) })), generatedAt: payload.generatedAt, failedSources: payload.failedSources || [] };
   }
 
-  root.BriefAnnouncements = { load, flatten, products };
+  root.BriefAnnouncements = { load, flatten, products, releaseStage };
 })(window);

@@ -24,10 +24,14 @@
       --cp-text: #242424;
       --cp-text-muted: #5c5c5c;
       --cp-text-soft: #6f6f6f;
-      --cp-accent: #b11f4b;
-      --cp-accent-hover: #9a1a41;
-      --cp-accent-soft: rgba(177, 31, 75, 0.08);
+      --cp-accent: #0078d4;
+      --cp-accent-hover: #106ebe;
+      --cp-accent-soft: rgba(0, 120, 212, 0.08);
       --cp-accent-fg: #ffffff;
+      --cp-ms-orange: #f25022;
+      --cp-ms-green: #7fba00;
+      --cp-ms-blue: #00a4ef;
+      --cp-ms-yellow: #ffb900;
       --cp-success: #16a34a;
       --cp-danger: #dc2626;
       --cp-warning: #f59e0b;
@@ -50,10 +54,14 @@
       --cp-text: #dedede;
       --cp-text-muted: #919191;
       --cp-text-soft: #b0b0b0;
-      --cp-accent: #fd8ea1;
-      --cp-accent-hover: #fb7b91;
-      --cp-accent-soft: rgba(253, 142, 161, 0.14);
+      --cp-accent: #4da6ff;
+      --cp-accent-hover: #79baff;
+      --cp-accent-soft: rgba(77, 166, 255, 0.14);
       --cp-accent-fg: #1a1a1a;
+      --cp-ms-orange: #f25022;
+      --cp-ms-green: #7fba00;
+      --cp-ms-blue: #00a4ef;
+      --cp-ms-yellow: #ffb900;
       --cp-success: #4ade80;
       --cp-danger: #f87171;
       --cp-warning: #fbbf24;
@@ -63,7 +71,7 @@
       --cp-panel: rgba(41, 41, 41, 0.72);
       --cp-panel-strong: rgba(41, 41, 41, 0.96);
       --cp-sheen: rgba(255, 255, 255, 0.04);
-      --cp-highlight: rgba(253, 142, 161, 0.12);
+      --cp-highlight: rgba(77, 166, 255, 0.12);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -119,6 +127,26 @@
     .content li + li { margin-top: 10px; }
     .callout { padding: 20px 24px; border-left: 4px solid var(--cp-accent); background: var(--cp-accent-soft); margin: 25px 0; }
     .callout p { margin: 0; }
+    .value-model { margin: 24px 0; overflow: hidden; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+    .ms-brand-bar { display: grid; grid-template-columns: repeat(4, 1fr); height: 6px; }
+    .ms-brand-bar span:nth-child(1) { background: var(--cp-ms-orange); }
+    .ms-brand-bar span:nth-child(2) { background: var(--cp-ms-green); }
+    .ms-brand-bar span:nth-child(3) { background: var(--cp-ms-blue); }
+    .ms-brand-bar span:nth-child(4) { background: var(--cp-ms-yellow); }
+    .value-model-body { padding: 24px; }
+    .value-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 20px 0 24px; }
+    .value-metric { min-width: 0; border-top: 3px solid var(--cp-ms-blue); padding-top: 12px; }
+    .value-metric:nth-child(2) { border-color: var(--cp-ms-green); }
+    .value-metric:nth-child(3) { border-color: var(--cp-ms-orange); }
+    .value-metric strong { display: block; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .value-metric span { display: block; margin-top: 6px; color: var(--cp-text-muted); font-size: .9rem; }
+    .value-equation { margin: 0 0 22px; padding: 16px 18px; border-left: 4px solid var(--cp-accent); background: var(--cp-accent-soft); overflow-wrap: anywhere; }
+    .value-equation p { margin: 0; }
+    .assumption-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; margin: 18px 0; }
+    .assumption-list div { padding-top: 10px; border-top: 1px solid var(--cp-border); }
+    .assumption-list dt { font-weight: 700; }
+    .assumption-list dd { margin: 4px 0 0; color: var(--cp-text-muted); }
+    .value-note { margin: 16px 0 0; color: var(--cp-text-muted); font-size: .88rem; }
     .steps { display: grid; gap: 0; border-top: 1px solid var(--cp-border); }
     .step { display: grid; grid-template-columns: 58px 1fr; gap: 14px; padding: 22px 0; border-bottom: 1px solid var(--cp-border); }
     .step b { font-size: 1.3rem; color: var(--cp-accent); }
@@ -140,6 +168,7 @@
     .sources li { overflow-wrap: anywhere; }
     footer { border-top: 1px solid var(--cp-border); padding: 24px 0 40px; font-size: .85rem; color: var(--cp-text-muted); }
     @media (max-width: 800px) { .hero, .main { grid-template-columns: 1fr; gap: 24px; } .hero { padding: 45px 0; } .main { padding-top: 0; } .aside { padding-top: 0; } }
+    @media (max-width: 560px) { .value-model-body { padding: 18px; } .value-metrics, .assumption-list { grid-template-columns: 1fr; gap: 14px; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
@@ -202,7 +231,7 @@
         </figure>
       </div>
       <nav class="jump" aria-label="On this page">
-        <a href="#announcement">What's new</a><a href="#demo">Watch the demo</a><a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
+        <a href="#announcement">What's new</a><a href="#demo">Watch the demo</a><a href="#problem">The opportunity</a><a href="#business-value">Business value</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
       </nav>
       <div class="main">
         <div class="content">
@@ -237,6 +266,35 @@
             <p>Microsoft's <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/tax-document?view=doc-intel-4.0.0">Document Intelligence US tax models</a> extract fields from supported forms and return structured data. The v4.0 unified US tax model identifies supported W-2, 1098, 1040, and 1099 forms; Microsoft also lists specialized models such as <code>prebuilt-tax.us.1099NEC</code>. Support varies by model and version, and the documentation describes certain English-language forms—not every jurisdiction or tax document.</p>
             <p><strong>Why it matters to a professional-services firm:</strong> extraction can take repetitive keying out of the first pass, giving preparers a structured queue for their judgment. The opportunity is better traceability and less manual re-entry—not a guarantee of savings or tax accuracy.</p>
             <div class="callout"><p><strong>Scope:</strong> The architecture and reconciliation example are proposed, not a deployed end-to-end workflow. They do not prepare or file a return, determine tax treatment, or replace professional review.</p></div>
+          </section>
+          <section id="business-value">
+            <div class="eyebrow">Business value · illustrative scenario</div>
+            <h2>Estimate the staff capacity a pilot could release</h2>
+            <p>This is a transparent planning example for one supported form type, not a measured result or a forecast for any firm. Replace each input with your own pilot data before using it in a business case.</p>
+            <div class="value-model" aria-label="Illustrative annual capacity-value estimate">
+              <div class="ms-brand-bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="value-model-body">
+                <h3>Example: 1,000 1099-NEC forms per year</h3>
+                <div class="value-metrics">
+                  <div class="value-metric"><strong>56.7 hours</strong><span>Potential staff capacity released annually</span></div>
+                  <div class="value-metric"><strong>$4,817</strong><span>Gross capacity value at $85 per staff hour</span></div>
+                  <div class="value-metric"><strong>100 forms</strong><span>Exception cases included in the estimate</span></div>
+                </div>
+                <div class="value-equation">
+                  <p><strong>Calculation:</strong> 1,000 × (6 minutes manual entry − 2 minutes review) − 100 exceptions × 6 extra minutes = 3,400 minutes, or 56.7 hours. 56.7 hours × $85/hour ≈ $4,817.</p>
+                </div>
+                <h3>Assumptions to replace with pilot evidence</h3>
+                <dl class="assumption-list">
+                  <div><dt>Volume</dt><dd>1,000 supported 1099-NEC forms annually.</dd></div>
+                  <div><dt>Current first pass</dt><dd>6 staff minutes per form for locating and entering fields.</dd></div>
+                  <div><dt>Future review</dt><dd>2 staff minutes per routine form to verify extracted values against the source.</dd></div>
+                  <div><dt>Exceptions</dt><dd>10% of forms require 6 additional minutes each for exception handling.</dd></div>
+                  <div><dt>Labor rate</dt><dd>$85 per hour, used as an assumed fully loaded staff-cost proxy.</dd></div>
+                  <div><dt>Control assumption</dt><dd>A qualified preparer still reviews and approves every form; extraction does not decide tax treatment.</dd></div>
+                </dl>
+                <p class="value-note"><strong>How to interpret this:</strong> The $4,817 is a gross capacity-value illustration, not cash savings, guaranteed ROI, or a product benchmark. It excludes Azure usage, licensing, implementation, integration, storage, training, ongoing support, rework, and any added review effort. It becomes a financial saving only if the practice can convert released capacity into avoided cost or additional productive work. Validate extraction quality and all time assumptions in a representative, human-reviewed pilot.</p>
+              </div>
+            </div>
           </section>
           <section id="workflow">
             <div class="eyebrow">02 / A day in the workflow</div>

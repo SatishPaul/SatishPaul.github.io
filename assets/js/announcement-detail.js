@@ -25,6 +25,52 @@
     return el;
   }
 
+  function addValueEstimator(parent) {
+    add(parent, "h2", "Explore potential business value");
+    add(parent, "p", "If this update fits a measurable workflow, enter your own annual volume, time and labor assumptions. This is a planning aid, not evidence that the feature saves time.");
+    const form = document.createElement("form");
+    const fields = document.createElement("div");
+    fields.className = "value-inputs";
+    const inputs = [
+      ["Annual items", "items"],
+      ["Current minutes per item", "before"],
+      ["Proposed minutes per item, including review", "after"],
+      ["Fully loaded labor rate per hour", "rate"]
+    ].map(([label, name]) => {
+      const wrapper = document.createElement("label");
+      wrapper.textContent = label;
+      const input = document.createElement("input");
+      input.type = "number";
+      input.name = name;
+      input.min = "0";
+      input.step = "any";
+      input.required = true;
+      wrapper.appendChild(input);
+      fields.appendChild(wrapper);
+      return input;
+    });
+    form.appendChild(fields);
+    const result = add(form, "p", "Enter all four assumptions to calculate an estimate.", "value-result");
+    result.setAttribute("aria-live", "polite");
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("input", () => {
+      if (inputs.some((input) => input.value === "" || !input.validity.valid || !Number.isFinite(input.valueAsNumber))) {
+        result.textContent = "Enter four non-negative numbers to calculate an estimate.";
+        return;
+      }
+      const [items, before, after, rate] = inputs.map((input) => input.valueAsNumber);
+      const hours = items * (before - after) / 60;
+      const value = hours * rate;
+      if (!Number.isFinite(hours) || !Number.isFinite(value)) {
+        result.textContent = "These inputs are too large to calculate. Enter smaller values.";
+        return;
+      }
+      result.textContent = `Approximately ${hours.toLocaleString(undefined, { maximumFractionDigits: 2 })} hours of annual capacity change and ${value.toLocaleString(undefined, { maximumFractionDigits: 2 })} gross annual capacity value in your chosen currency. Calculated from the unrounded inputs above.`;
+    });
+    parent.appendChild(form);
+    add(parent, "p", "Include exception handling in the proposed time. This estimate excludes product usage, licensing, implementation, support, training and other costs. A negative result indicates additional time. Capacity value is not guaranteed cash savings or ROI.");
+  }
+
   BriefAnnouncements.load().then(({ rows }) => {
     const item = rows.find((row) => row.link === params.get("id"));
     if (!item) {
@@ -34,7 +80,7 @@
     document.title = item.title + " · Satish Paul Brief";
     const back = document.getElementById("back-to-explorer");
     const query = new URLSearchParams();
-    ["date", "product", "service"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
+    ["date", "product", "service", "stage"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
     back.href = "../events/?" + query.toString() + "#explore";
     add(content, "p", item.products.join(" / ") + " · " + item.source + " · Published " + item.publishedDate, "detail-eyebrow");
     add(content, "h1", item.title);
@@ -65,6 +111,7 @@
       grid.appendChild(section);
     });
     content.appendChild(grid);
+    addValueEstimator(content);
     add(content, "h2", "Implementation considerations");
     const list = document.createElement("ul");
     item.products.forEach((area) => add(list, "li", considerations[area]));

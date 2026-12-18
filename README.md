@@ -46,11 +46,14 @@ Recommended Power Platform backend:
 
 Daily auto-update and calendar view:
 
-1. `npm run daily:update` fetches Microsoft RSS feeds, tags relevance for Tax/Audit/Advisory/IT Consulting, and writes `data/daily-articles.json`.
+1. `npm run daily:update` scans the official Microsoft RSS feeds listed on the landing page, including Power Platform and Dynamics 365, tags relevance for Tax/Audit/Advisory/IT Consulting, and writes `data/daily-articles.json`. It accepts feed entries published in the last 12 calendar months; feeds may expose only recent entries, so this is not a complete historical backfill. Invalid publication dates are skipped for newly fetched items.
 2. `.github/workflows/daily-tax-audit-it-update.yml` runs this job daily and commits refreshed data.
 3. `events/#explore` starts with service-line and product choices and filters the deduplicated archive by original publication date. The date is not the scan date. Product and service-line tags are keyword-based and may be incomplete or inaccurate.
 4. The separately authored Tax Document Intelligence guide is linked to Microsoft's December 2026 release note. The source supplies only a month, so that item appears only in the all-dates view, not on a fabricated day. Other announcement links open automatically assembled preview briefings, not individually researched field guides.
-5. Snapshots are retained going forward. The archive only contains items captured by the feed, not every Microsoft announcement or dates before collection began. If all feeds fail, the update fails without overwriting the archive.
+5. On a successful scan, snapshots and dated articles older than 12 calendar months are removed from the current archive. Undated existing articles are preserved. The archive contains only items captured by the feeds, not every Microsoft announcement. If all feeds fail, the update fails without overwriting or pruning the archive; partial failures are identified in the landing page. Git history retains older revisions, so this does not reclaim their repository storage.
+6. Release-stage filters use explicit title signals only. Unspecified or conflicting statuses are labeled unspecified; titles can describe more than one feature or an outdated stage. Always verify status and availability in the original source. Public roadmap and release-plan pages are linked for research but are not automatically ingested.
+7. `node scripts/daily-tax-audit-it-update.js --backfill` attempts to retrieve paginated history for the Microsoft 365, Azure, Dynamics 365, Power Platform and Security blogs. Other feeds are scanned only at their current page. Feed pagination and publication dates can be incomplete or out of order, so this is not a guarantee of exhaustive coverage. Failed sources are reported and their existing archived articles are retained.
+8. New daily snapshots contain only new or changed records compared with earlier snapshots, reducing repeated storage. Existing historical snapshots are preserved until they expire.
 
 **What's new from Microsoft, and why it matters to you.** A free, five-minute weekly digest of *public* Microsoft updates, curated by industry: what's new and why it matters, in five minutes or less.
 
