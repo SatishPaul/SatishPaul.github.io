@@ -80,15 +80,21 @@
     h3 { line-height: 1.3; }
     .lead { font-size: 1.17rem; max-width: 60ch; color: var(--cp-text-muted); }
     .meta { font-size: .86rem; color: var(--cp-text-muted); }
-    .cover { border: 1px solid var(--cp-border); background: var(--cp-surface); border-radius: 16px; padding: 28px; }
-    .cover-head { display: flex; justify-content: space-between; gap: 12px; font-size: .8rem; color: var(--cp-text-muted); border-bottom: 1px solid var(--cp-border); padding-bottom: 16px; }
-    .cover h2 { font-size: 1.4rem; margin: 24px 0 4px; }
-    .cover p { margin: 0; }
-    .fake-lines { display: grid; gap: 12px; margin: 28px 0; }
-    .fake-lines span { display: block; height: 9px; border-radius: 9px; background: var(--cp-border); }
-    .fake-lines span:nth-child(2) { width: 78%; }
-    .fake-lines span:nth-child(3) { width: 90%; }
-    .cover-footer { background: var(--cp-accent-soft); color: var(--cp-text); padding: 15px; border-radius: 10px; font-size: .88rem; }
+    .cover { margin: 0; border: 1px solid var(--cp-border); background: var(--cp-surface); border-radius: 16px; padding: 20px; box-shadow: var(--cp-shadow); }
+    .sample-label { color: var(--cp-accent); font-size: .74rem; font-weight: 800; letter-spacing: .08em; }
+    .sample-form { margin-top: 12px; border: 1px solid var(--cp-border-strong); font-size: .82rem; line-height: 1.35; }
+    .sample-top { display: flex; justify-content: space-between; gap: 16px; padding: 12px; border-bottom: 2px solid var(--cp-border-strong); }
+    .sample-top strong { display: block; font-size: 1.3rem; line-height: 1.1; }
+    .sample-top span { color: var(--cp-text-muted); }
+    .sample-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .sample-cell { min-width: 0; padding: 11px 12px; border-bottom: 1px solid var(--cp-border-strong); overflow-wrap: anywhere; }
+    .sample-cell:nth-child(odd) { border-right: 1px solid var(--cp-border-strong); }
+    .sample-cell small { display: block; margin-bottom: 6px; color: var(--cp-text-muted); font-size: .69rem; text-transform: uppercase; }
+    .sample-cell strong { display: block; }
+    .sample-amount { color: var(--cp-accent); font-size: 1.15rem; }
+    .sample-footer { padding: 10px 12px; font-weight: 700; }
+    .cover figcaption { margin-top: 12px; color: var(--cp-text-muted); font-size: .78rem; }
+    .demo-video { display: block; width: 100%; max-height: 740px; background: #111; border-radius: 12px; }
     .jump { display: flex; flex-wrap: wrap; gap: 10px 24px; border-block: 1px solid var(--cp-border); padding: 16px 0; font-size: .9rem; }
     .main { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 64px; padding: 20px 0 80px; }
     .content { min-width: 0; }
@@ -136,16 +142,23 @@
           <p class="lead">Microsoft updated its prebuilt models for selected 2026 US tax forms. Here is how a tax practice could use the capability to build a controlled, review-first intake process.</p>
           <p class="meta">Published December 17, 2026 · 10-minute read · US tax forms</p>
         </div>
-        <div class="cover" role="img" aria-label="Illustration of a sample tax document passing into a human review queue">
-          <div class="cover-head"><span>EXAMPLE DOCUMENT</span><span>REVIEW QUEUE</span></div>
-          <h2>1099-NEC</h2>
-          <p class="meta">Illustrative, synthetic information</p>
-          <div class="fake-lines" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="cover-footer"><strong>Extract → compare → review</strong><br>Nothing is filed without a professional's approval.</div>
-        </div>
+        <figure class="cover">
+          <div class="sample-label">SYNTHETIC EXAMPLE · NOT FOR FILING</div>
+          <div class="sample-form" aria-label="Fictional 1099-NEC-style example">
+            <div class="sample-top"><div><strong>1099-NEC</strong><span>Nonemployee compensation</span></div><div><strong>2026</strong><span>Illustrative form</span></div></div>
+            <div class="sample-grid">
+              <div class="sample-cell"><small>Payer</small><strong>Example Harbor LLC</strong>Fictional payer</div>
+              <div class="sample-cell"><small>1 · Nonemployee compensation</small><strong class="sample-amount">$8,740.00</strong>Amount to review</div>
+              <div class="sample-cell"><small>Recipient</small><strong>Jordan Example</strong>Fictional recipient</div>
+              <div class="sample-cell"><small>Taxpayer identifiers</small><strong>Not included</strong>Illustration only</div>
+            </div>
+            <div class="sample-footer">Review against ledger before approval →</div>
+          </div>
+          <figcaption>Original fictional illustration—not an IRS form and not the Microsoft sample used in the demo.</figcaption>
+        </figure>
       </div>
       <nav class="jump" aria-label="On this page">
-        <a href="#announcement">What's new</a><a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
+        <a href="#announcement">What's new</a><a href="#demo">Watch the demo</a><a href="#problem">The opportunity</a><a href="#workflow">The workflow</a><a href="#architecture">Architecture</a><a href="#controls">Controls</a><a href="#pilot">Pilot plan</a><a href="#sources">Sources</a>
       </nav>
       <div class="main">
         <div class="content">
@@ -162,6 +175,16 @@
               <li><strong>Engagement leaders:</strong> set quality and security expectations, define who signs off, and compare the pilot with today's manual process.</li>
             </ul>
             <p>The form-specific list is not a promise that every field, variation, or scan quality will work for your practice. Check the linked schema, test the actual inputs, and confirm current regional and licensing requirements.</p>
+          </section>
+          <section id="demo">
+            <div class="eyebrow">Watch · 46 seconds</div>
+            <h2>See sample form extraction</h2>
+            <p>This edited demonstration shows Microsoft's sample 1099-NEC in Document Intelligence Studio, including an extracted value with low confidence. It uses AI-generated narration and on-screen captions.</p>
+            <video class="demo-video" controls preload="metadata" playsinline aria-label="Demonstration of 1099-NEC sample extraction in Document Intelligence Studio">
+              <source src="tax-1099nec-demo-captioned-narrated.mp4" type="video/mp4">
+              Your browser cannot play this video. <a href="tax-1099nec-demo-captioned-narrated.mp4">Download the demonstration</a>.
+            </video>
+            <p class="meta">The video uses Microsoft's sample, not the fictional $8,740 example above. The review queue and reconciliation described below are proposed, not shown in the recording.</p>
           </section>
           <section id="problem">
             <div class="eyebrow">01 / The opportunity</div>
@@ -235,7 +258,7 @@
               <li><strong>Test failures:</strong> include a poor scan, missing value, unsupported form, duplicate, and ledger mismatch. Confirm each is visible to a human and cannot silently reach the workpaper.</li>
               <li><strong>Measure before expanding:</strong> record document handling time, field-level correction rate, exception rate, and reviewer time against a manual baseline. Do not claim a percentage improvement until measured.</li>
             </ol>
-            <div class="callout"><p><strong>Demo status:</strong> A Microsoft sample form has been analyzed in Document Intelligence Studio. The review queue and downstream workflow are proposed, and a public demo video is not yet available.</p></div>
+            <div class="callout"><p><strong>Demo scope:</strong> The recording shows extraction of a Microsoft sample in Document Intelligence Studio. The review queue and downstream workflow are proposed.</p></div>
             <h3>What to measure</h3>
             <p>Compare a representative set against the current process: minutes per form, corrections per field, exception rate, and reviewer time. Break down the results by form type and scan quality; measure accuracy on critical fields rather than assuming that a model confidence score is an accuracy percentage. Use the results to decide whether the workflow is fit for a controlled pilot—not to promise a savings target.</p>
             <h3>Questions for a client conversation</h3>
