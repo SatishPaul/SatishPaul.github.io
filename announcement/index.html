@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <script>(() => { const param = new URLSearchParams(window.location.search).get("scoutTheme"); const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.setAttribute("data-theme", theme); })();</script>
+  <title>Announcement briefing · Satish Paul Brief</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/css/announcement-explorer.css">
+</head>
+<body class="detail-body">
+  <main class="detail-wrap">
+    <a id="back-to-explorer" class="detail-back" href="../events/#explore">← Back to announcement explorer</a>
+    <article id="announcement-content" class="detail-content" aria-live="polite">Loading the briefing…</article>
+  </main>
+  <script src="../assets/js/announcement-data.js"></script>
+  <script src="../assets/js/announcement-detail.js"></script>
+</body>
+</html>

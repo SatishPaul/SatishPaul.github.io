@@ -235,9 +235,11 @@ async function main() {
 
   const fetched = await Promise.allSettled(SOURCES.map(fetchSource));
   const sourceItems = [];
-  for (const r of fetched) {
+  for (const [index, r] of fetched.entries()) {
     if (r.status === "fulfilled") sourceItems.push(...r.value);
+    else console.error(`Source failed: ${SOURCES[index].name}: ${r.reason.message}`);
   }
+  if (fetched.every(r => r.status === "rejected")) throw new Error("All daily sources failed; retaining the existing archive.");
 
   const filtered = [];
   for (const item of sourceItems) {
@@ -285,7 +287,7 @@ async function main() {
 
   const out = {
     generatedAt: new Date().toISOString(),
-    dates: keep.slice(0, 120)
+    dates: keep
   };
 
   fs.writeFileSync(DAILY_FILE, JSON.stringify(out, null, 2));

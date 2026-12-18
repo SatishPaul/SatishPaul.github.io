@@ -155,7 +155,7 @@
             <p>A tax team may receive many forms in different formats, then manually find the relevant numbers, enter them into a workpaper, and ask for missing or inconsistent information. Each handoff creates another opportunity for a misplaced document or a transcription error.</p>
             <p>Microsoft's <a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/tax-document?view=doc-intel-4.0.0">Document Intelligence US tax models</a> extract fields from supported forms and return structured data. The v4.0 unified US tax model identifies supported W-2, 1098, 1040, and 1099 forms; Microsoft also lists specialized models such as <code>prebuilt-tax.us.1099NEC</code>. Support varies by model and version, and the documentation describes certain English-language forms—not every jurisdiction or tax document.</p>
             <p><strong>Why it matters to a professional-services firm:</strong> extraction can take repetitive keying out of the first pass, giving preparers a structured queue for their judgment. The opportunity is better traceability and less manual re-entry—not a guarantee of savings or tax accuracy.</p>
-            <div class="callout"><p><strong>Scope:</strong> This is a proposed design and an illustrative example, not a deployed Diamond tenant demo. It does not prepare or file a return, determine tax treatment, or replace professional review.</p></div>
+            <div class="callout"><p><strong>Scope:</strong> The architecture and reconciliation example are proposed, not a deployed end-to-end workflow. They do not prepare or file a return, determine tax treatment, or replace professional review.</p></div>
           </section>
           <section id="workflow">
             <div class="eyebrow">02 / A day in the workflow</div>
@@ -219,7 +219,7 @@
               <li><strong>Test failures:</strong> include a poor scan, missing value, unsupported form, duplicate, and ledger mismatch. Confirm each is visible to a human and cannot silently reach the workpaper.</li>
               <li><strong>Measure before expanding:</strong> record document handling time, field-level correction rate, exception rate, and reviewer time against a manual baseline. Do not claim a percentage improvement until measured.</li>
             </ol>
-            <div class="callout"><p><strong>Demo status:</strong> A Diamond tenant build and public demo video are not yet available. They will be added only after access, the working flow, and permission to publish the recording are verified.</p></div>
+            <div class="callout"><p><strong>Demo status:</strong> A Microsoft sample form has been analyzed in Document Intelligence Studio. The review queue and downstream workflow are proposed, and a public demo video is not yet available.</p></div>
           </section>
           <section id="sources">
             <div class="eyebrow">06 / Further reading</div>

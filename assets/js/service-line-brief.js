@@ -197,37 +197,12 @@
       return;
     }
 
-    const view = item.industryView || {};
-    const serviceLines = (view.serviceLines || []).filter(Boolean);
-    const bullets = (view.applicationAngles && view.applicationAngles.length)
-      ? view.applicationAngles
-      : deriveApplicationBullets(serviceLines, item.title);
-    const nextActions = (view.recommendedActions && view.recommendedActions.length)
-      ? view.recommendedActions
-      : [
-        `Update your ${industry} playbook with a short applicability note for this release.`,
-        "Pick one in-flight engagement and test where this improves speed, quality, or control coverage.",
-        "Prepare a client-facing talking point that ties this announcement to measurable business outcomes."
-      ];
-    const serviceLineChips = serviceLines.length
-      ? serviceLines.map((line) => `<span class="sl-chip">${safe(line)}</span>`).join("")
-      : `<span class="sl-chip">${safe(industry)} Core Service</span>`;
-    const why = view.whyItMatters || `This update materially affects ${industry} delivery planning.`;
-
     detail.innerHTML = `
-      <h2><a href="${safe(item.link)}" target="_blank" rel="noopener">${safe(item.title)}</a></h2>
+      <h2><a href="../announcement/?id=${encodeURIComponent(item.link)}&amp;service=${encodeURIComponent(industry)}">${safe(item.title)}</a></h2>
       <p class="sl-muted">${safe(item.source)} · Published ${safe(item.publishedDate)} · Captured ${safe(item.snapshotDate)}</p>
-      <div class="sl-chip-row">${serviceLineChips}</div>
-      <p>${safe(buildDetailedWriteUp(item))}</p>
-      <h3 class="sl-section-title">Why this matters to ${safe(industry)}</h3>
-      <p>${safe(why)}</p>
-      <h3 class="sl-section-title">How to apply this in client work</h3>
-      <ul>${bullets.map((b) => `<li>${safe(b)}</li>`).join("")}</ul>
-      <h3 class="sl-section-title">Recommended immediate actions</h3>
-      <ul>
-        ${nextActions.map((x) => `<li>${safe(x)}</li>`).join("")}
-      </ul>
-      <div class="sl-visual">${renderImpactVisual(item)}</div>
+      <p>${safe(item.summary || "Source summary unavailable.")}</p>
+      <p class="sl-muted">This service-line match is automatically suggested, not individually verified.</p>
+      <p><a class="sl-btn" href="../announcement/?id=${encodeURIComponent(item.link)}&amp;service=${encodeURIComponent(industry)}">Read the briefing →</a></p>
     `;
   }
 
@@ -293,10 +268,12 @@
     if (!response.ok) throw new Error("Could not load daily articles feed.");
     const payload = await response.json();
     const rows = [];
+    const seen = new Set();
     (payload.dates || []).forEach((snapshot) => {
       (snapshot.articles || []).forEach((article) => {
         const industryView = industryViewForArticle(article);
-        if (!industryView) return;
+        if (!industryView || seen.has(article.link)) return;
+        seen.add(article.link);
         rows.push({
           snapshotDate: snapshot.date,
           title: article.title,
