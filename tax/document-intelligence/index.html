@@ -71,9 +71,24 @@
     a { color: var(--cp-link); text-underline-offset: .2em; }
     a:focus-visible { outline: 3px solid var(--cp-accent); outline-offset: 3px; }
     .wrap { max-width: 1180px; margin: auto; padding: 0 24px; }
-    .top { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--cp-border); font-size: .9rem; }
+    .top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--cp-border); font-size: .9rem; }
     .top strong { color: var(--cp-text); }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); gap: 48px; align-items: center; padding: 70px 0 62px; }
+    .top-links { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .home-link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cp-border-strong); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); font-weight: 700; text-decoration: none; }
+    .home-link:hover, .browse-link:hover { border-color: var(--cp-accent); }
+    .browse { margin-top: 24px; padding: 20px 24px; border: 1px solid var(--cp-border); border-radius: 16px; background: var(--cp-surface); }
+    .browse-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; align-items: baseline; }
+    .browse-heading h2 { margin: 0; font-size: 1.15rem; letter-spacing: 0; }
+    .browse-heading a { font-size: .9rem; font-weight: 700; }
+    .browse p { margin: 8px 0 16px; color: var(--cp-text-muted); font-size: .9rem; }
+    .browse-row + .browse-row { margin-top: 16px; }
+    .browse-label { display: block; margin-bottom: 7px; color: var(--cp-text-muted); font-size: .78rem; font-weight: 700; }
+    .browse-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .browse-link, .browse-current { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cp-border-strong); border-radius: 10px; font-size: .9rem; font-weight: 650; }
+    .browse-link { color: var(--cp-text); text-decoration: none; }
+    .browse-current { border-color: var(--cp-accent); background: var(--cp-accent); color: var(--cp-accent-fg); }
+    .browse-current small { margin-left: 7px; font-size: .72rem; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .75fr); gap: 48px; align-items: center; padding: 48px 0 62px; }
     .eyebrow { color: var(--cp-accent); text-transform: uppercase; font-size: .76rem; font-weight: 750; letter-spacing: .13em; }
     h1 { font-size: clamp(2.5rem, 5vw, 4.7rem); line-height: 1.04; letter-spacing: -.045em; margin: 18px 0; max-width: 15ch; }
     h2 { font-size: clamp(1.6rem, 2.8vw, 2.45rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 18px; }
@@ -131,10 +146,39 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a href="../../events/?service=Tax&amp;product=Azure#explore">← Tax + Azure updates</a>
+      <nav class="top-links" aria-label="Site navigation">
+        <a class="home-link" href="../../events/">← Home</a>
+        <a href="../../events/?service=Tax&amp;product=Azure#explore">All Tax + Azure updates</a>
+      </nav>
       <strong>Satish Paul Brief / Field guide</strong>
     </header>
     <main>
+      <nav class="browse" aria-labelledby="browse-heading">
+        <div class="browse-heading">
+          <h2 id="browse-heading">Explore Microsoft updates</h2>
+          <a href="../../events/#explore">Open all filters →</a>
+        </div>
+        <p>This guide is for Tax and Azure. Choose another service line or topic to browse its announcements.</p>
+        <div class="browse-row">
+          <span class="browse-label">Service line · this article: Tax</span>
+          <div class="browse-options">
+            <span class="browse-current" aria-current="true">Tax <small>Current guide</small></span>
+            <a class="browse-link" href="../../events/?service=Audit#explore">Audit</a>
+            <a class="browse-link" href="../../events/?service=Advisory#explore">Advisory</a>
+            <a class="browse-link" href="../../events/?service=IT%20Consulting#explore">IT Consulting</a>
+          </div>
+        </div>
+        <div class="browse-row">
+          <span class="browse-label">Topic · this article: Azure</span>
+          <div class="browse-options">
+            <span class="browse-current" aria-current="true">Azure <small>Current guide</small></span>
+            <a class="browse-link" href="../../events/?service=Tax&amp;product=Modern%20Work#explore">Modern Work</a>
+            <a class="browse-link" href="../../events/?service=Tax&amp;product=Security#explore">Security</a>
+            <a class="browse-link" href="../../events/?service=Tax&amp;product=Fabric#explore">Fabric</a>
+            <a class="browse-link" href="../../events/?service=Tax&amp;product=Business%20Process#explore">Business Process</a>
+          </div>
+        </div>
+      </nav>
       <div class="hero">
         <div>
           <div class="eyebrow">Tax · Azure · In-depth announcement guide</div>
