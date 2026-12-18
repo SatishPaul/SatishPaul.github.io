@@ -13,7 +13,7 @@
 <body>
   <header class="site-header">
     <div class="page-width header-inner">
-      <a class="brand" href="../">SATISH PAUL <span>BRIEF</span></a>
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SATISH PAUL <span>BRIEF</span></a>
       <nav aria-label="Main navigation">
         <a href="#explore">Explore updates</a><a href="../tax/document-intelligence/">Tax field guide</a><a href="../brief/#subscribe">Subscribe</a>
       </nav>
@@ -25,12 +25,33 @@
         <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES</p>
         <h1>Find the update.<br><em>See what it means for your work.</em></h1>
         <p>Start with your practice, then choose a Microsoft product. Browse the latest announcements and explore a detailed Tax example.</p>
+        <a class="hero-action" href="#explore">Explore updates <span aria-hidden="true">↓</span></a>
       </div>
-      <a class="hero-feature" href="../tax/document-intelligence/">
-        <span>IN-DEPTH PILOT · TAX + AZURE</span>
-        <strong>From tax forms to a review-ready workpaper</strong>
-        <small>See the workflow, architecture and controls →</small>
-      </a>
+      <div class="hero-visual">
+        <svg class="hero-illustration" viewBox="0 0 480 235" role="img" aria-labelledby="visual-title visual-desc">
+          <title id="visual-title">From announcement to practical insight</title>
+          <desc id="visual-desc">An illustrated document flows to a review panel, representing a Microsoft update translated into practical guidance.</desc>
+          <rect class="illustration-back" x="30" y="25" width="216" height="164" rx="12"/>
+          <rect class="illustration-blue" x="30" y="25" width="216" height="30" rx="12"/>
+          <path class="illustration-blue" d="M30 43h216v12H30z"/>
+          <circle class="illustration-white" cx="47" cy="40" r="3"/><circle class="illustration-white" cx="59" cy="40" r="3"/><circle class="illustration-white" cx="71" cy="40" r="3"/>
+          <rect class="illustration-paper" x="49" y="70" width="103" height="100" rx="5"/>
+          <path class="illustration-line" d="M63 88h61M63 101h75M63 114h66M63 127h51"/>
+          <rect class="illustration-yellow" x="63" y="143" width="51" height="10" rx="5"/>
+          <rect class="illustration-green" x="168" y="75" width="55" height="55" rx="10"/>
+          <path class="illustration-check" d="m182 102 10 10 19-22"/>
+          <path class="illustration-arrow" d="M231 143h53m-11-9 11 9-11 9"/>
+          <rect class="illustration-panel" x="282" y="73" width="170" height="138" rx="12"/>
+          <rect class="illustration-red" x="299" y="91" width="8" height="35" rx="4"/>
+          <path class="illustration-line" d="M320 99h108M320 113h83M299 146h129M299 160h101M299 174h114"/>
+          <rect class="illustration-blue" x="299" y="185" width="68" height="9" rx="4"/>
+        </svg>
+        <a class="hero-feature" href="../tax/document-intelligence/">
+          <span>IN-DEPTH PILOT · TAX + AZURE</span>
+          <strong>From tax forms to a review-ready workpaper</strong>
+          <small>See the workflow, architecture and controls →</small>
+        </a>
+      </div>
     </section>
     <section class="explorer" id="explore" aria-labelledby="explorer-heading">
       <div class="section-heading">
@@ -39,11 +60,11 @@
         <p>Choose the team you work in. You can change your selection at any time.</p>
       </div>
       <div class="filter-options service-options" role="group" aria-label="Service line">
-        <button type="button" data-filter="explorer-service" data-value="" aria-pressed="true"><strong>All practices</strong><span>See the complete feed</span></button>
-        <button type="button" data-filter="explorer-service" data-value="Tax" aria-pressed="false"><strong>Tax</strong><span>Compliance &amp; tax technology</span></button>
-        <button type="button" data-filter="explorer-service" data-value="Audit" aria-pressed="false"><strong>Audit</strong><span>Evidence &amp; assurance</span></button>
-        <button type="button" data-filter="explorer-service" data-value="Advisory" aria-pressed="false"><strong>Advisory</strong><span>Risk &amp; transformation</span></button>
-        <button type="button" data-filter="explorer-service" data-value="IT Consulting" aria-pressed="false"><strong>IT Consulting</strong><span>Cloud &amp; delivery</span></button>
+        <button type="button" data-filter="explorer-service" data-value="" aria-pressed="true"><span class="practice-icon icon-all" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><strong>All practices</strong><span>See the complete feed</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Tax" aria-pressed="false"><span class="practice-icon icon-tax" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></svg></span><strong>Tax</strong><span>Compliance &amp; tax technology</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Audit" aria-pressed="false"><span class="practice-icon icon-audit" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m14.5 14.5 5.5 5.5M7 10l2 2 4-4"/></svg></span><strong>Audit</strong><span>Evidence &amp; assurance</span></button>
+        <button type="button" data-filter="explorer-service" data-value="Advisory" aria-pressed="false"><span class="practice-icon icon-advisory" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4m0 16h16M8 16l4-5 3 2 5-7M16 6h4v4"/></svg></span><strong>Advisory</strong><span>Risk &amp; transformation</span></button>
+        <button type="button" data-filter="explorer-service" data-value="IT Consulting" aria-pressed="false"><span class="practice-icon icon-it" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17a4 4 0 0 1-.2-8A5.5 5.5 0 0 1 17.4 8a4.5 4.5 0 0 1 .1 9zM9 14l-2 2 2 2m6-4 2 2-2 2"/></svg></span><strong>IT Consulting</strong><span>Cloud &amp; delivery</span></button>
       </div>
       <label class="sr-only" for="explorer-service">Service line</label>
       <select class="sr-only" id="explorer-service" tabindex="-1" aria-hidden="true"><option value="">All service lines</option><option>Tax</option><option>Audit</option><option>Advisory</option><option>IT Consulting</option></select>
@@ -77,7 +98,7 @@
       <div><a href="../brief/">Browse editions</a> · <a href="../manage-preferences/">Manage preferences</a> · <a href="../unsubscribe/">Unsubscribe</a></div>
     </section>
   </main>
-  <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives</footer>
+  <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives · Not an official Microsoft website</footer>
   <script src="../assets/js/announcement-data.js?v=tax-pilot-1"></script>
   <script src="../assets/js/announcement-explorer.js?v=tax-pilot-1"></script>
 </body>
