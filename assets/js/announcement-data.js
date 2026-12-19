@@ -20,6 +20,17 @@
     briefingPath: "../tax/document-intelligence/"
   }];
 
+  const guides = {
+    "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/16/business-central-expense-agent/": {
+      id: "expense-agent",
+      practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/power-platform/blog/power-pages/introducing-near-real-time-data-refresh-for-power-pages/": {
+      id: "power-pages-refresh",
+      practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    }
+  };
+
   function products(article) {
     const text = [article.title, article.summary, article.source].join(" ");
     const matches = areas.filter((area) => area[1].test(text)).map((area) => area[0]);
@@ -44,17 +55,31 @@
       (snapshot.articles || []).forEach((article) => {
         if (!article.link || seen.has(article.link) || !/^\d{4}-\d{2}-\d{2}$/.test(article.publishedDate || "")) return;
         seen.add(article.link);
-        rows.push({ ...article, products: products(article), releaseStage: releaseStage(article) });
+        const guide = guides[article.link];
+        const industries = (article.industries || []).slice();
+        if (guide) guide.practices.forEach((name) => {
+          if (!industries.some((entry) => entry.name === name)) industries.push({ name, editorialPerspective: true });
+        });
+        rows.push({ ...article, industries, products: products(article), releaseStage: releaseStage(article), guideId: guide && guide.id });
       });
     });
     return rows.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.title.localeCompare(b.title));
+  }
+
+  function currentCurated(generatedAt) {
+    const scan = new Date(generatedAt);
+    if (Number.isNaN(scan.getTime())) return [];
+    const cutoff = new Date(Date.UTC(scan.getUTCFullYear() - 1, scan.getUTCMonth(), 1)).toISOString().slice(0, 7);
+    const latest = scan.toISOString().slice(0, 7);
+    return curated.filter((item) => item.publishedMonth >= cutoff && item.publishedMonth <= latest)
+      .map((item) => ({ ...item, releaseStage: releaseStage(item) }));
   }
 
   async function load() {
     const response = await fetch("../data/daily-articles.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Article feed returned HTTP " + response.status);
     const payload = await response.json();
-    return { rows: flatten(payload), curated: curated.map((item) => ({ ...item, releaseStage: releaseStage(item) })), generatedAt: payload.generatedAt, failedSources: payload.failedSources || [] };
+    return { rows: flatten(payload), curated: currentCurated(payload.generatedAt), generatedAt: payload.generatedAt, failedSources: payload.failedSources || [] };
   }
 
   root.BriefAnnouncements = { load, flatten, products, releaseStage };

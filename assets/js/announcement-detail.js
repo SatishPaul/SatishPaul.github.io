@@ -16,6 +16,52 @@
     "Fabric": "For analytics, examine source-data quality, lineage, access controls, capacity, and how results will be validated.",
     "Other": "Confirm the relevant product, availability, prerequisites, and limitations in the original Microsoft source."
   };
+  const guides = {
+    "expense-agent": {
+      reported: "Microsoft announced general availability of Expense Agent for Dynamics 365 Business Central on December 16, 2026. It describes receipt capture and extraction, policy checks, approvals, travel requests and corporate-card matching. Microsoft Learn describes Business Central online: employees review expenses, approvers make decisions, and authorized users manually post approved reports.",
+      scenario: "A professional-services firm could use a controlled travel-and-expense workflow for client engagements: an employee submits a receipt, verifies the extracted merchant, date, amount and category, and assigns the expense to the appropriate engagement. An approver checks the report before finance posts it. Client billing, tax treatment and the firm's own controls still require validation.",
+      perspectives: {
+        "Tax": "Review proposed VAT and withholding amounts against local rules and receipt evidence before posting. The announcement describes suggestions, not a tax determination.",
+        "Audit": "Inspect approval history, supporting receipts, policy exceptions and manual-posting permissions. Define evidence retention and test how overrides are recorded.",
+        "Advisory": "Map the current travel-to-reimbursement process and handoffs, then assess whether fewer missing receipts or faster approvals justify a controlled rollout.",
+        "IT Consulting": "Assess Business Central online setup, identity, roles, integrations, data residency and supported languages; validate deployment and ongoing ownership with the client."
+      },
+      controls: [
+        "Keep employee review, independent approvals and authorized posting in the process. Test policy exceptions, duplicates and incorrect extraction; AI-assisted evaluation must be enabled.",
+        "Validate personal and client data handling, retention, access and any cross-geography AI data movement with the organization's policies.",
+        "Confirm available functionality, subscriptions, country and language support for the specific environment; do not assume one announcement defines all licensing requirements."
+      ],
+      value: "Illustrative example, not a Microsoft benchmark: 2,400 expense reports per year × 3 minutes saved per report ÷ 60 = 120 hours of potential staff capacity. At an assumed $60 fully loaded hourly rate, that is $7,200 in gross capacity value. The estimate assumes review and exceptions are already included in the future-state time; it excludes licensing, implementation, support and rework. Measure actual end-to-end times and quality before making an ROI claim.",
+      steps: [
+        "Baseline a sample of current reports, including employee preparation, approvals, exception handling and finance posting.",
+        "Configure a limited group, policies and approvers; use representative receipts and check extraction, tax suggestions and authorization.",
+        "Compare complete processing time and exception rates, review audit evidence, and decide whether the results justify expansion."
+      ],
+      documentation: "https://learn.microsoft.com/en-us/dynamics365/business-central/expense-management/expense-agent"
+    },
+    "power-pages-refresh": {
+      reported: "Microsoft's December 17, 2026 announcement describes near-real-time server-side cache invalidation when Dataverse data used by a Power Pages site changes outside the site. Microsoft says invalidation typically occurs 15–20 seconds after a committed change, with updated data retrieved on the next request. The announcement does not give a guaranteed maximum or specify a release stage.",
+      scenario: "A firm could display engagement-request status in a client portal while staff update the underlying Dataverse record through a model-driven app or automation. After the update, the next page request may show fresher status. This is a proposed use case: test it in the target environment before relying on it for a client commitment.",
+      perspectives: {
+        "Tax": "A tax client portal could show a request's status after staff update it. Confirm access to each engagement and avoid exposing sensitive client data.",
+        "Audit": "A portal could show whether requested evidence was received. Fresh status is not proof of evidence completeness, integrity, or audit sufficiency.",
+        "Advisory": "Assess whether reducing stale portal statuses would reduce status inquiries or handoff friction, and compare the benefit with implementation effort.",
+        "IT Consulting": "Test external creates, updates and deletes on tracked Dataverse tables, plus portal permissions, cache behavior, user refresh and high-volume delays."
+      },
+      controls: [
+        "Enable Dataverse change tracking on the relevant tables. Tables without it retain their existing expiration behavior.",
+        "Invalidation is asynchronous; an open browser page does not refresh itself, and heavy change volumes can increase delay. Design for stale data and verify the actual user experience.",
+        "The announcement and the linked Learn caching article describe different behavior for external changes. Verify current documentation, tenant availability and configuration before making an SLA or removing an existing workaround."
+      ],
+      value: "Illustrative example, not a product benchmark: if 1,200 avoidable status inquiries per year are reduced by 25%, and each takes 4 minutes of staff time, 300 × 4 ÷ 60 = 20 hours of potential annual capacity. At $85 per hour, gross capacity value is $1,700. This assumes the reduction is caused by better freshness and excludes development, licensing and support. Validate inquiry volumes, causality and actual timing in a pilot.",
+      steps: [
+        "Measure current update-to-visible timing and the number and cause of status inquiries; select non-sensitive representative records.",
+        "Enable change tracking where appropriate and test externally created, updated and deleted records using real portal permissions.",
+        "Measure a range of latencies under representative load, verify open-page behavior, and document fallback and escalation paths before rollout."
+      ],
+      documentation: "https://learn.microsoft.com/en-us/power-pages/admin/clear-server-side-cache"
+    }
+  };
 
   function add(parent, tag, text, className) {
     const el = document.createElement(tag);
@@ -84,9 +130,10 @@
     back.href = "../events/?" + query.toString() + "#explore";
     add(content, "p", item.products.join(" / ") + " · " + item.source + " · Published " + item.publishedDate, "detail-eyebrow");
     add(content, "h1", item.title);
-    add(content, "p", "An automatically assembled briefing for professional-services teams. Product and service-line tags are keyword suggestions, not editorial verification.", "detail-notice");
+    const guide = guides[item.guideId];
+    add(content, "p", guide ? "Researched guide based on the cited Microsoft announcement and documentation. Practice scenarios and value estimates are illustrative, not product guarantees." : "An automatically assembled briefing for professional-services teams. Product and service-line tags are keyword suggestions, not editorial verification.", "detail-notice");
     add(content, "h2", "What Microsoft reported");
-    add(content, "p", (item.summary || "A source summary is not available.").replace(/\s+The post .+ appeared first on .+\.?\s*$/i, ""));
+    add(content, "p", guide ? guide.reported : (item.summary || "A source summary is not available.").replace(/\s+The post .+ appeared first on .+\.?\s*$/i, ""));
     const source = document.createElement("a");
     const url = new URL(item.link);
     if (url.protocol !== "https:") throw new Error("Unexpected source link protocol");
@@ -95,8 +142,12 @@
     source.rel = "noopener noreferrer";
     source.textContent = "Read the original Microsoft source ↗";
     content.appendChild(source);
-    add(content, "h2", "Questions for your practice");
-    add(content, "p", "These are possible discussion prompts, not evidence that the announcement addresses every use case. Validate applicability with the source and your client context.");
+    if (guide) {
+      add(content, "h2", "How it could work");
+      add(content, "p", guide.scenario);
+    }
+    add(content, "h2", guide ? "Applications by service line" : "Questions for your practice");
+    add(content, "p", guide ? "These are proposed applications, not claims that Microsoft designed the feature specifically for these practices." : "These are possible discussion prompts, not evidence that the announcement addresses every use case. Validate applicability with the source and your client context.");
     const grid = document.createElement("div");
     grid.className = "detail-grid";
     const order = Object.keys(perspectives);
@@ -105,24 +156,35 @@
     shown.forEach((name) => {
       const section = document.createElement("section");
       const matched = (item.industries || []).some((entry) => entry.name === name);
-      add(section, "p", matched ? "AUTOMATICALLY TAGGED" : "ADDITIONAL PERSPECTIVE", "detail-label");
+      add(section, "p", guide ? "ILLUSTRATIVE APPLICATION" : matched ? "AUTOMATICALLY TAGGED" : "ADDITIONAL PERSPECTIVE", "detail-label");
       add(section, "h3", name);
-      add(section, "p", perspectives[name]);
+      add(section, "p", guide ? guide.perspectives[name] : perspectives[name]);
       grid.appendChild(section);
     });
     content.appendChild(grid);
+    if (guide) {
+      add(content, "h2", "Illustrative business value");
+      add(content, "p", guide.value);
+    }
     addValueEstimator(content);
     add(content, "h2", "Implementation considerations");
     const list = document.createElement("ul");
-    item.products.forEach((area) => add(list, "li", considerations[area]));
+    if (guide) guide.controls.forEach((control) => add(list, "li", control));
+    else item.products.forEach((area) => add(list, "li", considerations[area]));
     add(list, "li", "Verify current availability, licensing, data handling, and any claims before sharing a recommendation.");
     content.appendChild(list);
-    add(content, "h2", "Go deeper");
-    add(content, "p", "For an example of a researched workflow, architecture, and controls, explore the Tax Document Intelligence field guide. It is a separate example and is not necessarily about this announcement.");
-    const guide = document.createElement("a");
-    guide.href = "../tax/document-intelligence/";
-    guide.textContent = "Explore the Tax field guide →";
-    content.appendChild(guide);
+    if (guide) {
+      add(content, "h2", "A practical evaluation");
+      const steps = document.createElement("ol");
+      guide.steps.forEach((step) => add(steps, "li", step));
+      content.appendChild(steps);
+      const documentation = document.createElement("a");
+      documentation.href = guide.documentation;
+      documentation.target = "_blank";
+      documentation.rel = "noopener noreferrer";
+      documentation.textContent = "Read Microsoft Learn documentation ↗";
+      content.appendChild(documentation);
+    }
   }).catch((error) => {
     content.textContent = "The announcement could not be loaded. Please try again later.";
     console.error(error);

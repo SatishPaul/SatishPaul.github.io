@@ -113,6 +113,17 @@ test("deduplicates snapshots and keeps original publication dates", () => {
   assert.equal(rows.length, 2);
 });
 
+test("marks researched guides and adds editorial practice perspectives without duplicates", () => {
+  const rows = flatten({ dates: [{ articles: [{
+    title: "Power Pages", publishedDate: "2026-12-17",
+    link: "https://www.microsoft.com/en-us/power-platform/blog/power-pages/introducing-near-real-time-data-refresh-for-power-pages/",
+    industries: [{ name: "IT Consulting" }]
+  }] }] });
+  assert.equal(rows[0].guideId, "power-pages-refresh");
+  assert.deepEqual(plain(rows[0].industries.map(item => item.name)), ["IT Consulting", "Tax", "Audit", "Advisory"]);
+  assert.equal(rows[0].industries[1].editorialPerspective, true);
+});
+
 test("keeps the curated tax announcement's month distinct from an exact publication date", async () => {
   context.fetch = async () => ({ ok: true, json: async () => ({ dates: [], generatedAt: "2026-12-18T00:00:00Z" }) });
   const { curated } = await context.window.BriefAnnouncements.load();
@@ -120,4 +131,6 @@ test("keeps the curated tax announcement's month distinct from an exact publicat
   assert.equal(curated[0].publishedMonth, "2026-12");
   assert.equal(curated[0].publishedDate, undefined);
   assert.equal(curated[0].briefingPath, "../tax/document-intelligence/");
+  context.fetch = async () => ({ ok: true, json: async () => ({ dates: [], generatedAt: "2028-01-01T00:00:00Z" }) });
+  assert.equal((await context.window.BriefAnnouncements.load()).curated.length, 0);
 });

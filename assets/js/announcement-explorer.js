@@ -32,7 +32,7 @@
       (!product.value || item.products.includes(product.value)) &&
       (!service.value || item.industries.some((entry) => entry.name === service.value)) &&
       (!stage.value || item.releaseStage === stage.value));
-    $("explorer-count").textContent = `${selected.length + featured.length} ${selected.length + featured.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : " · all dates"}`;
+    $("explorer-count").textContent = `${selected.length + featured.length} ${selected.length + featured.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : " · available dates"}`;
     results.replaceChildren();
     if (!selected.length && !featured.length) {
       results.appendChild(node("p", "explorer-empty", "No matching announcements. Try another date or release stage, or clear a filter."));
@@ -54,7 +54,7 @@
       tags.appendChild(node("span", "service-tag", item.releaseStage === "Unspecified" ? "Stage unspecified" : item.releaseStage + " · title signal"));
       (item.industries || []).forEach((entry) => tags.appendChild(node("span", "service-tag", entry.name)));
       card.appendChild(tags);
-      card.appendChild(node("span", "explorer-read", item.briefingPath ? "Read the in-depth Tax guide →" : "Open preview briefing →"));
+      card.appendChild(node("span", "explorer-read", item.briefingPath || item.guideId ? "Read the researched guide →" : "Open automated briefing →"));
       results.appendChild(card);
     });
     $("explorer-prev").disabled = !dates.length || (!!date.value && !dates.some((d) => d < date.value));
@@ -109,11 +109,17 @@
     setOption(product, params.get("product"));
     setOption(service, params.get("service"));
     setOption(stage, params.get("stage"));
-    $("explorer-status").textContent = "Feed updated " + new Date(data.generatedAt).toLocaleString() + ". Tags are automated; preview briefings are not in-depth guides. Month-only updates appear under all dates.";
+    const coverage = `${prettyDate(dates[0])} to ${prettyDate(dates[dates.length - 1])}`;
+    $("hero-coverage").textContent = `Available announcements: ${coverage}. Rolling 12-month archive; coverage is not exhaustive.`;
+    const guides = rows.filter((item) => item.guideId).length + curated.filter((item) => item.briefingPath).length;
+    $("guide-status").textContent = `${guides} researched guides are available in the current archive. Other announcements have automated briefings; their practice and product tags are suggestions.`;
+    $("explorer-status").textContent = `Available dated announcements: ${coverage}. The archive retains a rolling 12 months after successful scans, but sources and dates may have gaps. Feed updated ${new Date(data.generatedAt).toLocaleString()}. Month-only updates appear under available dates, not on a specific day.`;
     if (data.failedSources.length) $("explorer-status").textContent += " Latest scan could not read: " + data.failedSources.join(", ") + ". Results may be incomplete.";
     render();
   }).catch((error) => {
     $("explorer-count").textContent = "Announcements could not be loaded";
+    $("hero-coverage").textContent = "Announcement coverage could not be loaded.";
+    $("guide-status").textContent = "Guide availability could not be loaded.";
     $("explorer-status").textContent = "Please try again later.";
     console.error(error);
   });

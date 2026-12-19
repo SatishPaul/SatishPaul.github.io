@@ -15,7 +15,7 @@
     <div class="page-width header-inner">
       <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>SATISH PAUL <span>BRIEF</span></a>
       <nav aria-label="Main navigation">
-        <a href="#explore">Explore updates</a><a href="../tax/document-intelligence/">Tax field guide</a><a href="../brief/#subscribe">Subscribe</a>
+        <a href="#explore">Explore updates</a><a href="#explorer-results">Browse announcements</a><a href="../brief/#subscribe">Subscribe</a>
       </nav>
     </div>
   </header>
@@ -23,8 +23,9 @@
     <section class="landing-hero">
       <div>
         <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES INDUSTRY</p>
-        <h1>Find the update.<br><em>See what it means for your work.</em></h1>
-        <p>Microsoft updates for the professional services industry: <strong>Tax, Audit, Advisory and IT Consulting.</strong> Choose your practice and a product to explore what may matter to your work.</p>
+        <h1>Microsoft features for <em>professional services.</em></h1>
+        <p>Discover what's new from Microsoft and how it could apply to <strong>Tax, Audit, Advisory and IT Consulting</strong>—from practical use cases and controls to potential business value.</p>
+        <p id="hero-coverage" role="status">Loading announcement coverage…</p>
         <a class="hero-action" href="#explore">Explore updates <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-visual">
@@ -46,11 +47,11 @@
           <path class="illustration-line" d="M320 99h108M320 113h83M299 146h129M299 160h101M299 174h114"/>
           <rect class="illustration-blue" x="299" y="185" width="68" height="9" rx="4"/>
         </svg>
-        <a class="hero-feature" href="../tax/document-intelligence/">
-          <span>IN-DEPTH PILOT · TAX + AZURE</span>
-          <strong>From tax forms to a review-ready workpaper</strong>
-          <small>See the workflow, architecture and controls →</small>
-        </a>
+        <div class="hero-feature">
+          <span>FROM FEATURES TO PRACTICE</span>
+          <strong>Choose a service line. Explore the application.</strong>
+          <small>Find Microsoft updates by product, release stage and date. Selected announcements include researched guides.</small>
+        </div>
       </div>
     </section>
     <section class="explorer" id="explore" aria-labelledby="explorer-heading">
@@ -104,7 +105,7 @@
       </div>
       <div class="explorer-dates date-nav"><button type="button" id="explorer-prev">← Previous available date</button><button type="button" id="explorer-next">Next available date →</button></div>
       <div class="explorer-results-heading"><h3 id="explorer-count" aria-live="polite">Loading announcements…</h3><p id="explorer-status" role="status"></p></div>
-      <p class="preview-note"><strong>Try the pilot:</strong> Select Tax + Azure, then open the in-depth guide. Other announcement pages are short previews, not finished articles.</p>
+      <p class="preview-note" id="guide-status">Some announcements have researched guides; others have automatically assembled briefings.</p>
       <div id="explorer-results" class="explorer-results"></div>
       <details class="official-sources">
         <summary>Official Microsoft sources scanned</summary>
@@ -119,7 +120,7 @@
     </section>
   </main>
   <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives · Not an official Microsoft website</footer>
-  <script src="../assets/js/announcement-data.js?v=release-stage-1"></script>
-  <script src="../assets/js/announcement-explorer.js?v=release-stage-1"></script>
+  <script src="../assets/js/announcement-data.js?v=coverage-2"></script>
+  <script src="../assets/js/announcement-explorer.js?v=coverage-2"></script>
 </body>
 </html>
