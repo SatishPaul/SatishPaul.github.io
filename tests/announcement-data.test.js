@@ -189,9 +189,29 @@ test("researched source mappings render their evaluation", async () => {
     title: id, link, publishedDate: "2026-12-18", source: "Microsoft"
   })) }] });
   const detail = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "announcement-detail.js"), "utf8");
-  function element() {
+  const expectedValue = {
+    "databricks-gateway": ["30 hours", "$3,000"],
+    "perimeter-service-tags": ["5 hours", "$500"],
+    "sql-replication-lag": ["10 hours", "$1,000"],
+    "postgres-autogrow": ["4 hours", "$400"],
+    "foundry-copilot-plugin": ["24 hours", "$2,400"],
+    "document-content-updates": ["40 hours", "$3,200"],
+    "office-js-endpoint": ["10 hours", "$1,000"],
+    "azure-storage": ["8 hours", "$800"],
+    "cloud-hsm-audit": ["12 hours", "$1,500"],
+    "agent-least-privilege": ["20 hours", "$2,000"],
+    "copilot-finance": ["12 hours", "$1,200"],
+    "fabric-monitor": ["40 hours", "$3,600"],
+    "pages-auth": ["13.3 hours", "$1,200"],
+    "project-operations": ["766.7 hours", "$61,333"],
+    "erp-copilot": ["33.3 hours", "$3,000"],
+    "pages-insights": ["15 hours", "$1,500"],
+    "expense-agent": ["120 hours", "$7,200"],
+    "power-pages-refresh": ["20 hours", "$1,700"]
+  };
+  function element(tag = "") {
     return {
-      children: [], textContent: "",
+      tagName: tag.toUpperCase(), children: [], textContent: "",
       appendChild(child) { this.children.push(child); return child; },
       setAttribute() {}, addEventListener() {}
     };
@@ -222,6 +242,17 @@ test("researched source mappings render their evaluation", async () => {
     assert.ok(nodes.some(node => node.textContent === "A proposed workflow"), `${id}: proposed workflow`);
     assert.ok(nodes.some(node => node.textContent === "What to retain and how to decide"), `${id}: pilot evidence`);
     assert.ok(nodes.some(node => node.className === "detail-jump"), `${id}: section navigation`);
+    assert.ok(nodes.some(node => node.className === "value-panel"), `${id}: visual value model`);
+    for (const value of expectedValue[id]) assert.ok(nodes.some(node => node.textContent === value), `${id}: ${value}`);
+    assert.ok(nodes.some(node => node.textContent.includes("not verified savings")), `${id}: value caveat`);
+    assert.ok(!nodes.some(node => node.tagName === "INPUT" || node.tagName === "FORM"), `${id}: no calculator inputs`);
+    if (id === "expense-agent") {
+      for (const value of ["2,400", "120 hours", "$7,200"]) {
+        assert.ok(nodes.some(node => node.textContent === value), `${id}: ${value}`);
+      }
+    }
+    if (id === "project-operations") assert.ok(nodes.some(node => node.textContent === "$61,333"), `${id}: calculate from unrounded hours`);
+    if (id === "power-pages-refresh") assert.ok(nodes.some(node => node.textContent === "300"), `${id}: reduced inquiries not total inquiries`);
     assert.ok(nodes.some(node => node.href === item.link), `${id}: original source link`);
     assert.match(back.href, /guides=1/, `${id}: preserve guide filter`);
     assert.match(back.href, /period=month%3A2026-12/, `${id}: preserve month filter`);
@@ -231,6 +262,8 @@ test("researched source mappings render their evaluation", async () => {
     }
     if (id === "power-pages-refresh") assert.ok(nodes.some(node => node.textContent === "Worked example: client evidence requests"));
     if (id === "copilot-finance") assert.ok(nodes.some(node => node.href === "https://aka.ms/Copilot-Cowork-Finance-Video"));
+    if (id === "azure-storage") assert.ok(nodes.some(node => node.href === "https://learn.microsoft.com/en-us/shows/azure-friday/automating-data-management-tasks-with-azure-storage-actions"));
+    if (id === "fabric-monitor") assert.ok(nodes.some(node => node.href === "https://www.youtube.com/watch?v=gJiLSWLENgs"));
   }
 });
 

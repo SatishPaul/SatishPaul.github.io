@@ -36,6 +36,27 @@
     "expense-agent": ["Employee receipt", "Expense Agent extraction and report", "Employee and approver review", "Authorized finance posting"],
     "power-pages-refresh": ["External Dataverse update", "Change tracking and cache invalidation", "Next Power Pages request", "User sees permitted updated status"]
   };
+  // Volume, minutes saved per item, hourly rate, and the annual activity being modeled.
+  const valueModels = {
+    "databricks-gateway": [120, 15, 100, "approved deployments"],
+    "perimeter-service-tags": [60, 5, 100, "rule reviews"],
+    "sql-replication-lag": [100, 6, 100, "monitoring checks"],
+    "postgres-autogrow": [24, 10, 100, "capacity checks"],
+    "foundry-copilot-plugin": [12, 120, 100, "prototypes"],
+    "document-content-updates": [1200, 2, 80, "documents"],
+    "office-js-endpoint": [30, 20, 100, "add-in deployments"],
+    "azure-storage": [24, 20, 100, "storage change reviews"],
+    "cloud-hsm-audit": [4, 180, 125, "control reviews"],
+    "agent-least-privilege": [80, 15, 100, "agent access reviews"],
+    "copilot-finance": [24, 30, 100, "reconciliation packages"],
+    "fabric-monitor": [200, 12, 90, "sync investigations"],
+    "pages-auth": [80, 10, 90, "portal reviews"],
+    "project-operations": [4600, 10, 80, "consultant workweeks"],
+    "erp-copilot": [1000, 2, 90, "procurement inquiries"],
+    "pages-insights": [60, 15, 100, "portal incidents"],
+    "expense-agent": [2400, 3, 60, "expense reports"],
+    "power-pages-refresh": [300, 4, 85, "avoided status inquiries"]
+  };
   const pilotDecisions = {
     "databricks-gateway": "Record the approved destination, observed route, successful authorized connection and failed unauthorized attempt. Compare the result against the network connectivity configuration's rule precedence, including any private or service endpoint that takes priority. The network owner should sign off before expansion and retain a rollback route. Storage traffic is not a gateway-forcing test.",
     "perimeter-service-tags": "Keep the proposed access rule, its resource scope and the results of allowed and denied requests. Have the security owner check resource-specific support and review identity permissions separately: a service tag does not identify a single tenant. Stop the pilot if the approved access path cannot be distinguished from unwanted access.",
@@ -265,6 +286,7 @@
       documentation: "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-canvas"
     },
     "document-content-updates": {
+      video: { url: "https://learn.microsoft.com/en-us/shows/multimodal-data-processing-with-azure-ai-content-understanding/azure-ai-content-understanding-how-to-get-started", label: "Watch Microsoft demonstrate Content Understanding", description: "Microsoft demonstrates defining fields, extracting content and building an analyzer. This earlier general demonstration does not show all the newer changes covered in this guide." },
       reported: "Microsoft's December 11, 2026 overview describes a unified Document Intelligence and Content Understanding experience. It identifies data-zone and global processing as generally available, while the unified prebuilt experience, Advanced Contextualization, CLI and new K-1 and Minnesota M1 analyzers are preview.",
       scenario: "A tax technology team could compare approved versions of a 1040 analyzer on synthetic sample forms, trace extracted fields back to source pages and document reviewer corrections. Processing location and deployment configuration need independent review; this is not automated tax advice.",
       deepDive: [
@@ -346,6 +368,7 @@
       documentation: "https://learn.microsoft.com/en-us/office/dev/add-ins/develop/referencing-the-javascript-api-for-office-library-from-its-cdn"
     },
     "azure-storage": {
+      video: { url: "https://learn.microsoft.com/en-us/shows/azure-friday/automating-data-management-tasks-with-azure-storage-actions", label: "Watch Microsoft demonstrate Storage Actions", description: "Azure Friday demonstrates composing and managing Storage Actions. This general product demonstration does not claim to show the newer MockRun feature." },
       reported: "Microsoft's December 9, 2026 Azure Storage overview covers multiple products at different stages. Blob Storage Turbo tier and Blob over RDMA are described as preview; user-bound user delegation SAS and Storage Actions Mock Run are described as generally available. Performance figures in the article are scenario-specific, not guarantees.",
       scenario: "An IT consulting team could evaluate a Storage Actions Mock Run on a representative, approved storage task before applying changes to engagement data. Review the proposed impact against the task definition and keep a separate recovery plan; a mock run is not a substitute for backup or authorization.",
       deepDive: [
@@ -490,6 +513,7 @@
       documentation: "https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-built-in-skills"
     },
     "fabric-monitor": {
+      video: { url: "https://www.youtube.com/watch?v=gJiLSWLENgs", label: "Watch Microsoft's Link to Fabric setup demonstration", description: "Microsoft Power Platform demonstrates setting up Link to Fabric. This recording does not demonstrate the newer monitoring dashboard." },
       reported: "Microsoft's December 7, 2026 announcement introduces a public-preview Link to Fabric monitoring dashboard for low-latency sync connections. It shows table health and shortcut availability, errors, and seven days of daily health snapshots. Record counts are point-in-time estimates, not exact live totals.",
       scenario: "An advisory team reporting on engagement operations could use the dashboard to check whether selected Dataverse tables feeding Fabric appear delayed before distributing a report. A data owner would investigate any warning and verify the underlying source and refresh timing; the dashboard alone does not certify report accuracy.",
       deepDive: [
@@ -775,50 +799,35 @@
     return el;
   }
 
-  function addValueEstimator(parent) {
-    add(parent, "h2", "Explore potential business value");
-    add(parent, "p", "If this update fits a measurable workflow, enter your own annual volume, time and labor assumptions. This is a planning aid, not evidence that the feature saves time.");
-    const form = document.createElement("form");
-    const fields = document.createElement("div");
-    fields.className = "value-inputs";
-    const inputs = [
-      ["Annual items", "items"],
-      ["Current minutes per item", "before"],
-      ["Proposed minutes per item, including review", "after"],
-      ["Fully loaded labor rate per hour", "rate"]
-    ].map(([label, name]) => {
-      const wrapper = document.createElement("label");
-      wrapper.textContent = label;
-      const input = document.createElement("input");
-      input.type = "number";
-      input.name = name;
-      input.min = "0";
-      input.step = "any";
-      input.required = true;
-      wrapper.appendChild(input);
-      fields.appendChild(wrapper);
-      return input;
+  function addValueModel(parent, id, description) {
+    const model = valueModels[id];
+    if (!model) {
+      add(parent, "p", description);
+      return;
+    }
+    const [volume, minutes, rate, activity] = model;
+    const hours = volume * minutes / 60;
+    const format = (number, places) => number.toLocaleString("en-US", { maximumFractionDigits: places });
+    const panel = document.createElement("section");
+    panel.className = "value-panel";
+    add(panel, "p", "ILLUSTRATIVE ANNUAL SCENARIO · NOT A MEASURED RESULT", "detail-label");
+    const metrics = document.createElement("div");
+    metrics.className = "value-metrics";
+    [
+      [format(volume, 0), activity + " per year"],
+      [format(hours, 1) + " hours", "potential staff capacity"],
+      ["$" + format(Math.round(hours * rate), 0), "gross capacity value"]
+    ].forEach(([number, label]) => {
+      const metric = document.createElement("div");
+      add(metric, "strong", number);
+      add(metric, "span", label);
+      metrics.appendChild(metric);
     });
-    form.appendChild(fields);
-    const result = add(form, "p", "Enter all four assumptions to calculate an estimate.", "value-result");
-    result.setAttribute("aria-live", "polite");
-    form.addEventListener("submit", (event) => event.preventDefault());
-    form.addEventListener("input", () => {
-      if (inputs.some((input) => input.value === "" || !input.validity.valid || !Number.isFinite(input.valueAsNumber))) {
-        result.textContent = "Enter four non-negative numbers to calculate an estimate.";
-        return;
-      }
-      const [items, before, after, rate] = inputs.map((input) => input.valueAsNumber);
-      const hours = items * (before - after) / 60;
-      const value = hours * rate;
-      if (!Number.isFinite(hours) || !Number.isFinite(value)) {
-        result.textContent = "These inputs are too large to calculate. Enter smaller values.";
-        return;
-      }
-      result.textContent = `Approximately ${hours.toLocaleString(undefined, { maximumFractionDigits: 2 })} hours of annual capacity change and ${value.toLocaleString(undefined, { maximumFractionDigits: 2 })} gross annual capacity value in your chosen currency. Calculated from the unrounded inputs above.`;
-    });
-    parent.appendChild(form);
-    add(parent, "p", "Include exception handling in the proposed time. This estimate excludes product usage, licensing, implementation, support, training and other costs. A negative result indicates additional time. Capacity value is not guaranteed cash savings or ROI.");
+    panel.appendChild(metrics);
+    add(panel, "p", `${format(volume, 0)} ${activity} × ${format(minutes, 1)} minutes less ÷ 60 = ${format(hours, 1)} hours; unrounded hours × $${format(rate, 0)}/hour = $${format(Math.round(hours * rate), 0)}.`, "value-equation");
+    add(panel, "p", description, "value-explanation");
+    add(panel, "p", "Illustrative assumptions are not verified savings, a customer outcome, a product benchmark, or ROI. Validate actual time, review quality and full costs in a pilot.", "value-caveat");
+    parent.appendChild(panel);
   }
 
   BriefAnnouncements.load().then(({ rows }) => {
@@ -907,9 +916,8 @@
     content.appendChild(grid);
     if (guide) {
       add(content, "h2", "Illustrative business value").id = "value";
-      add(content, "p", guide.value);
+      addValueModel(content, item.guideId, guide.value);
     }
-    addValueEstimator(content);
     add(content, "h2", "Implementation considerations").id = "controls";
     const list = document.createElement("ul");
     if (guide) guide.controls.forEach((control) => add(list, "li", control));
