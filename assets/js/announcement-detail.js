@@ -81,6 +81,12 @@
     "databricks-gateway": {
       reported: "Microsoft's Azure Updates feed announced general availability on December 18, 2026. A private network gateway connects Azure Databricks serverless compute to resources in a customer's virtual network and connected networks. Microsoft Learn states that the Premium plan is required and billing began December 1, 2026.",
       scenario: "A consulting team could route serverless analytics requests to an approved client-hosted database through a delegated subnet and a connected private network, subject to the client's network and identity controls. Test a representative read-only workload before expanding access.",
+      video: {
+        heading: "Watch an independent technical walkthrough",
+        url: "https://www.youtube.com/watch?v=xr2O7nJJl24",
+        label: "Watch Network Technician's gateway training",
+        description: "This third-party recording explains the gateway, routing precedence and a proposed Terraform lab. It is not our recording, and we have not verified it as a live Azure portal demonstration. Validate its instructions against current Microsoft documentation."
+      },
       deepDive: [
         {
           title: "Worked example: private access to an engagement database",
@@ -103,6 +109,45 @@
           ]
         },
         {
+          title: "Before you build: prerequisites and ownership",
+          intro: "The following is a planning checklist, not proof that a particular subscription or client environment is ready. Microsoft documents the required configuration in the setup guide linked below.",
+          points: [
+            "The Databricks owner confirms a Premium-tier account, a workspace with serverless compute enabled, an eligible region and account-admin access. The Azure owner confirms authority to delegate the target subnet; production changes follow the client's approval process.",
+            "The network team reserves a dedicated subnet of /28 or larger, not used by other resources, and delegates it to Microsoft.Databricks/workspaces. The subnet, NCC and workspaces must be in the same region; the VNet and workspace subscriptions must be in the same Microsoft Entra tenant.",
+            "The DNS owner confirms that the intended private hostname resolves through Azure-provided DNS and the linked private DNS zone, or identifies a reachable custom resolver. The firewall owner documents the actual route, destination port and any network inspection requirement.",
+            "The finance and platform owners agree a budget and cleanup owner. Gateway billing has begun; check the current price, selected bandwidth, network and compute charges, rather than treating the illustrative business-value estimate as a quote."
+          ]
+        },
+        {
+          title: "A concrete test case: what should go in and come out",
+          intro: "Use a synthetic engagement ledger rather than client data. The numbers below are an invented acceptance fixture, not results from an actual deployment.",
+          points: [
+            "Input: a test database reachable at engagement-db.example.internal contains four approved synthetic ledger rows: 100, 200, 300 and 400. The read-only test identity is authorized for those rows; a second identity has no database access.",
+            "Expected authorized result: the query returns a count of 4 and a total of 1,000. The client team independently verifies the result against the seed data and records the query time, workspace and approved destination without publishing credentials or real records.",
+            "Expected denied result: the unauthorized identity cannot read the test table. Separately test a destination explicitly denied by the configured egress or downstream firewall policy. Record which control enforces the denial: listing a gateway destination alone does not prove that other destinations are blocked.",
+            "Expected path: verify the approved database is actually reached through the intended gateway and network controls, using the evidence available in that environment. If another rule takes precedence or no reliable route evidence is available, mark the path unverified rather than treating a successful query as proof."
+          ]
+        },
+        {
+          title: "Implementation sequence for a controlled pilot",
+          intro: "A scoped nonproduction pilot minimizes the blast radius. These steps summarize Microsoft's account-console path; follow the linked setup documentation for current details and approvals.",
+          points: [
+            "Inventory the NCC, workspace binding, private endpoint rules, existing egress policy and permitted destinations before changing anything. Record the current approved route and a rollback plan; do not assume attaching an NCC affects only one user or one notebook.",
+            "In the Databricks account console, select Security, then Network connectivity configurations and the relevant NCC. Under Private network gateway, add a gateway referencing the delegated subnet. Start with SPECIFIC_DESTINATIONS for the approved private DNS name and the approved bandwidth tier.",
+            "Use Azure-provided DNS unless the network design requires reachable custom resolvers. Wait for the provisioning operation to complete and the gateway to reach ESTABLISHED; confirm the intended NCC is attached to the correct workspace before testing.",
+            "Run the approved read-only and denied test cases, then check the actual network and database evidence. Capture the route, policy version, configuration, owner and test outcome. Do not broaden to ALL_TRAFFIC or remove existing private endpoints without a separate impact review."
+          ]
+        },
+        {
+          title: "Operational handoff and rollback",
+          intro: "A successful pilot still needs a named operator, cost owner and change window before production use.",
+          points: [
+            "Document the destination and subnet owners, resolver dependencies, approved firewall path, account-level NCC association and current configuration. Establish how the team detects failed queries, DNS problems, provisioning failures and unexpected charges.",
+            "A CREATING gateway that remains stuck warrants checks of delegation and available subnet addresses; FAILED is terminal according to Microsoft, so correct the cause before creating a replacement. DNS failure, network timeout and database authorization failure require different owners and evidence.",
+            "A subnet cannot be changed in place. Before deleting or replacing a gateway, identify every dependent workload and obtain the change owner's approval: deleting it interrupts dependent connectivity. Test the agreed replacement or prior approved path before cutover; do not assume another gateway provides automatic failover."
+          ]
+        },
+        {
           title: "Pilot decision and evidence",
           intro: "Start with one nonproduction workspace and one synthetic dataset. Compare the existing connection approach with the gateway on operational effort, reachability, risk and total cost.",
           points: [
@@ -111,6 +156,34 @@
             "If a required path is unsupported or private connectivity cannot be verified, stop the pilot and return to the approved existing path. Do not remove private endpoint rules merely because a gateway exists."
           ]
         }
+      ],
+      tables: [
+        {
+          title: "Routing decision: which path takes priority?",
+          intro: "Read top to bottom. The first matching path determines routing; egress and destination authorization still need separate evaluation.",
+          headers: ["Priority", "Path", "Example and implication"],
+          rows: [
+            ["1", "Private endpoint rule", "A matching private endpoint rule takes precedence, including in ALL_TRAFFIC mode."],
+            ["2", "Azure service endpoint", "Matching service endpoint traffic takes this path. Azure Storage blob and dfs domains cannot be forced through the gateway."],
+            ["3", "Private network gateway", "A listed private database in SPECIFIC_DESTINATIONS mode, or otherwise eligible remaining egress in ALL_TRAFFIC mode, follows the configured gateway path."],
+            ["4", "Default serverless egress", "Unmatched traffic follows the existing default path, subject to the relevant egress policy."]
+          ]
+        },
+        {
+          title: "If the pilot fails: who checks what?",
+          intro: "These examples help isolate the failure; they are not a replacement for the client's incident process.",
+          headers: ["Symptom", "First investigation", "Owner and evidence"],
+          rows: [
+            ["Name does not resolve", "Check the linked private DNS zone or reachable custom resolver from the gateway subnet.", "DNS owner: hostname, timestamp and resolver result."],
+            ["Name resolves but connection times out", "Check route, gateway and destination subnet NSGs, firewall and permitted port.", "Network owner: route and relevant firewall evidence."],
+            ["Connection succeeds but query is denied", "Check database identity, grants and database-side firewall.", "Database owner: sanitized denial and approved grants."],
+            ["Gateway is established but route is unexpected", "Check workspace-to-NCC binding, destination match, egress policy and higher-priority rules.", "Platform owner: binding and effective configuration."]
+          ]
+        }
+      ],
+      additionalSources: [
+        ["Microsoft Learn: configure and troubleshoot the gateway", "https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway/configure-private-network-gateway"],
+        ["Microsoft Learn: serverless egress control", "https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/network-policies"]
       ],
       perspectives: {
         "Tax": "Assess whether an authorized analytics workload needs access to a private tax-data source; limit the database permissions independently of network reachability.",
@@ -870,7 +943,7 @@
       add(content, "h2", "How it could work");
       add(content, "p", guide.scenario);
       if (guide.video) {
-        add(content, "h2", "Watch the product");
+        add(content, "h2", guide.video.heading || "Watch the product");
         add(content, "p", guide.video.description);
         const video = document.createElement("a");
         video.href = guide.video.url;
@@ -888,6 +961,34 @@
         const points = document.createElement("ol");
         section.points.forEach((point) => add(points, "li", point));
         content.appendChild(points);
+      });
+      (guide.tables || []).forEach((data) => {
+        add(content, "h2", data.title);
+        add(content, "p", data.intro);
+        const container = document.createElement("div");
+        container.className = "detail-table-wrap";
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", data.title);
+        container.setAttribute("tabindex", "0");
+        const table = document.createElement("table");
+        table.className = "detail-table";
+        const head = document.createElement("thead");
+        const heading = document.createElement("tr");
+        data.headers.forEach((text) => {
+          const cell = add(heading, "th", text);
+          cell.setAttribute("scope", "col");
+        });
+        head.appendChild(heading);
+        table.appendChild(head);
+        const body = document.createElement("tbody");
+        data.rows.forEach((row) => {
+          const tr = document.createElement("tr");
+          row.forEach((text) => add(tr, "td", text));
+          body.appendChild(tr);
+        });
+        table.appendChild(body);
+        container.appendChild(table);
+        content.appendChild(container);
       });
       if (workflows[item.guideId]) {
         add(content, "h2", "A proposed workflow").id = "workflow";
@@ -939,6 +1040,12 @@
       documentation.rel = "noopener noreferrer";
       documentation.textContent = "Read the related Microsoft resource ↗";
       content.appendChild(documentation);
+      (guide.additionalSources || []).forEach(([label, url]) => {
+        const link = add(content, "a", label + " ↗", "detail-source");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
     }
   }).catch((error) => {
     content.textContent = "The announcement could not be loaded. Please try again later.";

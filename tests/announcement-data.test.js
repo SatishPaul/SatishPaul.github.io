@@ -264,6 +264,14 @@ test("researched source mappings render their evaluation", async () => {
     if (id === "copilot-finance") assert.ok(nodes.some(node => node.href === "https://aka.ms/Copilot-Cowork-Finance-Video"));
     if (id === "azure-storage") assert.ok(nodes.some(node => node.href === "https://learn.microsoft.com/en-us/shows/azure-friday/automating-data-management-tasks-with-azure-storage-actions"));
     if (id === "fabric-monitor") assert.ok(nodes.some(node => node.href === "https://www.youtube.com/watch?v=gJiLSWLENgs"));
+    if (id === "databricks-gateway") {
+      for (const section of ["Before you build: prerequisites and ownership", "A concrete test case: what should go in and come out", "Implementation sequence for a controlled pilot", "Routing decision: which path takes priority?", "If the pilot fails: who checks what?"]) {
+        assert.ok(nodes.some(node => node.textContent === section), `${id}: ${section}`);
+      }
+      assert.equal(nodes.filter(node => node.tagName === "TABLE").length, 2);
+      assert.ok(nodes.some(node => node.href === "https://www.youtube.com/watch?v=xr2O7nJJl24"));
+      assert.ok(nodes.some(node => node.textContent.includes("not our recording")));
+    }
   }
 });
 
