@@ -124,6 +124,46 @@ test("marks researched guides and adds editorial practice perspectives without d
   assert.equal(rows[0].industries[1].editorialPerspective, true);
 });
 
+test("new researched guides match archived sources and render their evaluation", async () => {
+  const feed = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "daily-articles.json"), "utf8"));
+  const rows = flatten(feed);
+  const expected = ["copilot-finance", "fabric-monitor", "pages-auth", "project-operations", "erp-copilot",
+    "pages-insights", "azure-storage", "cloud-hsm-audit", "agent-least-privilege"];
+  const detail = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "announcement-detail.js"), "utf8");
+  function element() {
+    return {
+      children: [], textContent: "",
+      appendChild(child) { this.children.push(child); return child; },
+      setAttribute() {}, addEventListener() {}
+    };
+  }
+  for (const id of expected) {
+    const item = rows.find(row => row.guideId === id);
+    assert.ok(item, `${id} must map to a current feed entry`);
+    const content = element();
+    content.textContent = "Loading the briefing…";
+    const back = element();
+    const document = { getElementById: name => name === "announcement-content" ? content : back, createElement: element };
+    const browser = {
+      document, URL, URLSearchParams, console,
+      location: { search: `?id=${encodeURIComponent(item.link)}&guides=1` },
+      BriefAnnouncements: { load: async () => ({ rows }) }
+    };
+    vm.runInNewContext(detail, browser);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(content.textContent, "", `${id}: clear loading state`);
+    const nodes = [];
+    function walk(node) { nodes.push(node); node.children.forEach(walk); }
+    walk(content);
+    assert.ok(nodes.some(node => node.textContent.startsWith("Researched guide based")), id);
+    for (const section of ["What Microsoft reported", "How it could work", "Applications by service line", "Illustrative business value", "Implementation considerations", "A practical evaluation"]) {
+      assert.ok(nodes.some(node => node.textContent === section), `${id}: ${section}`);
+    }
+    assert.ok(nodes.some(node => node.href === item.link), `${id}: original source link`);
+    assert.match(back.href, /guides=1/, `${id}: preserve guide filter`);
+  }
+});
+
 test("keeps the curated tax announcement's month distinct from an exact publication date", async () => {
   context.fetch = async () => ({ ok: true, json: async () => ({ dates: [], generatedAt: "2026-12-18T00:00:00Z" }) });
   const { curated } = await context.window.BriefAnnouncements.load();

@@ -17,6 +17,132 @@
     "Other": "Confirm the relevant product, availability, prerequisites, and limitations in the original Microsoft source."
   };
   const guides = {
+    "azure-storage": {
+      reported: "Microsoft's December 9, 2026 Azure Storage overview covers multiple products at different stages. Blob Storage Turbo tier and Blob over RDMA are described as preview; user-bound user delegation SAS and Storage Actions Mock Run are described as generally available. Performance figures in the article are scenario-specific, not guarantees.",
+      scenario: "An IT consulting team could evaluate a Storage Actions Mock Run on a representative, approved storage task before applying changes to engagement data. Review the proposed impact against the task definition and keep a separate recovery plan; a mock run is not a substitute for backup or authorization.",
+      perspectives: {
+        "Tax": "Review how document retention and deletion policies affect tax records before changing storage data.",
+        "Audit": "Inspect approved task definitions and retained dry-run evidence, and independently test whether actual execution matched the authorized scope.",
+        "Advisory": "Compare lifecycle-management options and operational risks with the client's data-retention requirements and cost baseline.",
+        "IT Consulting": "Evaluate feature-specific region, account, permission and cost prerequisites; test task impact and rollback in a controlled environment."
+      },
+      controls: ["Stages differ within this overview; do not assume all listed capabilities are generally available.", "Validate the selected storage task and its impact on representative objects, then obtain approval before execution.", "Confirm access boundaries, retention, recovery and pricing separately; performance results depend on workload and configuration."],
+      value: "Illustrative example: 24 storage change reviews a year taking 20 minutes less each would release 8 hours. At $100 per hour, gross capacity value is $800 a year. This assumes verification time is included and excludes tool, storage, implementation and recovery costs; it is not ROI or a guarantee.",
+      steps: ["Choose a low-risk task and document its intended target and existing review effort.", "Run the supported mock operation, inspect the output against known objects and resolve discrepancies.", "Only after approval, execute under change control and compare actual results with the preview."],
+      documentation: "https://learn.microsoft.com/en-us/azure/storage-actions/storage-tasks/storage-task-mock-run"
+    },
+    "cloud-hsm-audit": {
+      reported: "Microsoft's October 29, 2026 announcement says Azure Cloud HSM Hardware Audit Logging records supported HSM management events and provides signed binary audit data and verification materials. Events are delivered to Azure Monitor Log Analytics. Microsoft says the feature is rolling out across public regions and is automatically enabled for newly provisioned resources where available.",
+      scenario: "For a client with an eligible Cloud HSM, a security team could investigate a privileged policy change using the readable management events and independently verify signed audit batches. An auditor would assess the scope, integrity, completeness and retention of evidence against the control being tested.",
+      perspectives: {
+        "Tax": "Protect access to tax-related encryption keys through separately governed administration and review relevant management events when investigating changes.",
+        "Audit": "Evaluate signed evidence and the verification process alongside access, retention and completeness controls; a signature alone does not establish full control effectiveness.",
+        "Advisory": "Map cryptographic-management responsibilities and evidence needs to the client's control framework.",
+        "IT Consulting": "Verify regional availability and the behavior of new versus existing resources, then configure and test access to logs and verification materials."
+      },
+      controls: ["Verify which management operations are supported and whether the feature is available for the specific resource and region; do not assume coverage of every cryptographic or application event.", "Protect verification materials and log access, define retention and alerting, and periodically test signature verification and log delivery.", "Separate HSM administration, monitoring and independent review as required by the client's control design."],
+      value: "Illustrative scenario: four annual control reviews taking 3 hours less each would release 12 hours. At $125 per hour, gross capacity value is $1,500. It assumes the same evidence quality and excludes HSM, logging, implementation and review costs; it is neither an audit opinion nor ROI.",
+      steps: ["Identify an eligible HSM, the events required by the control and who owns evidence review.", "Test log delivery and independently validate a signed batch; compare events with a controlled administrative action.", "Set retention and access controls and investigate any gaps before relying on the evidence."],
+      documentation: "https://learn.microsoft.com/en-us/azure/cloud-hsm/tutorial-hsm-operation-audit-logs"
+    },
+    "agent-least-privilege": {
+      reported: "Microsoft's July 16, 2026 security article is design guidance, not a feature-release announcement. It recommends a dedicated agent principal, task-scoped roles, controlled tool access and end-to-end auditability, with short-lived elevated entitlements where needed.",
+      scenario: "A firm building an engagement research assistant could give it read access only to approved client sources and a separate draft-only ticket action. A higher-impact write would require a distinct authorization and human review, enforced by the downstream service rather than by prompting alone.",
+      perspectives: {
+        "Tax": "Limit an assistant to authorized engagement records and prevent cross-client retrieval through enforced resource permissions.",
+        "Audit": "Test effective permissions, tool calls, approval evidence and access revocation, including combinations of access across systems.",
+        "Advisory": "Define agent ownership, permitted outcomes and escalation routes as part of the client's governance model.",
+        "IT Consulting": "Enforce identity, role, resource and operation scopes at each tool; test time-limited elevation, logging and revocation."
+      },
+      controls: ["Separate read, draft, write, export and administrative permissions; explicitly approve higher-impact operations.", "Record identity, acting user where applicable, scope, action, timestamps and correlation identifiers; protect logs and sensitive outputs.", "Test access and revocation end to end, including downstream systems. Advice in this article is not a product configuration or compliance certification."],
+      value: "Illustrative scenario: quarterly access reviews for 20 agents taking 15 minutes less each would release 20 hours annually. At $100 per hour the gross capacity value is $2,000. This assumes measured review efficiency and excludes design, engineering and monitoring costs; it does not estimate prevented incidents or ROI.",
+      steps: ["Inventory agents, owners, tools, data scopes and existing permissions.", "Remove unnecessary access in a test environment and exercise both permitted and denied paths.", "Document approvals and logs, test emergency revocation, and schedule periodic access reviews."],
+      documentation: "https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/"
+    },
+    "copilot-finance": {
+      reported: "Microsoft's October 29, 2026 announcement describes finance skills and partner plugins across Copilot, Excel and Cowork. It says accounting capabilities in Excel and Cowork are available in Frontier, while finance skills in Excel and the Finance and Capital Markets plugins in Cowork are generally available. Availability differs by capability; third-party integrations may require separate subscriptions or enablement.",
+      scenario: "A finance advisory team could use an accounting capability to compare a trial balance to supporting schedules, identify differences and draft reconciling items. A qualified accountant would trace the figures to source records, investigate omissions and approve any proposed adjustment; a generated draft is not an authoritative journal entry.",
+      perspectives: {
+        "Tax": "Use a reviewed close package as a starting point for tax provisioning inputs, while separately validating jurisdiction, book-to-tax adjustments and source completeness.",
+        "Audit": "Request source-linked reconciliation drafts for evaluation; determine independently whether evidence is complete, reliable and appropriate for the engagement.",
+        "Advisory": "Compare actuals with plan and use reviewed variance explanations to support a client discussion of operating performance.",
+        "IT Consulting": "Review tenant enablement, source permissions, sensitivity labels and plugin access before integrating finance data or extending the workflow."
+      },
+      controls: ["Verify each material figure and calculation against approved source data and retain reviewer sign-off; do not treat AI-generated commentary as evidence by itself.", "Check the specific capability's availability, license, Frontier eligibility and data permissions. Partner plugins can introduce additional commercial and administrative requirements.", "Keep approval and posting duties separate; test data access, restricted-client boundaries and prompt/output handling."],
+      value: "Illustrative planning example: 24 monthly reconciliation packages per year, each requiring 30 minutes less preparation after review, would release 12 hours. At an assumed $100 per hour, gross capacity value is $1,200 per year. This is not a Microsoft benchmark, cash savings or ROI; it excludes licensing, validation, implementation and support. Measure actual end-to-end time and errors.",
+      steps: ["Select a non-sensitive representative reconciliation and record baseline preparation and review times.", "Test available skills with approved sources, reperform key calculations and record defects and reviewer corrections.", "Compare total effort and evidence quality, then decide whether the workflow merits a larger rollout."],
+      documentation: "https://support.microsoft.com/en-us/excel/copilot/copilot-in-excel-built-in-skills"
+    },
+    "fabric-monitor": {
+      reported: "Microsoft's December 7, 2026 announcement introduces a public-preview Link to Fabric monitoring dashboard for low-latency sync connections. It shows table health and shortcut availability, errors, and seven days of daily health snapshots. Record counts are point-in-time estimates, not exact live totals.",
+      scenario: "An advisory team reporting on engagement operations could use the dashboard to check whether selected Dataverse tables feeding Fabric appear delayed before distributing a report. A data owner would investigate any warning and verify the underlying source and refresh timing; the dashboard alone does not certify report accuracy.",
+      perspectives: {
+        "Tax": "Check the health of relevant linked tables before using downstream operational data as a tax analysis input; independently reconcile material totals.",
+        "Audit": "Use health snapshots as operational context, not a continuous audit trail or proof that every source record arrived.",
+        "Advisory": "Identify stale feeds before a performance review and communicate the data-as-of time and unresolved limitations to stakeholders.",
+        "IT Consulting": "Assign ownership for diagnosing failed tables and shortcut issues; compare checkpoints across days and document response procedures."
+      },
+      controls: ["The initial public preview supports low-latency links only; verify eligibility and current preview terms before use.", "A point-in-time count difference alone does not establish a sync failure. Daily snapshots are checkpoints, not all-day summaries.", "Use separate source-to-target controls, access checks and retention where audit-grade completeness or longer evidence history is required."],
+      value: "Illustrative scenario: 200 sync investigations a year taking 12 minutes less each would release 40 hours. At $90 per hour the gross capacity value is $3,600 annually. It assumes verified time savings and excludes preview evaluation, operations and licensing or capacity costs; it is not ROI or a product guarantee.",
+      steps: ["Document one low-latency link, accountable owners and existing incident-handling time.", "Compare dashboard signals with real source-to-target checks and investigate a representative delayed or failed table.", "Record resolution time and false alarms; evaluate whether preview limitations are acceptable before wider adoption."],
+      documentation: "https://learn.microsoft.com/en-us/power-apps/maker/data-platform/fabric-link-monitoring-dashboard"
+    },
+    "pages-auth": {
+      reported: "Microsoft announced public-preview Power Pages authentication governance controls on November 9, 2026. Administrators can allow or block individual supported protocols, selected OAuth providers and local authentication, with site targeting. The announcement says options are allowed by default until restricted.",
+      scenario: "A firm operating several client portals could inventory their sign-in methods, then pilot restrictions on a nonproduction site. The administrator defines what makers may configure; site owners still configure an approved identity provider and test access with representative users.",
+      perspectives: {
+        "Tax": "Inventory tax client portal sign-in methods and coordinate any change with engagement owners so filing-period access is not interrupted.",
+        "Audit": "Review the approved identity options, site exceptions, change authorization and evidence of access testing; authentication configuration alone does not establish engagement-level authorization.",
+        "Advisory": "Assess where divergent portal sign-in choices create operational complexity and define a governed exception process.",
+        "IT Consulting": "Test protocol and provider restrictions, administrator roles, site targeting and recovery procedures in a controlled environment."
+      },
+      controls: ["Blocking an option already used by a live site can prevent users from signing in or registering. Confirm an alternative works, notify owners and plan rollback first.", "Allowing OpenID Connect permits makers to configure supported providers using it; it does not by itself restrict every provider or configure authentication.", "Verify preview terms, least-privilege administration, conditional access and portal data permissions separately."],
+      value: "Illustrative scenario: four quarterly reviews of 20 portals take 10 minutes less each after standardization: 4 × 20 × 10 ÷ 60 = 13.3 hours annually. At $90 per hour, gross capacity value is about $1,200. This assumes actual review time falls, excludes change and support costs, and is not an estimate of avoided breaches or ROI.",
+      steps: ["Inventory production sites, current methods, owners and affected users; identify a verified alternative and rollback plan.", "Trial a scoped restriction on a nonproduction portal and test all sign-in and recovery paths.", "Record approvals, impact and exceptions before applying any production change."],
+      documentation: "https://learn.microsoft.com/en-us/power-pages/security/external-auth-control"
+    },
+    "project-operations": {
+      reported: "Microsoft's December 4, 2026 Project Operations update describes several capabilities with different stages. Time Entry, Expense and Activity Approvals agents and change-order management are described as public preview; Project Operations and Field Service integration is described as generally available. Microsoft cautions that some other described features may not yet be released.",
+      scenario: "A consulting firm could test a draft time-entry workflow on a small engagement, have staff correct and submit their own time, and compare the resulting records with project assignments before billing. Separately, a project manager could assess change-order preview functionality without assuming it is GA.",
+      perspectives: {
+        "Tax": "Review how engagement charges and expense classifications feed tax-sensitive invoicing and retain professional review of tax treatment.",
+        "Audit": "Inspect who prepared, changed and approved time, expenses and scope changes; test billing evidence and segregation of duties.",
+        "Advisory": "Compare staffing demand, actual effort and scope-change handling against a project's baseline before recommending operating-model changes.",
+        "IT Consulting": "Validate product eligibility, preview features, roles, integrations, environments and downstream billing configurations for each scenario."
+      },
+      controls: ["Do not generalize one release stage to the whole announcement; verify each capability and region separately.", "Employees and approvers remain responsible for validating time, costs, client agreements and financial postings.", "Restrict client data by engagement, test integration boundaries and use representative exception cases before production."],
+      value: "Illustrative example: 100 consultants saving 10 minutes each week across 46 working weeks would release about 767 hours annually. At $80 per hour the gross capacity value is about $61,333, using unrounded hours. It is not revenue or ROI; actual productive utilization, review effort, licenses and implementation costs must be measured.",
+      steps: ["Choose a single project process and map who prepares, reviews, approves and bills the data.", "Baseline time and correction rates; run a small preview with synthetic or authorized sample data.", "Evaluate accuracy, approval evidence and total effort before scaling or making client commitments."],
+      documentation: "https://learn.microsoft.com/en-us/dynamics365/field-service/project-operations-integration"
+    },
+    "erp-copilot": {
+      reported: "Microsoft's December 10, 2026 announcement describes in-app Copilot chat in public preview for supported Dynamics 365 Finance and Supply Chain Management environments. It uses authorized ERP context and data; selected supported actions can propose changes for user confirmation. Microsoft recommends starting the preview with read-only roles.",
+      scenario: "A client finance team could ask which purchase-order lines are overdue, then open the underlying ERP records to check the answer. Where supported, a user could review a draft action; approvals and any saved changes remain subject to the user's permissions and business validations.",
+      perspectives: {
+        "Tax": "Trace procurement data for possible tax-related review, but validate tax codes and treatment against source records and applicable policy.",
+        "Audit": "Sample answers against source records and examine role permissions and confirmation controls; a chat answer is not independent audit evidence.",
+        "Advisory": "Assess whether faster access to procure-to-pay information helps identify bottlenecks in a client's operating process.",
+        "IT Consulting": "Verify ERP environment and licensing prerequisites, legal-entity context, MCP integration, permissions and the scope of supported actions."
+      },
+      controls: ["Use read-only roles for initial evaluation and expand permissions only after access and action tests.", "Check linked source records, legal entity and completeness before decisions; where supported, review the proposed change before confirming.", "This is a public preview with capability and eligibility limits. Validate current documentation and contractual terms before production reliance."],
+      value: "Illustrative scenario: 1,000 procurement inquiries per year taking 2 minutes less each would release 33.3 hours. At $90 per hour, gross capacity value is $3,000 using unrounded time. This assumes answer verification is included; it excludes licensing, setup, review failures and ongoing support, and is not ROI.",
+      steps: ["Identify read-only questions and source records that can be independently verified.", "Pilot with approved data and restricted roles; measure time, answer accuracy and missing-record cases.", "Review proposed-action controls separately before any decision to permit writes."],
+      documentation: "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/10/microsoft-copilot-in-dynamics-365-erp-apps-now-in-public-preview-chat-with-copilot-in-the-apps-you-use-every-day/"
+    },
+    "pages-insights": {
+      reported: "Microsoft's December 14, 2026 announcement describes a preview integration exporting selected Power Pages server-side telemetry to a customer-managed Azure Application Insights resource. Supported categories include requests, dependencies, exceptions, custom logs and sign-in/sign-out events.",
+      scenario: "A support team could investigate a slow client portal by correlating server request timing with supported dependency calls where correlation is available, then investigate relevant exceptions. This describes a proposed operational use, not proof of the cause of any particular incident.",
+      perspectives: {
+        "Tax": "During a filing-window portal incident, review server errors and timings while avoiding unnecessary exposure of taxpayer information in logs.",
+        "Audit": "Assess telemetry access, retention, integrity and monitoring ownership; authentication events are not a complete audit log.",
+        "Advisory": "Establish a portal reliability baseline and incident response process before comparing service outcomes.",
+        "IT Consulting": "Configure selected categories in a nonproduction environment, test dependencies and correlations, and monitor ingestion and retention cost."
+      },
+      controls: ["The integration is preview; confirm prerequisites, supported events and limitations in the target tenant.", "Browser page views and client interactions need separate browser telemetry. Sign-in events alone are not a complete authentication audit trail.", "Review sensitive-data collection, access, retention and Azure ingestion costs; select only the telemetry needed."],
+      value: "Illustrative scenario: 60 portal incidents per year are diagnosed 15 minutes faster, releasing 15 support hours. At $100 per hour, gross capacity value is $1,500. This assumes verified diagnosis-time improvement and excludes Azure charges, setup and support; it does not quantify avoided outage loss or ROI.",
+      steps: ["Baseline investigation time and agree which categories are necessary with security and privacy owners.", "Enable the preview in a test site, reproduce a known issue and inspect the resulting server and dependency telemetry.", "Measure investigation time, data collected and cost before considering a production rollout."],
+      documentation: "https://learn.microsoft.com/en-us/power-pages/go-live/monitor-server-diagnostics-application-insights"
+    },
     "expense-agent": {
       reported: "Microsoft announced general availability of Expense Agent for Dynamics 365 Business Central on December 16, 2026. It describes receipt capture and extraction, policy checks, approvals, travel requests and corporate-card matching. Microsoft Learn describes Business Central online: employees review expenses, approvers make decisions, and authorized users manually post approved reports.",
       scenario: "A professional-services firm could use a controlled travel-and-expense workflow for client engagements: an employee submits a receipt, verifies the extracted merchant, date, amount and category, and assigns the expense to the appropriate engagement. An approver checks the report before finance posts it. Client billing, tax treatment and the firm's own controls still require validation.",
@@ -123,10 +249,11 @@
       content.textContent = "This announcement could not be found in the current archive. Return to the explorer to choose another update.";
       return;
     }
+    content.textContent = "";
     document.title = item.title + " · Satish Paul Brief";
     const back = document.getElementById("back-to-explorer");
     const query = new URLSearchParams();
-    ["date", "product", "service", "stage"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
+    ["date", "product", "service", "stage", "guides"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
     back.href = "../events/?" + query.toString() + "#explore";
     add(content, "p", item.products.join(" / ") + " · " + item.source + " · Published " + item.publishedDate, "detail-eyebrow");
     add(content, "h1", item.title);
@@ -182,7 +309,7 @@
       documentation.href = guide.documentation;
       documentation.target = "_blank";
       documentation.rel = "noopener noreferrer";
-      documentation.textContent = "Read Microsoft Learn documentation ↗";
+      documentation.textContent = "Read the related Microsoft resource ↗";
       content.appendChild(documentation);
     }
   }).catch((error) => {

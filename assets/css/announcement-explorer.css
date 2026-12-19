@@ -68,6 +68,8 @@ html[data-theme="dark"] {
 .explorer-field span { display: block; margin-top: 6px; color: var(--cp-text-muted); font-size: .8rem; }
 .explorer-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 24px; }
 .explorer-dates { display: flex; flex-wrap: wrap; gap: 8px; }
+.guide-filter { display: flex; align-items: center; gap: 9px; margin: 20px 0; font-weight: 600; cursor: pointer; }
+.guide-filter input { width: 18px; height: 18px; accent-color: var(--cp-accent); }
 .explorer-toolbar button { padding: 8px 10px; border: 1px solid var(--cp-border); border-radius: 10px; background: var(--cp-surface); color: var(--cp-text); font: inherit; cursor: pointer; }
 .explorer-toolbar button:disabled { opacity: .55; cursor: default; }
 .explorer-results-heading { border-top: 1px solid var(--cp-border); padding-top: 20px; }

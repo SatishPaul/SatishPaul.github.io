@@ -28,6 +28,33 @@
     "https://www.microsoft.com/en-us/power-platform/blog/power-pages/introducing-near-real-time-data-refresh-for-power-pages/": {
       id: "power-pages-refresh",
       practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/": {
+      id: "copilot-finance", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/power-platform/blog/2026/12/07/announcing-the-public-preview-of-the-link-to-fabric-monitoring-dashboard/": {
+      id: "fabric-monitor", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/power-platform/blog/power-pages/new-authentication-governance-controls-in-power-pages/": {
+      id: "pages-auth", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/04/dynamics-365-project-operations-profitable-growth/": {
+      id: "project-operations", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/10/microsoft-copilot-in-dynamics-365-erp-apps-now-in-public-preview-chat-with-copilot-in-the-apps-you-use-every-day/": {
+      id: "erp-copilot", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/power-platform/blog/power-pages/use-application-insights-for-monitoring-power-pages-server-activity-preview/": {
+      id: "pages-insights", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/": {
+      id: "azure-storage", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://azure.microsoft.com/en-us/blog/azure-cloud-hsm-hardware-audit-logging-verifiable-audit-trails-for-security-and-compliance/": {
+      id: "cloud-hsm-audit", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/": {
+      id: "agent-least-privilege", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
     }
   };
 

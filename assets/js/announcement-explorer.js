@@ -6,6 +6,7 @@
   const product = $("explorer-product");
   const service = $("explorer-service");
   const stage = $("explorer-stage");
+  const guidesOnly = $("explorer-guides");
   const results = $("explorer-results");
   let rows = [];
   let curated = [];
@@ -27,11 +28,13 @@
     const selected = rows.filter((item) => (!date.value || item.publishedDate === date.value) &&
       (!product.value || item.products.includes(product.value)) &&
       (!service.value || (item.industries || []).some((entry) => entry.name === service.value)) &&
-      (!stage.value || item.releaseStage === stage.value));
+      (!stage.value || item.releaseStage === stage.value) &&
+      (!guidesOnly.checked || item.guideId));
     const featured = curated.filter((item) => !date.value &&
       (!product.value || item.products.includes(product.value)) &&
       (!service.value || item.industries.some((entry) => entry.name === service.value)) &&
-      (!stage.value || item.releaseStage === stage.value));
+      (!stage.value || item.releaseStage === stage.value) &&
+      (!guidesOnly.checked || item.briefingPath));
     $("explorer-count").textContent = `${selected.length + featured.length} ${selected.length + featured.length === 1 ? "update" : "updates"}${date.value ? " · " + prettyDate(date.value) : " · available dates"}`;
     results.replaceChildren();
     if (!selected.length && !featured.length) {
@@ -44,7 +47,7 @@
         : `${item.source} · December 2026 (exact date not specified)`));
       const heading = node("h4");
       const link = node("a", "", item.title);
-      const query = new URLSearchParams({ id: item.link, date: date.value, product: product.value, service: service.value, stage: stage.value });
+      const query = new URLSearchParams({ id: item.link, date: date.value, product: product.value, service: service.value, stage: stage.value, guides: guidesOnly.checked ? "1" : "" });
       link.href = item.briefingPath || "../announcement/?" + query.toString();
       heading.appendChild(link);
       card.appendChild(heading);
@@ -76,7 +79,7 @@
     }
   }
 
-  [date, product, service, stage].forEach((control) => control.addEventListener("change", render));
+  [date, product, service, stage, guidesOnly].forEach((control) => control.addEventListener("change", render));
   document.querySelectorAll("[data-filter]").forEach((button) => {
     button.addEventListener("click", () => {
       $(button.dataset.filter).value = button.dataset.value;
@@ -91,6 +94,7 @@
     product.value = "";
     service.value = "";
     stage.value = "";
+    guidesOnly.checked = false;
     render();
   });
 
@@ -109,6 +113,7 @@
     setOption(product, params.get("product"));
     setOption(service, params.get("service"));
     setOption(stage, params.get("stage"));
+    guidesOnly.checked = params.get("guides") === "1";
     const coverage = `${prettyDate(dates[0])} to ${prettyDate(dates[dates.length - 1])}`;
     $("hero-coverage").textContent = `Available announcements: ${coverage}. Rolling 12-month archive; coverage is not exhaustive.`;
     const guides = rows.filter((item) => item.guideId).length + curated.filter((item) => item.briefingPath).length;
