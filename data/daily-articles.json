@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-19T15:31:23.743Z",
+  "generatedAt": "2026-12-19T15:58:18.708Z",
   "failedSources": [],
   "dates": [
     {
       "date": "2026-12-19",
-      "scannedAtUtc": "2026-12-19T15:31:23.743Z",
+      "scannedAtUtc": "2026-12-19T15:58:18.708Z",
       "articles": [
         {
           "title": "Power Platform Git integration support for Power Pages",
