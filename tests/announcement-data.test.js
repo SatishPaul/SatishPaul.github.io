@@ -218,6 +218,10 @@ test("researched source mappings render their evaluation", async () => {
     for (const section of ["What Microsoft reported", "How it could work", "Applications by service line", "Illustrative business value", "Implementation considerations", "A practical evaluation"]) {
       assert.ok(nodes.some(node => node.textContent === section), `${id}: ${section}`);
     }
+    assert.ok(nodes.some(node => node.textContent.startsWith("Worked example:")), `${id}: worked example`);
+    assert.ok(nodes.some(node => node.textContent === "A proposed workflow"), `${id}: proposed workflow`);
+    assert.ok(nodes.some(node => node.textContent === "What to retain and how to decide"), `${id}: pilot evidence`);
+    assert.ok(nodes.some(node => node.className === "detail-jump"), `${id}: section navigation`);
     assert.ok(nodes.some(node => node.href === item.link), `${id}: original source link`);
     assert.match(back.href, /guides=1/, `${id}: preserve guide filter`);
     assert.match(back.href, /period=month%3A2026-12/, `${id}: preserve month filter`);
@@ -226,6 +230,7 @@ test("researched source mappings render their evaluation", async () => {
       assert.ok(nodes.some(node => node.href === "https://aka.ms/BC-EAYouTube"));
     }
     if (id === "power-pages-refresh") assert.ok(nodes.some(node => node.textContent === "Worked example: client evidence requests"));
+    if (id === "copilot-finance") assert.ok(nodes.some(node => node.href === "https://aka.ms/Copilot-Cowork-Finance-Video"));
   }
 });
 

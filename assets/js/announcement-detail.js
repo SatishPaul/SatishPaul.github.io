@@ -16,10 +16,81 @@
     "Fabric": "For analytics, examine source-data quality, lineage, access controls, capacity, and how results will be validated.",
     "Other": "Confirm the relevant product, availability, prerequisites, and limitations in the original Microsoft source."
   };
+  const workflows = {
+    "databricks-gateway": ["Approved serverless workload", "NCC and delegated gateway subnet", "Client network and database", "Identity check and reviewed results"],
+    "perimeter-service-tags": ["Approved service request", "Perimeter inbound tag rule", "Resource identity and authorization", "Access logs and security review"],
+    "sql-replication-lag": ["Primary database metric", "Replica-specific monitoring", "Alert and operator investigation", "Separate recovery test"],
+    "postgres-autogrow": ["Database storage and WAL signals", "Capacity alerts and eligible autogrow", "Operator investigation", "Budget and recovery review"],
+    "foundry-copilot-plugin": ["Approved scenario and template", "Hosted-agent configuration", "Local inspection with test data", "Deployment approval and monitoring"],
+    "document-content-updates": ["Approved sample document", "Selected model and version", "Extracted fields and source references", "Reviewer correction and approved handoff"],
+    "office-js-endpoint": ["Add-in inventory", "Test build and new Office.js endpoint", "Host, command and security-policy tests", "Approved staged release"],
+    "azure-storage": ["Approved storage-task scope", "MockRun assignment", "Simulated operations report", "Owner review before any real run"],
+    "cloud-hsm-audit": ["Supported HSM management action", "HsmOperations signed audit batch", "Restricted storage and Log Analytics", "Independent review and verification"],
+    "agent-least-privilege": ["Owned agent identity", "Scoped source and tool permissions", "Downstream authorization checks", "Action logs and independent review"],
+    "copilot-finance": ["Approved finance sources", "Eligible Copilot capability", "Draft comparison or analysis", "Accountant verification and approval"],
+    "fabric-monitor": ["Dataverse source tables", "Low-latency Link to Fabric", "Preview monitoring dashboard", "Separate reconciliation and data-owner decision"],
+    "pages-auth": ["Site and sign-in inventory", "Admin governance setting", "Maker-configured identity provider", "Sign-in and data-access tests"],
+    "project-operations": ["Project, contract and task", "Field Service work order", "Recorded labor and materials", "Project financial review and billing"],
+    "erp-copilot": ["Authorized ERP user and entity", "Supported Copilot ERP tools", "Draft answer and source records", "Human verification and governed action"],
+    "pages-insights": ["Power Pages test request", "Selected server telemetry", "Application Insights investigation", "Operator review and remediation"],
+    "expense-agent": ["Employee receipt", "Expense Agent extraction and report", "Employee and approver review", "Authorized finance posting"],
+    "power-pages-refresh": ["External Dataverse update", "Change tracking and cache invalidation", "Next Power Pages request", "User sees permitted updated status"]
+  };
+  const pilotDecisions = {
+    "databricks-gateway": "Record the approved destination, observed route, successful authorized connection and failed unauthorized attempt. Compare the result against the network connectivity configuration's rule precedence, including any private or service endpoint that takes priority. The network owner should sign off before expansion and retain a rollback route. Storage traffic is not a gateway-forcing test.",
+    "perimeter-service-tags": "Keep the proposed access rule, its resource scope and the results of allowed and denied requests. Have the security owner check resource-specific support and review identity permissions separately: a service tag does not identify a single tenant. Stop the pilot if the approved access path cannot be distinguished from unwanted access.",
+    "sql-replication-lag": "Capture timestamped lag observations for each replica, the alert configuration and a sample response. Compare the signal with existing monitoring and document what the metric does and does not establish. A separate restore or failover exercise is needed to evaluate recovery; do not infer a recovery-time commitment from a lag reading.",
+    "postgres-autogrow": "Save baseline allocated and used storage, alert thresholds, growth events and estimated cost at a larger size. Run a controlled test only on an approved nonproduction database and record the team's response. The database owner should approve capacity and recovery plans, including separate WAL monitoring and the fact that allocated storage cannot be reduced.",
+    "foundry-copilot-plugin": "Retain the template and configuration revision, permitted test inputs, local results and developer security review. Record accessible tools and resources and compare access with the approved scenario. A scaffold is not production approval: require deployment, identity, data-handling and operational reviews before promotion.",
+    "document-content-updates": "Create a blinded sample covering clear, poor-quality and exceptional documents. For each relevant field, retain its source location, extracted value, reviewer-corrected value and error category. Report field-level accuracy, review time and unsupported cases rather than only an average; an accountable professional must approve downstream use.",
+    "office-js-endpoint": "Inventory each tested add-in, host, client version and network policy; retain the build revision and evidence that initialization and commands work. Include dependencies, Content Security Policy and Trusted Types checks where applicable. Approve staged rollout only after the actual supported client matrix passes and a rollback build is available.",
+    "azure-storage": "Retain the task definition, scope, simulation timestamp and exported MockRun CSV. Compare proposed matches with a manually checked sample, including objects that should be excluded, and obtain the data owner's approval. MockRun is not the production change or a restore test; estimate scan charges and rehearse recovery separately before any live assignment.",
+    "cloud-hsm-audit": "Keep HSM action timestamps, resulting audit records, storage location and verification results together with any gaps or failed ingestion. An independent reviewer should compare sample management actions against records and confirm evidence access and retention. Signed logs do not establish complete coverage of every workload or constitute an audit opinion.",
+    "agent-least-privilege": "For each agent and tool, preserve the identity, approved business purpose, granted permissions and owner. Exercise permitted and denied operations with test data, including downstream access, and record how permissions will be removed. Resolve unexplained access before production; this is a design-control exercise, not a released product feature.",
+    "copilot-finance": "Choose a closed period with an approved source-of-truth reconciliation and retain the generated draft, source references and accountant corrections. Compare end-to-end preparation time and material discrepancies with the existing process. The accountant, not the assistant, signs off the numbers; verify licensing and eligible capabilities before extending the pilot.",
+    "fabric-monitor": "Keep observations with table names and timestamps, plus the outcome of an independently reconciled sample. Record stale or missing signals and the data owner's response. Treat row counts as estimates and daily snapshots as checkpoints, not a complete transaction history; preview status requires an explicit production-risk decision.",
+    "pages-auth": "Document the site inventory, existing provider settings and an approved test matrix for anonymous, authorized and unauthorized users. Record outcomes before and after the governance change and preserve an administrator recovery path. Review any impact on anonymous access before enforcement; protocol, provider and local authentication controls have preview limitations.",
+    "project-operations": "Trace one test work order from project and contract through time, materials and resulting financial records. Reconcile amounts to the approved rate and invoice process, and record missing or duplicated entries. Confirm ownership of corrections before live billing: project-linked work orders follow Project Operations financial flow rather than native Field Service invoicing.",
+    "erp-copilot": "Use a read-only role and a small set of approved questions with known answers. Retain the questions, user role, entity, source records, response and reviewer corrections; include a denied-access case. Compare answer quality and review time with the existing workflow, and do not enable consequential actions merely because a preview response appears plausible.",
+    "pages-insights": "Record the test request, portal settings, resulting telemetry and the operator's investigation timeline. Check whether logs contain enough information to diagnose the selected failure, without adding client data unnecessarily. Verify retention and access, review the connection-string authentication requirement, and treat the preview as an evaluation rather than established production coverage.",
+    "expense-agent": "Use representative receipts with known totals and a documented expense policy. Keep each receipt, extracted fields, employee corrections, approval decision and final posting reference together; compare end-to-end time and error categories with the current process. Exceptions and approver review remain part of the measurement.",
+    "power-pages-refresh": "Capture the time of each permitted source update and the time the correct value appears on the next portal request. Repeat with representative records and users, including an access-denied case; log outliers and cache conditions. Agree a service-specific freshness target rather than assuming near-real-time means instantaneous or bypasses authorization."
+  };
   const guides = {
     "databricks-gateway": {
       reported: "Microsoft's Azure Updates feed announced general availability on December 18, 2026. A private network gateway connects Azure Databricks serverless compute to resources in a customer's virtual network and connected networks. Microsoft Learn states that the Premium plan is required and billing began December 1, 2026.",
       scenario: "A consulting team could route serverless analytics requests to an approved client-hosted database through a delegated subnet and a connected private network, subject to the client's network and identity controls. Test a representative read-only workload before expanding access.",
+      deepDive: [
+        {
+          title: "Worked example: private access to an engagement database",
+          intro: "Illustrative design: a consulting team's serverless notebook needs read-only access to engagement-db.example.internal over a client's connected network. The database, hostname and access decisions are fictional; no deployment is implied.",
+          points: [
+            "The application owner identifies the approved database and operation, and the network owner records its DNS name, routes, port and firewall path. The data owner grants a dedicated identity read access only to approved test data.",
+            "An administrator creates a gateway in an eligible network connectivity configuration (NCC), delegates a dedicated subnet to Microsoft.Databricks/workspaces, and attaches the NCC to the intended workspace. In SPECIFIC_DESTINATIONS mode, list the approved database name and test its resolution from the configured resolver.",
+            "Run one permitted query and compare its result with a known test record. Separately test an unapproved destination and an identity without database permission. Document what the egress policy actually blocks; routing through a gateway alone is not a denial policy.",
+            "Inspect network and database logs for the expected path and identity. Retain the configuration, test times, results and approvals; repeat after changes to routing, DNS or the set of connected networks."
+          ]
+        },
+        {
+          title: "Architecture and failure paths",
+          intro: "The gateway is a managed network path, not an access-control replacement. Its subnet can reach resources in the VNet and networks connected transitively, so the reachable estate needs explicit review.",
+          points: [
+            "A private endpoint rule has priority over the gateway, followed by service endpoints. Azure Storage traffic cannot be forced through the gateway; for private Blob and Data Lake access use the documented private-endpoint rules for the relevant subresources.",
+            "SPECIFIC_DESTINATIONS routes listed DNS names and matching subdomains through the gateway; unmatched traffic follows existing routing. ALL_TRAFFIC affects remaining egress subject to higher-priority paths and configured egress controls. Choose deliberately, not as a substitute for testing firewall and policy behavior.",
+            "If the query fails, investigate DNS resolution, subnet delegation, connected-network routes, firewall rules and database authorization separately. Capture the failure without exposing client records or credentials in logs.",
+            "Confirm region, Premium plan, bandwidth tier, current limits and charges before rollout. Test performance and recovery using representative load; a successful connection does not establish a service-level guarantee."
+          ]
+        },
+        {
+          title: "Pilot decision and evidence",
+          intro: "Start with one nonproduction workspace and one synthetic dataset. Compare the existing connection approach with the gateway on operational effort, reachability, risk and total cost.",
+          points: [
+            "Agree pass criteria before testing: authorized queries succeed; unauthorized identities and destinations are handled by the intended controls; network and database logs identify the relevant test.",
+            "Retain the network diagram, destination and resolver list, change approval, effective access review, allowed and denied test outcomes and an incident contact.",
+            "If a required path is unsupported or private connectivity cannot be verified, stop the pilot and return to the approved existing path. Do not remove private endpoint rules merely because a gateway exists."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Assess whether an authorized analytics workload needs access to a private tax-data source; limit the database permissions independently of network reachability.",
         "Audit": "Evaluate documented network paths and test whether unauthorized destinations and identities are blocked; connectivity alone does not establish access control effectiveness.",
@@ -34,6 +105,37 @@
     "perimeter-service-tags": {
       reported: "Microsoft's Azure Updates feed announced general availability on December 17, 2026 for service tags in network security perimeter inbound rules. A tag represents service IP prefixes maintained by Microsoft; supported resources and tags are limited.",
       scenario: "A cloud team could test a Power Platform service-tag inbound rule for an eligible resource in a nonproduction perimeter and compare observed traffic with the approved integration design before enforcing it.",
+      deepDive: [
+        {
+          title: "Worked example: a controlled service integration",
+          intro: "Illustrative scenario: a client permits an approved Power Platform integration to reach a test Azure AI Search resource associated with a network security perimeter. This is a proposed test, not proof that the service tag identifies the client's tenant.",
+          points: [
+            "Inventory the current access rule, resource association, calling workload, identity, expected operation and rollback owner. Confirm the resource and chosen service tag are supported in the current documentation.",
+            "In the perimeter profile's inbound access rules, select Service Tag as the source type and select PowerPlatform or a narrower eligible regional tag where available. First validate in Transition mode, as recommended by Microsoft.",
+            "Exercise a known authorized request and inspect perimeter access logs. Also test a caller with an unauthorized identity and confirm that the resource's own authentication and authorization reject it; network-level acceptance is not permission to read data.",
+            "Review observed allowed and blocked traffic with the application and security owners, then approve an enforcement and rollback plan before removing any earlier rule. Re-test after the mode change."
+          ]
+        },
+        {
+          title: "Trust boundaries and exceptions",
+          intro: "A service tag groups Microsoft-managed IP prefixes. Its scope can cover multiple service instances or multitenant workloads, so it is broader than an application, customer or identity.",
+          points: [
+            "Use the narrowest supported rule and maintain application authentication, resource roles and data authorization. If service-level trust is too broad, evaluate documented alternatives with the security owner.",
+            "An absent tag in the portal may be unsupported. A rule that exists but does not work still requires checking source addresses, resource association and access logs; do not broaden access blindly.",
+            "Azure Storage generally does not support service tags as inbound rules for this feature, apart from the documented Databricks exception. Verify the exact resource and scenario instead of extrapolating from a working test elsewhere.",
+            "Record the perimeter, profile, tag, change approver, observed source and outcome, identity tests, enforcement time and rollback action. This evidence supports a review but does not certify tenant isolation."
+          ]
+        },
+        {
+          title: "Pilot measures",
+          intro: "Compare the proposed rule with the current CIDR maintenance process without assuming either a security improvement or a time saving.",
+          points: [
+            "Measure time spent maintaining approved address rules and resolving legitimate connection failures; include transition testing and security review.",
+            "Set a zero-tolerance criterion for unauthorized access in the agreed test cases. Any unexpected success or outage blocks enforcement until investigated.",
+            "Schedule periodic review of supported tags, rule scope, application permissions and logs. A Microsoft-managed prefix list does not remove the client's responsibility for governance."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Check whether a tax application's upstream service needs the proposed network access and keep client data authorization separate.",
         "Audit": "Inspect rule approval, tested traffic and subsequent log review; a broad service tag is not proof of client-specific isolation.",
@@ -48,6 +150,28 @@
     "sql-replication-lag": {
       reported: "Microsoft's Azure Updates feed announced general availability on December 15, 2026 for viewing Azure SQL Database geo-replication lag in Azure Monitor. The replication_lag_seconds metric measures how far a secondary is behind and is available on the primary database.",
       scenario: "A team running a client-facing engagement database could monitor replication lag on the primary and investigate unusual increases against its documented recovery objectives. A displayed metric does not ensure a successful failover or establish that a specific report is current.",
+      deepDive: [
+        {
+          title: "Worked example: monitor a reporting database",
+          intro: "Illustrative scenario: an advisory application's primary database has a geo-secondary. Its owners agree a hypothetical alert investigation threshold of 120 seconds; this is a local policy example, not a Microsoft recommendation or a recovery guarantee.",
+          points: [
+            "Map the primary, secondary, expected replica relationship, business owner and recovery objective. On the primary database in Azure Monitor, select replication_lag_seconds and inspect the available replica dimensions and time aggregation.",
+            "Compare a normal observation with an elevated period and record the time, secondary and selected aggregation. An alert at the agreed threshold should notify an accountable operator, who checks the replica and workload diagnostics before drawing conclusions.",
+            "Test a missing-data condition and a sustained alert using a safe nonproduction process. A lack of metric samples must have an explicit response; it must not be interpreted as zero lag.",
+            "Keep a separate recovery exercise: authorized staff test the documented failover process, measure recovery and validate data after recovery. A metric chart by itself is not a failover test."
+          ]
+        },
+        {
+          title: "Decision boundaries and evidence",
+          intro: "Replication lag is an operational signal about a secondary. It is not a statement that every downstream report is current, or that a failover will meet the business's recovery objective.",
+          points: [
+            "Confirm which secondary each metric series represents and whether the aggregation hides short peaks. Keep the primary and secondary names and time zone with the captured chart or alert.",
+            "A slow read on a secondary can have causes beyond the replication metric. Investigate workload, connectivity and relevant redo or replica diagnostics before changing thresholds.",
+            "Retain alert configuration, routing, sample observations, incident response and independently observed recovery-test results. Protect monitoring data according to client policy.",
+            "Review the threshold with the business owner and update it when the workload or objectives change; the 120-second example is not a universal acceptable value."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Check business continuity expectations for filing-period systems and communicate any unresolved data-freshness risk.",
         "Audit": "Review alert configuration, investigation records and recovery-test evidence; distinguish reported lag from verified recovery capability.",
@@ -62,6 +186,28 @@
     "postgres-autogrow": {
       reported: "Microsoft's Azure Updates feed announced general availability on December 14, 2026 for storage autogrow with Premium SSD v2 on Azure Database for PostgreSQL. Microsoft Learn confirms support for this tier and notes that allocated storage can increase but cannot be scaled down.",
       scenario: "For an engagement portal with variable database growth, an IT team could evaluate autogrow on an eligible test server alongside capacity alerts and a budget. A separate response plan remains necessary for write-ahead-log growth and other capacity risks.",
+      deepDive: [
+        {
+          title: "Worked example: seasonal portal growth",
+          intro: "Illustrative scenario: an engagement portal uses a 128 GiB test server and grows during a filing season. The team wants an early capacity warning and a tested response, not an assumption that automatic growth prevents every outage.",
+          points: [
+            "Record allocated capacity, used storage, growth rate, WAL usage, performance and cost. Confirm Premium SSD v2, eligible compute and region, backup status and the owner's budget before making changes.",
+            "For an eligible existing server, Microsoft's configuration guidance places Storage autogrow under Compute + storage. An authorized administrator enables it in nonproduction and confirms the setting and alerts after the change.",
+            "Agree a safe test with the service owner; use synthetic data and monitor capacity and billing. Compare actual behavior with current tier-specific documentation rather than assuming Premium SSD and SSD v2 scale in the same increments.",
+            "Simulate an alert or missing telemetry without filling a production disk. The operator checks growth rate, WAL and application behavior and follows the incident playbook if the expected capacity increase does not occur."
+          ]
+        },
+        {
+          title: "Controls, costs and recovery",
+          intro: "Autogrow buys operational headroom; it does not shrink allocated storage later, remove all storage limits or replace backups.",
+          points: [
+            "Allocated storage can grow but cannot be scaled down. Review budget and set cost alerts, forecast growth and define who can approve an increase or migration.",
+            "Monitor WAL usage separately: Microsoft notes high WAL usage does not itself trigger autogrow. A full or growing WAL needs its own diagnosis and response.",
+            "Premium SSD v2 has its own compute, backup and migration limitations. Review the current region and recovery documentation, and test restore and availability plans rather than copying the behavior of another disk tier.",
+            "Retain the server configuration, baseline, test results, alert routing, cost assumptions and recovery evidence. Review service limits and ongoing charges after the pilot."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Assess growth and business-continuity needs for tax applications during seasonal peaks, without assuming automatic scaling eliminates outages.",
         "Audit": "Review capacity alerts, approval, budget oversight and evidence of recovery testing for the application.",
@@ -76,6 +222,37 @@
     "foundry-copilot-plugin": {
       reported: "Microsoft announced the Microsoft Foundry plugin generally available in the GitHub Copilot app on December 14, 2026. The scenario gallery requires version 1.0.18 or later. Support for prompt agents using the Microsoft Copilot harness is identified separately as public preview.",
       scenario: "A consulting developer could customize a template for an internal helpdesk assistant, review the generated instructions and build a hosted agent against approved test data. The hosted agent can be inspected locally before deployment; prompt-agent testing follows a different path.",
+      deepDive: [
+        {
+          title: "Worked example: an internal support agent",
+          intro: "Illustrative design: an IT consulting team evaluates a hosted assistant that answers questions from a synthetic internal support guide. The assistant does not open tickets or access real client content in this pilot.",
+          points: [
+            "The owner defines the allowed source, intended users, prohibited actions and acceptance cases. Create test questions with known answers, including a request for information outside the permitted source.",
+            "In the GitHub Copilot app, install the Microsoft Foundry plugin, connect an authorized Foundry project and choose Hosted agent. The scenario gallery requires plugin version 1.0.18 or later. Customize a helpdesk template, review its instructions and use it in chat.",
+            "Review the generated code, model configuration and any attached tools before running it. Use Inspect Locally for the hosted agent; compare each answer with the test source and record incorrect, unsupported and access-denied responses.",
+            "After owner and security review, a separately authorized deployment can be tested in the Foundry portal. Record the deployed version, project, permissions and evaluation results. The gallery template is a starting point, not a predeployed or approved solution."
+          ]
+        },
+        {
+          title: "Architecture and controls",
+          intro: "The plugin and canvas help configure and test agents; the team remains responsible for model selection, data boundaries, deployment and operational ownership.",
+          points: [
+            "Hosted agents use the developer's code and runtime. Prompt agents using the Microsoft Copilot harness are a separate public-preview path: Microsoft's announcement says to save and deploy them before testing in the Foundry portal.",
+            "For azd-managed prompt agents, tool and toolbox attachments are read-only in the plugin; make supported changes through the documented chat and deployment path. Do not assume hosted-agent local inspection applies to this agent type.",
+            "Enforce source and action permissions in the underlying services, not only in instructions. Test cross-client access, unsupported answers and denied actions using synthetic data, and log decisions without retaining secrets.",
+            "Keep preview terms, licensing, model usage and ongoing monitoring in the business case. An agent draft is not independent evidence or a substitute for human approval."
+          ]
+        },
+        {
+          title: "Pilot acceptance",
+          intro: "Evaluate the complete workflow, not merely whether a template builds successfully.",
+          points: [
+            "Measure setup time, answer quality, security-test failures and time spent reviewing or correcting results. Compare the same cases with the current manual process.",
+            "Keep test cases, expected answers, agent version, access decisions, observed results and deployment approval. Escalate failed isolation tests before connecting customer data.",
+            "Define an owner for incidents, version rollback, credential revocation and periodic reassessment before any production decision."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Use a template only as a starting point for an authorized tax-support workflow; validate access and professional review.",
         "Audit": "Examine test evidence, source permissions, deployment approval and traceability rather than treating an agent answer as audit evidence.",
@@ -90,6 +267,37 @@
     "document-content-updates": {
       reported: "Microsoft's December 11, 2026 overview describes a unified Document Intelligence and Content Understanding experience. It identifies data-zone and global processing as generally available, while the unified prebuilt experience, Advanced Contextualization, CLI and new K-1 and Minnesota M1 analyzers are preview.",
       scenario: "A tax technology team could compare approved versions of a 1040 analyzer on synthetic sample forms, trace extracted fields back to source pages and document reviewer corrections. Processing location and deployment configuration need independent review; this is not automated tax advice.",
+      deepDive: [
+        {
+          title: "Worked example: compare a synthetic tax document",
+          intro: "Illustrative evaluation: the team compares a fictional Form 1040 containing a known $42,000 value across eligible analyzer versions. The value is test data, not a filing recommendation.",
+          points: [
+            "Choose a representative synthetic sample and create an answer key with the expected field, amount and page. Confirm the selected analyzer, API version, processing geography and preview terms before uploading anything.",
+            "In the unified experience described by Microsoft, open the 1040 analyzer and compare eligible Document Intelligence and Content Understanding versions. Record the version and the proposed field value, page reference and confidence when available.",
+            "If one result is $42,000 and another is $4,200, flag the $37,800 difference. A reviewer returns to the source page, records the correction and determines the right value; no result automatically determines tax treatment.",
+            "Run additional samples including low-quality images, missing fields and unsupported variants. Compare field-level errors and review time, not just whether a file produces an answer."
+          ]
+        },
+        {
+          title: "Choose an approach and preserve evidence",
+          intro: "The announcement distinguishes purpose-trained document models from generative analyzers. The existing production Document Intelligence APIs, endpoints, SDKs and billing are not automatically migrated by the unified experience.",
+          points: [
+            "For a standard structured form, assess the documented prebuilt model; for variable or unstructured content, assess whether an eligible Content Understanding analyzer better fits. Selection requires representative tests, cost and governance review.",
+            "Record the original document reference, model and API version, proposed fields, source location, corrections, reviewer and decision. Retain the original separately from corrected output.",
+            "A confidence score is a review signal, not proof of correctness. Missing scores, illegible fields and material discrepancies need an explicit manual route.",
+            "Data-zone or global processing availability does not alone establish residency or legal compliance. Confirm the actual deployment option, terms, region, access and retention before using client data."
+          ]
+        },
+        {
+          title: "Preview and rollout gate",
+          intro: "Microsoft identifies Advanced Contextualization, the unified prebuilt experience, the CLI and the new K-1 and Minnesota M1 analyzers as preview in this announcement.",
+          points: [
+            "Separate GA and preview test results, confirm current eligibility and prohibit production reliance where the applicable preview terms or client policy do not permit it.",
+            "Measure extraction defects, manual corrections and end-to-end staff time, including exceptions; compare equivalent samples and identify where the models disagree.",
+            "Approve an operational owner, fallback to manual processing and review thresholds before deployment. An estimated vendor benchmark is not evidence of accuracy on the firm's own documents."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Compare extracted form fields with source documents and retain qualified review of tax treatment and exceptions.",
         "Audit": "Evaluate source traceability, accuracy testing and reviewer evidence; model confidence alone does not establish reliable audit evidence.",
@@ -104,6 +312,28 @@
     "office-js-endpoint": {
       reported: "Microsoft's December 10, 2026 announcement makes Office.js available through a new .microsoft CDN endpoint and asks developers to validate their add-ins. New Marketplace submissions will require the endpoint; Microsoft plans to require it for updates to existing add-ins in May 2027. Sovereign-cloud endpoints were to be announced separately.",
       scenario: "A firm that distributes an Excel workpaper add-in could test a nonproduction build against the new endpoint, verify command registration and review network and content-security policies before an approved release.",
+      deepDive: [
+        {
+          title: "Worked example: migrate a workpaper add-in",
+          intro: "Illustrative scenario: a firm maintains an Excel add-in that opens a review pane and runs a reconciliation command. The firm tests the endpoint change with a synthetic workbook before any client deployment.",
+          points: [
+            "Inventory all add-in pages, manifests, supported Office hosts and network restrictions. Record the old reference and dependencies, including Microsoft Ajax globals, ExecuteFunction commands and any restrictive content-security policy.",
+            "In a test build, reference https://officeapis.public.onecdn.static.microsoft/1/office.js from the page head. Register each ExecuteFunction handler with Office.actions.associate and explicitly address any Microsoft Ajax dependency.",
+            "Test activation, the task pane, commands and dialogs in each supported host. Check the relevant CSP, Trusted Types policy and network allowlist with the security owner; never relax policies broadly just to make a test pass.",
+            "Run the reconciliation against a small sample with a known difference, verify the expected result and ensure the workbook is not modified unexpectedly. Record host versions, failures and the test build identifier."
+          ]
+        },
+        {
+          title: "Exceptions and release plan",
+          intro: "The endpoint change is an engineering and distribution change. It does not by itself change the firm's workpaper review controls.",
+          points: [
+            "If a command stops responding, inspect handler registration and script loading before investigating the workbook logic. If the pane fails only on a managed device, compare CSP, Trusted Types and network policies.",
+            "Maintain the current approved production build and a documented rollback. Schedule a staged rollout outside critical client deadlines and review the current Marketplace requirements before submission.",
+            "Sovereign cloud requirements can differ; check current documentation for the target environment rather than assuming the public-cloud endpoint applies.",
+            "Retain the dependency inventory, change approval, host-specific test results, network-policy decision and deployment version. A successful load does not prove that the calculation or client access is correct."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Inventory tax workpaper add-ins and schedule regression testing outside critical filing deadlines.",
         "Audit": "Review change approval, supported-client testing and evidence that workpaper controls still operate after the endpoint change.",
@@ -118,6 +348,28 @@
     "azure-storage": {
       reported: "Microsoft's December 9, 2026 Azure Storage overview covers multiple products at different stages. Blob Storage Turbo tier and Blob over RDMA are described as preview; user-bound user delegation SAS and Storage Actions Mock Run are described as generally available. Performance figures in the article are scenario-specific, not guarantees.",
       scenario: "An IT consulting team could evaluate a Storage Actions Mock Run on a representative, approved storage task before applying changes to engagement data. Review the proposed impact against the task definition and keep a separate recovery plan; a mock run is not a substitute for backup or authorization.",
+      deepDive: [
+        {
+          title: "Worked example: inspect an archive task before execution",
+          intro: "Illustrative scenario: a client plans a lifecycle task for a synthetic engagement archive. A mock run is used to inspect its scope; it does not change or delete blobs.",
+          points: [
+            "The records owner defines the approved container, prefix, age rule, exceptions and intended operation. Legal-hold and retention decisions are verified independently before a task is considered.",
+            "Create a test assignment using the MockRun trigger and an approved report destination. For a test with 1,000 in-scope objects, suppose the report identifies 120 matches; compare the listed names and proposed operations with the expected sample and investigate unexpected matches.",
+            "Review the CSV and summary with the owner, including the matched condition block and simulated operation. Correct the task and create another mock run if necessary; a completed mock run cannot simply be restarted.",
+            "Only after review and change approval should an authorized operator consider a real run. Revalidate the target and data state because objects can change between simulation and execution."
+          ]
+        },
+        {
+          title: "Operational and control boundaries",
+          intro: "A mock run scans the assignment scope and produces reports, but it does not prove that a later operation will be authorized, reversible or appropriate.",
+          points: [
+            "Unlike the limited condition preview, a mock run evaluates the full assignment scope. It incurs execution and scanned-object charges and standard storage API costs; the operations meter is not charged for simulated operations.",
+            "Microsoft describes one active mock or real run per storage account. A mock can queue a real run or affect scheduled execution, so coordinate the test with operations.",
+            "Protect report contents because blob paths may identify clients or projects. Retain the task definition, scope, report, approvals, exceptions and actual execution results under the client's policy.",
+            "Keep backups and recovery procedures separate. A mock run is not a backup, a legal-hold decision or a guarantee that a real operation can be reversed."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Review how document retention and deletion policies affect tax records before changing storage data.",
         "Audit": "Inspect approved task definitions and retained dry-run evidence, and independently test whether actual execution matched the authorized scope.",
@@ -167,6 +419,28 @@
     "agent-least-privilege": {
       reported: "Microsoft's July 16, 2026 security article is design guidance, not a feature-release announcement. It recommends a dedicated agent principal, task-scoped roles, controlled tool access and end-to-end auditability, with short-lived elevated entitlements where needed.",
       scenario: "A firm building an engagement research assistant could give it read access only to approved client sources and a separate draft-only ticket action. A higher-impact write would require a distinct authorization and human review, enforced by the downstream service rather than by prompting alone.",
+      deepDive: [
+        {
+          title: "Worked example: client-scoped research assistant",
+          intro: "Illustrative design: an assistant may read an approved Client A test collection and create a draft support ticket. It may not read Client B, send messages, delete records or change permissions.",
+          points: [
+            "Register a lifecycle-managed agent identity with a human owner and document the intended data, action and resource boundaries. Determine whether each downstream operation uses the agent's identity, delegated user authority or both.",
+            "Grant the smallest supported read scope for Client A and a distinct draft-only action where the destination enforces it. Remove unrelated tools from the exposed tool set; require a separate authorization for any higher-impact write.",
+            "Run four tests: allowed Client A read, denied Client B read, allowed draft creation and denied deletion. Inspect the downstream service decision as well as the assistant's response.",
+            "Capture acting identity, authorization context, tool, resource, action, result and correlation identifier without recording client secrets. A reviewer investigates any denied action that succeeds or any missing attribution."
+          ]
+        },
+        {
+          title: "Lifecycle, combined access and incident response",
+          intro: "This Microsoft article provides security design guidance, not a product feature or a claim that one configuration automatically achieves least privilege.",
+          points: [
+            "Evaluate combinations of tools: read access in one system and a write or export tool in another can create an effective data path that neither permission reveals in isolation.",
+            "Use time-limited elevation or approvals where supported, while maintaining a lifecycle-managed identity. Verify expiry and revocation at the downstream service; a prompt telling an agent not to act is not an authorization control.",
+            "Define how to suspend the agent, revoke credentials or tokens, investigate active sessions, notify an owner and preserve logs. Test the shutdown process in nonproduction.",
+            "Keep the access inventory, approvals, test results and periodic review decisions. Reassess whenever an agent gains a new source, tool or client scope."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Limit an assistant to authorized engagement records and prevent cross-client retrieval through enforced resource permissions.",
         "Audit": "Test effective permissions, tool calls, approval evidence and access revocation, including combinations of access across systems.",
@@ -181,6 +455,29 @@
     "copilot-finance": {
       reported: "Microsoft's October 29, 2026 announcement describes finance skills and partner plugins across Copilot, Excel and Cowork. It says accounting capabilities in Excel and Cowork are available in Frontier, while finance skills in Excel and the Finance and Capital Markets plugins in Cowork are generally available. Availability differs by capability; third-party integrations may require separate subscriptions or enablement.",
       scenario: "A finance advisory team could use an accounting capability to compare a trial balance to supporting schedules, identify differences and draft reconciling items. A qualified accountant would trace the figures to source records, investigate omissions and approve any proposed adjustment; a generated draft is not an authoritative journal entry.",
+      video: { url: "https://aka.ms/Copilot-Cowork-Finance-Video", label: "Watch Microsoft's finance forecast demonstration", description: "Microsoft's announcement links a video of its finance team using Cowork for a forecast update. It does not show the fictional reconciliation below." },
+      deepDive: [
+        {
+          title: "Worked example: a reviewed reconciliation",
+          intro: "Illustrative example: a synthetic trial balance shows $100,000 in an account and the supporting schedule totals $97,500. The $2,500 difference requires investigation; it is not automatically a journal entry.",
+          points: [
+            "The finance owner supplies approved sample files and identifies period, entity, currency, account mapping and expected source totals. Confirm the specific accounting capability's Frontier eligibility and authorized access.",
+            "Ask the available capability to compare the two sources and prepare reconciling items. A reviewer independently recalculates $100,000 minus $97,500 and checks that all relevant rows and periods were included.",
+            "Trace the proposed explanation to source records. If a $2,500 item is missing from the schedule, determine whether it belongs there before correcting the schedule or drafting an adjustment; a plausible explanation is not proof.",
+            "Retain the source versions, calculation, reviewer comments and approved conclusion. Any journal entry follows the organization's normal preparation, approval and posting workflow."
+          ]
+        },
+        {
+          title: "Data access and financial controls",
+          intro: "Copilot can help produce an analysis or draft; the finance team is accountable for source completeness, judgment, access and approval.",
+          points: [
+            "Check the relevant Excel, Cowork or plugin capability and licensing separately. The announcement identifies accounting capabilities as Frontier and notes that third-party services can require their own subscription and administrator enablement.",
+            "Test permissions using synthetic or approved content, including a user who should not see a restricted client workbook. Do not copy sensitive client data to an unapproved tool or external plugin.",
+            "Inspect formulas, period alignment, mapping, currency and omitted records. Review corrections and material exceptions; no AI-generated narrative is a substitute for source evidence.",
+            "Measure preparation plus review and rework, not only generation time. Compare error rates and evidence quality with the existing close process before estimating value."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Use a reviewed close package as a starting point for tax provisioning inputs, while separately validating jurisdiction, book-to-tax adjustments and source completeness.",
         "Audit": "Request source-linked reconciliation drafts for evaluation; determine independently whether evidence is complete, reliable and appropriate for the engagement.",
@@ -230,6 +527,28 @@
     "pages-auth": {
       reported: "Microsoft announced public-preview Power Pages authentication governance controls on November 9, 2026. Administrators can allow or block individual supported protocols, selected OAuth providers and local authentication, with site targeting. The announcement says options are allowed by default until restricted.",
       scenario: "A firm operating several client portals could inventory their sign-in methods, then pilot restrictions on a nonproduction site. The administrator defines what makers may configure; site owners still configure an approved identity provider and test access with representative users.",
+      deepDive: [
+        {
+          title: "Worked example: restrict a test portal",
+          intro: "Illustrative scenario: a firm wants to stop local username-and-password sign-in on a nonproduction client portal after confirming an approved external identity provider works for its test users.",
+          points: [
+            "Inventory the portal, environment, site owner, configured sign-in methods and affected test accounts. Obtain a verified alternative and an administrator recovery path before changing the governance setting.",
+            "In the Power Platform admin center, navigate to Manage, Power Pages, Settings and the authentication control. Select the environment and site targeting for the local-authentication option; review the affected-site list before applying.",
+            "Test that a local account can no longer use the blocked method and that an authorized user can still sign in through the configured alternative. Confirm a user without the appropriate data permissions cannot read another client's records.",
+            "If the alternative fails or an unexpected site is affected, follow the approved rollback and notify the site owner. Capture the setting, affected-site list, test identities, outcomes and change approval."
+          ]
+        },
+        {
+          title: "Understand the control hierarchy",
+          intro: "Allowing an option makes it available for makers; it does not configure a provider or guarantee that users can access the right data.",
+          points: [
+            "External authentication is the parent for the listed protocol, provider and local-authentication controls. Blocking it also blocks anonymous visitors from static pages and can affect existing external users.",
+            "The Microsoft OAuth provider control does not govern every Microsoft Entra identity configuration. An Entra identity provider using OpenID Connect, SAML or WS-Federation is governed by the relevant protocol setting.",
+            "Microsoft identifies protocol, provider and local-authentication controls as preview. Confirm the current status and terms for the actual environment; blocking a live sign-in method can prevent users from signing in or registering.",
+            "Authentication determines how a user signs in; table permissions, web roles, site visibility and conditional access need independent design and testing."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Inventory tax client portal sign-in methods and coordinate any change with engagement owners so filing-period access is not interrupted.",
         "Audit": "Review the approved identity options, site exceptions, change authorization and evidence of access testing; authentication configuration alone does not establish engagement-level authorization.",
@@ -244,6 +563,28 @@
     "project-operations": {
       reported: "Microsoft's December 4, 2026 Project Operations update describes several capabilities with different stages. Time Entry, Expense and Activity Approvals agents and change-order management are described as public preview; Project Operations and Field Service integration is described as generally available. Microsoft cautions that some other described features may not yet be released.",
       scenario: "A consulting firm could test a draft time-entry workflow on a small engagement, have staff correct and submit their own time, and compare the resulting records with project assignments before billing. Separately, a project manager could assess change-order preview functionality without assuming it is GA.",
+      deepDive: [
+        {
+          title: "Worked example: project plus field work",
+          intro: "Illustrative scenario: an IT consultancy plans a client rollout as project ENG-101 and sends a technician to configure equipment. The example focuses on the generally available Project Operations and Field Service integration, not the preview agents.",
+          points: [
+            "The project manager creates an approved project and commercial structure, assigns work and identifies the related project task. The service team creates or associates a Field Service work order as supported by its deployment.",
+            "A technician records a synthetic four hours of labor and approved materials against the work order. The service lead checks completion and the project owner verifies that the activity is associated with the intended project and task.",
+            "Review the resulting project actuals and the applicable financial flow before preparing a bill. Microsoft says native Field Service invoicing is suppressed for project-linked work orders; billing follows the applicable Project Operations process.",
+            "Reconcile the approved work, project actuals and proposed invoice to the client agreement. Investigate duplicate time, a wrong project or missing material rather than assuming an integration proves billing accuracy."
+          ]
+        },
+        {
+          title: "Scope, architecture and review",
+          intro: "Field Service manages work orders and execution; Project Operations manages the associated project financial structure. Optional Finance and Supply Chain Management integration supports additional downstream financial and inventory processes.",
+          points: [
+            "Map the deployment model, legal entity, projects, contracts, rate and approval setup, users and downstream invoicing responsibilities. Licensing and prerequisites depend on the scenario.",
+            "Keep public-preview time-entry, expense, approval and change-order capabilities separate from the generally available integration. Verify the current status of each feature before a client commitment.",
+            "Test work orders created from projects and those linked from Field Service, and check wrong-project, duplicate and rejected-approval cases with synthetic data.",
+            "Retain the approved scope, work order, time and materials, project financial references, reviewer decision and billing evidence. A system link is not a substitute for an agreed commercial change order."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Review how engagement charges and expense classifications feed tax-sensitive invoicing and retain professional review of tax treatment.",
         "Audit": "Inspect who prepared, changed and approved time, expenses and scope changes; test billing evidence and segregation of duties.",
@@ -258,6 +599,28 @@
     "erp-copilot": {
       reported: "Microsoft's December 10, 2026 announcement describes in-app Copilot chat in public preview for supported Dynamics 365 Finance and Supply Chain Management environments. It uses authorized ERP context and data; selected supported actions can propose changes for user confirmation. Microsoft recommends starting the preview with read-only roles.",
       scenario: "A client finance team could ask which purchase-order lines are overdue, then open the underlying ERP records to check the answer. Where supported, a user could review a draft action; approvals and any saved changes remain subject to the user's permissions and business validations.",
+      deepDive: [
+        {
+          title: "Worked example: overdue purchase orders",
+          intro: "Illustrative evaluation: a procurement analyst asks about overdue lines in a test legal entity. The sample contains two overdue lines of $3,000 and $1,200; the expected total is $4,200 only if both meet the agreed definition.",
+          points: [
+            "Document the entity, date, status, currency and definition of overdue. Create test records and a separately calculated answer key; sign in using a read-only role that should see only the intended data.",
+            "From the supported ERP experience, ask which purchase-order lines are overdue. Compare each returned line and the total with the source records, including open quantities and dates, and open the linked records where available.",
+            "Test an unauthorized entity, a missing or ambiguous date and a record the user cannot access. Treat an incomplete answer or missing source link as a review issue, not as evidence that no other orders exist.",
+            "Record the prompt, environment, role, source references, observed result and reviewer corrections without copying sensitive data into unapproved logs. Ask the business owner whether the output is fit for the proposed use."
+          ]
+        },
+        {
+          title: "Action and preview boundaries",
+          intro: "The public preview connects Copilot to supported ERP functionality under the signed-in user's permissions and administrator configuration.",
+          points: [
+            "Start with read-only roles as Microsoft recommends. Test supported write actions separately: inspect the proposed values, legal entity and permissions before any confirmation in a nonproduction environment.",
+            "Confirmation is not a replacement for segregation of duties, business validation or an independent approval required by policy. Do not infer that every ERP action is supported.",
+            "Verify preview terms, licensing, environment readiness, supported tools and data handling. Do not promise production availability or coverage across all ERP data based on the announcement.",
+            "Measure time including source verification and corrections. Retain the answer-quality results, access tests and owner decision; an AI summary is not independent audit evidence."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Trace procurement data for possible tax-related review, but validate tax codes and treatment against source records and applicable policy.",
         "Audit": "Sample answers against source records and examine role permissions and confirmation controls; a chat answer is not independent audit evidence.",
@@ -272,6 +635,28 @@
     "pages-insights": {
       reported: "Microsoft's December 14, 2026 announcement describes a preview integration exporting selected Power Pages server-side telemetry to a customer-managed Azure Application Insights resource. Supported categories include requests, dependencies, exceptions, custom logs and sign-in/sign-out events.",
       scenario: "A support team could investigate a slow client portal by correlating server request timing with supported dependency calls where correlation is available, then investigate relevant exceptions. This describes a proposed operational use, not proof of the cause of any particular incident.",
+      deepDive: [
+        {
+          title: "Worked example: a slow test portal request",
+          intro: "Illustrative scenario: a consultant investigates a slow page on a synthetic test portal. The team wants server-side evidence without collecting actual client documents.",
+          points: [
+            "Create or identify an approved Application Insights resource and agree category selection, access, retention and budget. Microsoft's preview requires connection-string ingestion with local authentication enabled; assess that requirement with the client's security owner.",
+            "In the Power Pages management app, configure one AppInsights/ConnectionString and one AppInsights/EnabledTelemetryTypes setting for the site. Both are required. For a minimal test, choose the categories needed for requests and dependencies.",
+            "Perform the known test request, allow for ingestion, and inspect the request duration and supported dependency records. Use the available correlation identifiers to connect records where present; an associated dependency is a lead, not proof of root cause.",
+            "If no records appear, check the selected website, both settings, enabled categories, resource connection and ingestion delay. Retain the observation, configuration, analysis and remediation decision without including secrets."
+          ]
+        },
+        {
+          title: "Privacy and diagnostic limitations",
+          intro: "This integration is a public preview for server diagnostics. It does not collect browser page views or client-side interactions and is not a complete authentication audit trail.",
+          points: [
+            "Microsoft says request query parameters are redacted but URL paths remain visible; custom log text is not automatically redacted. Avoid taxpayer identifiers, tokens and sensitive client content in paths and custom logs.",
+            "Dependencies cover instrumented calls, not every platform or flow action. Use separate browser telemetry and product-specific diagnostics when those are needed and approved.",
+            "Restrict who can query telemetry, select the minimum useful categories, configure retention and monitor ingestion cost. A connection string alone does not enable categories.",
+            "Agree preview terms and a rollback path before the pilot. Compare investigation time and successful diagnosis against the existing process, including the cost and privacy review."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "During a filing-window portal incident, review server errors and timings while avoiding unnecessary exposure of taxpayer information in logs.",
         "Audit": "Assess telemetry access, retention, integrity and monitoring ownership; authentication events are not a complete audit log.",
@@ -452,7 +837,17 @@
     add(content, "h1", item.title);
     const guide = guides[item.guideId];
     add(content, "p", guide ? "Researched guide based on the cited Microsoft announcement and documentation. Practice scenarios and value estimates are illustrative, not product guarantees." : "An automatically assembled briefing for professional-services teams. Product and service-line tags are keyword suggestions, not editorial verification.", "detail-notice");
-    add(content, "h2", "What Microsoft reported");
+    if (guide) {
+      const nav = document.createElement("nav");
+      nav.className = "detail-jump";
+      nav.setAttribute("aria-label", "On this page");
+      [["Announcement", "reported"], ["Worked example", "worked-example"], ["Proposed workflow", "workflow"], ["Business value", "value"], ["Controls", "controls"], ["Pilot", "pilot"]].forEach(([label, target]) => {
+        const link = add(nav, "a", label);
+        link.href = "#" + target;
+      });
+      content.appendChild(nav);
+    }
+    add(content, "h2", "What Microsoft reported").id = "reported";
     add(content, "p", guide ? guide.reported : (item.summary || "A source summary is not available.").replace(/\s+The post .+ appeared first on .+\.?\s*$/i, ""));
     const source = document.createElement("a");
     const url = new URL(item.link);
@@ -474,14 +869,25 @@
         video.rel = "noopener noreferrer";
         video.textContent = guide.video.label + " ↗";
         content.appendChild(video);
+      } else {
+        add(content, "p", "A feature-specific product recording is not yet available in this guide. The workflow below is illustrative, not a recording.", "detail-video-note");
       }
       (guide.deepDive || []).forEach((section) => {
-        add(content, "h2", section.title);
+        const heading = add(content, "h2", section.title);
+        if (section.title.startsWith("Worked example:")) heading.id = "worked-example";
         add(content, "p", section.intro);
         const points = document.createElement("ol");
         section.points.forEach((point) => add(points, "li", point));
         content.appendChild(points);
       });
+      if (workflows[item.guideId]) {
+        add(content, "h2", "A proposed workflow").id = "workflow";
+        add(content, "p", "This is an illustrative design, not an automatically deployed product workflow. Permissions, review and evidence controls must be designed and tested for the client.");
+        const flow = document.createElement("ol");
+        flow.className = "detail-flow";
+        workflows[item.guideId].forEach((step) => add(flow, "li", step));
+        content.appendChild(flow);
+      }
     }
     add(content, "h2", guide ? "Applications by service line" : "Questions for your practice");
     add(content, "p", guide ? "These are proposed applications, not claims that Microsoft designed the feature specifically for these practices." : "These are possible discussion prompts, not evidence that the announcement addresses every use case. Validate applicability with the source and your client context.");
@@ -500,21 +906,25 @@
     });
     content.appendChild(grid);
     if (guide) {
-      add(content, "h2", "Illustrative business value");
+      add(content, "h2", "Illustrative business value").id = "value";
       add(content, "p", guide.value);
     }
     addValueEstimator(content);
-    add(content, "h2", "Implementation considerations");
+    add(content, "h2", "Implementation considerations").id = "controls";
     const list = document.createElement("ul");
     if (guide) guide.controls.forEach((control) => add(list, "li", control));
     else item.products.forEach((area) => add(list, "li", considerations[area]));
     add(list, "li", "Verify current availability, licensing, data handling, and any claims before sharing a recommendation.");
     content.appendChild(list);
     if (guide) {
-      add(content, "h2", "A practical evaluation");
+      add(content, "h2", "A practical evaluation").id = "pilot";
       const steps = document.createElement("ol");
       guide.steps.forEach((step) => add(steps, "li", step));
       content.appendChild(steps);
+      if (pilotDecisions[item.guideId]) {
+        add(content, "h3", "What to retain and how to decide");
+        add(content, "p", pilotDecisions[item.guideId]);
+      }
       const documentation = document.createElement("a");
       documentation.href = guide.documentation;
       documentation.target = "_blank";
