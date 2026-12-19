@@ -1,11 +1,108 @@
 {
-  "generatedAt": "2026-12-19T06:33:49.844Z",
+  "generatedAt": "2026-12-19T15:31:23.743Z",
   "failedSources": [],
   "dates": [
     {
       "date": "2026-12-19",
-      "scannedAtUtc": "2026-12-19T06:33:49.844Z",
+      "scannedAtUtc": "2026-12-19T15:31:23.743Z",
       "articles": [
+        {
+          "title": "Power Platform Git integration support for Power Pages",
+          "link": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/power-platform-git-integration-support-for-power-pages/",
+          "source": "Power Platform Blog",
+          "publishedDate": "2026-12-18",
+          "summary": "We’re excited to announce the general availability of Power Platform Git integration for Power Pages. You can connect a Power Pages site in the development environment to an Azure DevOps Git repository, then commit site changes and pull your teammates’ work from the Source control page of a solution. The post Power…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 7,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure, devops, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "We’re excited to announce the general availability of Power Platform Git integration for Power Pages. You can connect a Power Pages site in the development environment to an Azure DevOps Git repository, then commit site changes and pull your teammates’ work from the Source control page of a solution. The post Power… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure and devops.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Make space for smarter AI: curate, clean, and optimize your Dataverse data",
+          "link": "https://www.microsoft.com/en-us/power-platform/blog/2026/12/18/curate-clean-optimize-dataverse-data/",
+          "source": "Power Platform Blog",
+          "publishedDate": "2026-12-18",
+          "summary": "Dataverse storage for agent activity. Choose actions that match your data's purpose. Three choices: keep data needed for active work, retain required history, or remove data with no remaining business or compliance need. The post Make space for smarter AI: curate, clean, and optimize your Dataverse data appeared first…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 4,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai, power platform, platform). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "Dataverse storage for agent activity. Choose actions that match your data's purpose. Three choices: keep data needed for active work, retain required history, or remove data with no remaining business or compliance need. The post Make space for smarter AI: curate, clean, and optimize your Dataverse data appeared first… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: ai and power platform.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Tax",
+              "score": 1,
+              "serviceLines": [
+                "Tax Compliance & Provision",
+                "Tax Technology Transformation"
+              ],
+              "whyItMatters": "Useful for tax teams because it impacts compliance, provision quality, or tax technology workflows (compliance). Service lines: Tax Compliance & Provision, Tax Technology Transformation.",
+              "detailedWriteUp": "Dataverse storage for agent activity. Choose actions that match your data's purpose. Three choices: keep data needed for active work, retain required history, or remove data with no remaining business or compliance need. The post Make space for smarter AI: curate, clean, and optimize your Dataverse data appeared first… For Tax teams, this announcement can be translated into better compliance execution, stronger evidence continuity, and more scalable tax-technology operating models. Primary fit: Tax Compliance & Provision, Tax Technology Transformation. Key signal: compliance.",
+              "applicationAngles": [
+                "Map Tax Compliance & Provision opportunities where workflow automation or control evidence is still manual.",
+                "Use this as a trigger to refine your tax-data governance and close-calendar playbook.",
+                "Package a pilot use case with measurable cycle-time and quality outcomes."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Tax weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [
+                "Audit Data & Analytics"
+              ],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (compliance). Service lines: Audit Data & Analytics.",
+              "detailedWriteUp": "Dataverse storage for agent activity. Choose actions that match your data's purpose. Three choices: keep data needed for active work, retain required history, or remove data with no remaining business or compliance need. The post Make space for smarter AI: curate, clean, and optimize your Dataverse data appeared first… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: Audit Data & Analytics. Key signal: compliance.",
+              "applicationAngles": [
+                "Map Audit Data & Analytics use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
         {
           "title": "Strengthening security through modernization",
           "link": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
