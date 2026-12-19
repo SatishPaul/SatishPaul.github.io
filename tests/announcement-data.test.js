@@ -124,6 +124,46 @@ test("marks researched guides and adds editorial practice perspectives without d
   assert.equal(rows[0].industries[1].editorialPerspective, true);
 });
 
+test("explorer distinguishes recent, month-only and exact-day results", async () => {
+  function element(tag = "") {
+    return {
+      tag, value: "", checked: false, textContent: "", children: [], options: [], handlers: {},
+      appendChild(child) { this.children.push(child); if (child.tag === "option") this.options.push(child); return child; },
+      replaceChildren() { this.children = []; },
+      addEventListener(type, handler) { this.handlers[type] = handler; },
+      setAttribute() {}, closest() { return {}; },
+      change() { this.handlers.change(); }
+    };
+  }
+  const ids = ["explorer-date", "explorer-period", "explorer-product", "explorer-service", "explorer-stage", "explorer-guides", "explorer-results", "explorer-count", "explorer-clear", "explorer-status", "hero-total", "hero-guides", "hero-coverage", "guide-status"];
+  const elements = Object.fromEntries(ids.map(id => [id, element()]));
+  const row = (day) => ({ title: day, link: "https://example.test/" + day, source: "Microsoft", publishedDate: day, products: [], industries: [], releaseStage: "Unspecified" });
+  const data = {
+    rows: [row("2026-12-19"), row("2026-11-20"), row("2026-11-19")],
+    curated: [{ title: "Month only", link: "https://example.test/month", source: "Microsoft", publishedMonth: "2026-12", products: [], industries: [], releaseStage: "Unspecified" }],
+    generatedAt: "2026-12-19T12:00:00Z", failedSources: []
+  };
+  const browser = {
+    document: { getElementById: id => elements[id], createElement: element, querySelectorAll: () => [] },
+    location: { search: "" }, URLSearchParams, BriefAnnouncements: { load: async () => data }, console
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "assets", "js", "announcement-explorer.js"), "utf8"), browser);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(elements["explorer-count"].textContent, "Showing 4 of 4 updates");
+  elements["explorer-period"].value = "30";
+  elements["explorer-period"].change();
+  assert.equal(elements["explorer-count"].textContent, "Showing 2 of 4 updates");
+  elements["explorer-period"].value = "month:2026-12";
+  elements["explorer-period"].change();
+  assert.equal(elements["explorer-count"].textContent, "Showing 2 of 4 updates");
+  elements["explorer-date"].value = "2026-12-19";
+  elements["explorer-date"].change();
+  assert.equal(elements["explorer-period"].value, "");
+  assert.equal(elements["explorer-count"].textContent, "Showing 1 of 4 updates");
+  elements["explorer-clear"].handlers.click();
+  assert.equal(elements["explorer-count"].textContent, "Showing 4 of 4 updates");
+});
+
 test("researched source mappings render their evaluation", async () => {
   const expected = [
     ["databricks-gateway", "https://azure.microsoft.com/updates?id=583590"],
@@ -141,7 +181,9 @@ test("researched source mappings render their evaluation", async () => {
     ["pages-insights", "https://www.microsoft.com/en-us/power-platform/blog/power-pages/use-application-insights-for-monitoring-power-pages-server-activity-preview/"],
     ["azure-storage", "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/"],
     ["cloud-hsm-audit", "https://azure.microsoft.com/en-us/blog/azure-cloud-hsm-hardware-audit-logging-verifiable-audit-trails-for-security-and-compliance/"],
-    ["agent-least-privilege", "https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/"]
+    ["agent-least-privilege", "https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/"],
+    ["expense-agent", "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/16/business-central-expense-agent/"],
+    ["power-pages-refresh", "https://www.microsoft.com/en-us/power-platform/blog/power-pages/introducing-near-real-time-data-refresh-for-power-pages/"]
   ];
   const rows = flatten({ dates: [{ articles: expected.map(([id, link]) => ({
     title: id, link, publishedDate: "2026-12-18", source: "Microsoft"
@@ -163,7 +205,7 @@ test("researched source mappings render their evaluation", async () => {
     const document = { getElementById: name => name === "announcement-content" ? content : back, createElement: element };
     const browser = {
       document, URL, URLSearchParams, console,
-      location: { search: `?id=${encodeURIComponent(item.link)}&guides=1` },
+      location: { search: `?id=${encodeURIComponent(item.link)}&guides=1&period=month%3A2026-12` },
       BriefAnnouncements: { load: async () => ({ rows }) }
     };
     vm.runInNewContext(detail, browser);
@@ -178,6 +220,12 @@ test("researched source mappings render their evaluation", async () => {
     }
     assert.ok(nodes.some(node => node.href === item.link), `${id}: original source link`);
     assert.match(back.href, /guides=1/, `${id}: preserve guide filter`);
+    assert.match(back.href, /period=month%3A2026-12/, `${id}: preserve month filter`);
+    if (id === "expense-agent") {
+      assert.ok(nodes.some(node => node.textContent === "Worked example: an engagement trip"));
+      assert.ok(nodes.some(node => node.href === "https://aka.ms/BC-EAYouTube"));
+    }
+    if (id === "power-pages-refresh") assert.ok(nodes.some(node => node.textContent === "Worked example: client evidence requests"));
   }
 });
 

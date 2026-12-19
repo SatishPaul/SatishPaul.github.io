@@ -132,6 +132,27 @@
     "cloud-hsm-audit": {
       reported: "Microsoft's October 29, 2026 announcement says Azure Cloud HSM Hardware Audit Logging records supported HSM management events and provides signed binary audit data and verification materials. Events are delivered to Azure Monitor Log Analytics. Microsoft says the feature is rolling out across public regions and is automatically enabled for newly provisioned resources where available.",
       scenario: "For a client with an eligible Cloud HSM, a security team could investigate a privileged policy change using the readable management events and independently verify signed audit batches. An auditor would assess the scope, integrity, completeness and retention of evidence against the control being tested.",
+      deepDive: [
+        {
+          title: "Worked example: review an administrative change",
+          intro: "Illustrative audit procedure: an authorized administrator performs a supported test management operation on a nonproduction HSM; a separate reviewer checks the resulting evidence.",
+          points: [
+            "Before the action, record the test scope, approver, expected operation and time window. Configure an Azure Monitor diagnostic setting for HsmOperations with restricted storage and Log Analytics destinations.",
+            "Allow for signed-batch publication and ingestion, then locate the corresponding event in CloudHsmHardwareOperationAuditLogs. Compare operation, actor and timing to the approved change; investigate a missing or unexpected event rather than treating absence as proof no action occurred.",
+            "Preserve the signed batch and relevant verification materials and use the supported verification process. Events in a batch share a CorrelationId. A valid signature supports integrity and authenticity of that batch, not completeness of all system or application events.",
+            "Record reviewer, conclusion, exception handling and evidence location. Compare retention and access settings to the agreed control period, and test who can alter diagnostic settings or read exported logs."
+          ]
+        },
+        {
+          title: "Operational boundaries",
+          intro: "The following distinctions matter when turning device-originated records into audit evidence.",
+          points: [
+            "HsmOperations is the documented primary source for supported hardware management operations; HsmServiceOperations can supplement troubleshooting but is a separate category.",
+            "Diagnostic settings control export destinations, even when hardware audit logging is enabled. Microsoft notes that settings do not backfill earlier logs and initial ingestion can take time; test delivery and alert on gaps.",
+            "Separate HSM administration from log review where required, protect operational identifiers in exported records, and verify feature and region support for each resource. This is not a guarantee of regulatory compliance."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Protect access to tax-related encryption keys through separately governed administration and review relevant management events when investigating changes.",
         "Audit": "Evaluate signed evidence and the verification process alongside access, retention and completeness controls; a signature alone does not establish full control effectiveness.",
@@ -174,6 +195,27 @@
     "fabric-monitor": {
       reported: "Microsoft's December 7, 2026 announcement introduces a public-preview Link to Fabric monitoring dashboard for low-latency sync connections. It shows table health and shortcut availability, errors, and seven days of daily health snapshots. Record counts are point-in-time estimates, not exact live totals.",
       scenario: "An advisory team reporting on engagement operations could use the dashboard to check whether selected Dataverse tables feeding Fabric appear delayed before distributing a report. A data owner would investigate any warning and verify the underlying source and refresh timing; the dashboard alone does not certify report accuracy.",
+      deepDive: [
+        {
+          title: "Worked example: a late engagement dashboard",
+          intro: "Illustrative scenario: a client sees yesterday's engagement data in a Fabric report. An IT consultant investigates a low-latency link before the advisory team presents the numbers.",
+          points: [
+            "In Power Apps, open Link data and select the supported Fabric link. Check table health, shortcut availability and any displayed errors; record the observation time and affected table.",
+            "Compare the seven available daily checkpoints to see whether the unhealthy state recurs. A checkpoint is not a continuous record, so a healthy daily snapshot does not prove that the table was healthy all day.",
+            "Investigate the actual error and compare the source and target using a separate reconciliation appropriate to the report. Record counts on the dashboard are estimates taken at a point in time; a difference alone does not establish a sync failure.",
+            "The data owner determines whether the report can be used, needs an as-of warning or should be delayed. After corrective action, document what was changed and independently verify the data used in the report."
+          ]
+        },
+        {
+          title: "Pilot and evidence design",
+          intro: "This initial release is a public preview limited to low-latency links. Validate eligibility and terms before relying on it.",
+          points: [
+            "Assign owners for Dataverse, the link, Fabric and the consuming report. Agree an escalation route for failed tables and shortcut errors.",
+            "Keep incident evidence and material source-to-target controls outside the seven-day snapshot view when the client needs longer retention or audit-grade completeness.",
+            "Programmatic access was described as planned, not a current capability in the announcement. Verify current documentation before designing an automated integration."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "Check the health of relevant linked tables before using downstream operational data as a tax analysis input; independently reconcile material totals.",
         "Audit": "Use health snapshots as operational context, not a continuous audit trail or proof that every source record arrived.",
@@ -244,6 +286,38 @@
     "expense-agent": {
       reported: "Microsoft announced general availability of Expense Agent for Dynamics 365 Business Central on December 16, 2026. It describes receipt capture and extraction, policy checks, approvals, travel requests and corporate-card matching. Microsoft Learn describes Business Central online: employees review expenses, approvers make decisions, and authorized users manually post approved reports.",
       scenario: "A professional-services firm could use a controlled travel-and-expense workflow for client engagements: an employee submits a receipt, verifies the extracted merchant, date, amount and category, and assigns the expense to the appropriate engagement. An approver checks the report before finance posts it. Client billing, tax treatment and the firm's own controls still require validation.",
+      deepDive: [
+        {
+          title: "Before a pilot",
+          intro: "Microsoft's setup guidance applies to Business Central online. Check the current country and language matrix and agree who owns the process before enabling the agent.",
+          points: [
+            "An administrator enables Expense Agent and consumption-based billing, then uses Configure Expense Agent to set access, categories, rules, approvals and accounting defaults. The documentation specifies required permission sets; do not grant broad administrator access to all expense users.",
+            "The web app is available to registered expense users. Email receipt intake is optional and needs an organizational mailbox with the documented permissions. Outgoing notifications need their own configured sending account.",
+            "Enable project fields if engagement-level tracking is needed. Use synthetic receipts and a test company; agree data handling, tax treatment, retention, authorization and reimbursement rules with the client."
+          ]
+        },
+        {
+          title: "Worked example: an engagement trip",
+          intro: "Illustrative scenario, not a product recording: a consultant submits a $114 hotel receipt and an $86.50 client meal for project ENG-101. The expected report total is $200.50; no tax recovery or client recharge is assumed.",
+          points: [
+            "The employee captures the two receipts, checks the extracted merchant, date, currency and amounts, and selects the permitted project and expense categories. For the meal, the employee records the business purpose and participants required by firm policy.",
+            "If itemization is required, the hotel line could be $100 room plus $14 tax. The itemizations must sum exactly to the $114 expense; the tax amount is not automatically an eligible recovery.",
+            "The employee submits the report. An authorized approver checks receipts, purpose and exceptions. Finance verifies payment method, project, accounting and tax before an authorized user posts. Validate any downstream client billing before invoicing.",
+            "For a corporate-card payment, compare the expense with the card transaction. Microsoft describes matching as transactions become available; investigate unmatched or incorrect matches rather than assuming a match proves policy compliance."
+          ]
+        },
+        {
+          title: "Exceptions and evidence to retain",
+          intro: "The following are proposed controls; verify the actual configuration and audit history in the client's environment.",
+          points: [
+            "Test a missing receipt, a duplicate, a wrong currency and a disputed card match. Route unresolved cases to the employee or finance instead of posting them as clean.",
+            "If Allow No Receipt is enabled, Microsoft documents a declaration for a missing original receipt. It is replacement proof, is marked non-compliant, and the report requires approval before posting. Check the client's own policy and legal requirements.",
+            "Preserve the receipt or approved declaration, report and transaction references, policy exception and decision, approver, posting reference and any correction or reconciliation evidence according to the firm's retention schedule.",
+            "Measure elapsed time, exception rate and rework alongside handling time; compare like-for-like reports and do not count a faster but incorrect posting as a successful outcome."
+          ]
+        }
+      ],
+      video: { url: "https://aka.ms/BC-EAYouTube", label: "Watch Microsoft's Expense Agent demonstration series", description: "Microsoft links this video series from its announcement. It covers product setup and expense scenarios; it is not a recording of the illustrative engagement example above." },
       perspectives: {
         "Tax": "Review proposed VAT and withholding amounts against local rules and receipt evidence before posting. The announcement describes suggestions, not a tax determination.",
         "Audit": "Inspect approval history, supporting receipts, policy exceptions and manual-posting permissions. Define evidence retention and test how overrides are recorded.",
@@ -266,6 +340,27 @@
     "power-pages-refresh": {
       reported: "Microsoft's December 17, 2026 announcement describes near-real-time server-side cache invalidation when Dataverse data used by a Power Pages site changes outside the site. Microsoft says invalidation typically occurs 15–20 seconds after a committed change, with updated data retrieved on the next request. The announcement does not give a guaranteed maximum or specify a release stage.",
       scenario: "A firm could display engagement-request status in a client portal while staff update the underlying Dataverse record through a model-driven app or automation. After the update, the next page request may show fresher status. This is a proposed use case: test it in the target environment before relying on it for a client commitment.",
+      deepDive: [
+        {
+          title: "Worked example: client evidence requests",
+          intro: "Illustrative design: an audit portal displays request REQ-101 as Awaiting evidence. A staff member changes its Dataverse status to Received in a model-driven app. No client data is needed for this test.",
+          points: [
+            "Use a test table and a test portal user authorized to see REQ-101; a second user without access should not see it. Record the initial portal value and the committed update time.",
+            "Enable change tracking on the business-data table and update the status outside the website. Request the page again at measured intervals, recording when the new value appears. Repeat for create and delete operations and under representative load.",
+            "Microsoft's announcement describes typical invalidation 15–20 seconds after commit, not a maximum. An already-open browser page does not refresh itself. Test page refresh behavior and provide a clear manual refresh or status-check procedure if needed."
+          ]
+        },
+        {
+          title: "Architecture and controls",
+          intro: "The announcement concerns server-side caching of Dataverse business data. A fresher cache does not replace permissions, evidence validation or a user interface refresh.",
+          points: [
+            "Map the portal's displayed fields to the underlying data tables and confirm change tracking and table permissions for each. Test related-table changes separately; do not assume configuration or browser caches behave identically.",
+            "Measure commit-to-visible latency for several samples, including peak conditions, and retain observations, test dates, identity and configuration. Define escalation and fallback when data remains stale.",
+            "The linked Learn caching article still describes a 15-minute refresh SLA and does not describe the same external-change behavior as the announcement. Confirm current tenant behavior and documentation before changing an existing workaround or making a customer-facing SLA.",
+            "For audit requests, Received is a workflow status, not proof the correct document is complete or sufficient. Keep the underlying evidence review and access checks."
+          ]
+        }
+      ],
       perspectives: {
         "Tax": "A tax client portal could show a request's status after staff update it. Confirm access to each engagement and avoid exposing sensitive client data.",
         "Audit": "A portal could show whether requested evidence was received. Fresh status is not proof of evidence completeness, integrity, or audit sufficiency.",
@@ -351,7 +446,7 @@
     document.title = item.title + " · Satish Paul Brief";
     const back = document.getElementById("back-to-explorer");
     const query = new URLSearchParams();
-    ["date", "product", "service", "stage", "guides"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
+    ["date", "period", "product", "service", "stage", "guides"].forEach((key) => { if (params.get(key)) query.set(key, params.get(key)); });
     back.href = "../events/?" + query.toString() + "#explore";
     add(content, "p", item.products.join(" / ") + " · " + item.source + " · Published " + item.publishedDate, "detail-eyebrow");
     add(content, "h1", item.title);
@@ -370,6 +465,23 @@
     if (guide) {
       add(content, "h2", "How it could work");
       add(content, "p", guide.scenario);
+      if (guide.video) {
+        add(content, "h2", "Watch the product");
+        add(content, "p", guide.video.description);
+        const video = document.createElement("a");
+        video.href = guide.video.url;
+        video.target = "_blank";
+        video.rel = "noopener noreferrer";
+        video.textContent = guide.video.label + " ↗";
+        content.appendChild(video);
+      }
+      (guide.deepDive || []).forEach((section) => {
+        add(content, "h2", section.title);
+        add(content, "p", section.intro);
+        const points = document.createElement("ol");
+        section.points.forEach((point) => add(points, "li", point));
+        content.appendChild(points);
+      });
     }
     add(content, "h2", guide ? "Applications by service line" : "Questions for your practice");
     add(content, "p", guide ? "These are proposed applications, not claims that Microsoft designed the feature specifically for these practices." : "These are possible discussion prompts, not evidence that the announcement addresses every use case. Validate applicability with the source and your client context.");

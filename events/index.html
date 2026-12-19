@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <script>(() => { const param = new URLSearchParams(window.location.search).get("scoutTheme"); const theme = param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); document.documentElement.setAttribute("data-theme", theme); })();</script>
-  <title>Satish Paul Brief · Microsoft updates for professional services</title>
+  <title>Microsoft features for Tax, Audit, Advisory and IT Consulting</title>
   <meta name="description" content="Explore Microsoft updates for Tax, Audit, Advisory, and IT Consulting by product and date.">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/css/announcement-explorer.css?v=guides-3">
-  <link rel="stylesheet" href="../assets/css/landing-explorer.css?v=release-stage-1">
+  <link rel="stylesheet" href="../assets/css/landing-explorer.css?v=clear-filters-1">
 </head>
 <body>
   <header class="site-header">
@@ -23,36 +23,20 @@
     <section class="landing-hero">
       <div>
         <p class="explorer-kicker">MICROSOFT UPDATES · PROFESSIONAL SERVICES INDUSTRY</p>
-        <h1>Microsoft features for <em>professional services.</em></h1>
+        <h1>Microsoft features for <em>Tax, Audit, Advisory and IT Consulting.</em></h1>
         <p>Discover what's new from Microsoft and how it could apply to <strong>Tax, Audit, Advisory and IT Consulting</strong>—from practical use cases and controls to potential business value.</p>
         <p id="hero-coverage" role="status">Loading announcement coverage…</p>
         <a class="hero-action" href="#explore">Explore updates <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="hero-visual">
-        <svg class="hero-illustration" viewBox="0 0 480 235" role="img" aria-labelledby="visual-title visual-desc">
-          <title id="visual-title">From announcement to practical insight</title>
-          <desc id="visual-desc">An illustrated document flows to a review panel, representing a Microsoft update translated into practical guidance.</desc>
-          <rect class="illustration-back" x="30" y="25" width="216" height="164" rx="12"/>
-          <rect class="illustration-blue" x="30" y="25" width="216" height="30" rx="12"/>
-          <path class="illustration-blue" d="M30 43h216v12H30z"/>
-          <circle class="illustration-white" cx="47" cy="40" r="3"/><circle class="illustration-white" cx="59" cy="40" r="3"/><circle class="illustration-white" cx="71" cy="40" r="3"/>
-          <rect class="illustration-paper" x="49" y="70" width="103" height="100" rx="5"/>
-          <path class="illustration-line" d="M63 88h61M63 101h75M63 114h66M63 127h51"/>
-          <rect class="illustration-yellow" x="63" y="143" width="51" height="10" rx="5"/>
-          <rect class="illustration-green" x="168" y="75" width="55" height="55" rx="10"/>
-          <path class="illustration-check" d="m182 102 10 10 19-22"/>
-          <path class="illustration-arrow" d="M231 143h53m-11-9 11 9-11 9"/>
-          <rect class="illustration-panel" x="282" y="73" width="170" height="138" rx="12"/>
-          <rect class="illustration-red" x="299" y="91" width="8" height="35" rx="4"/>
-          <path class="illustration-line" d="M320 99h108M320 113h83M299 146h129M299 160h101M299 174h114"/>
-          <rect class="illustration-blue" x="299" y="185" width="68" height="9" rx="4"/>
-        </svg>
-        <div class="hero-feature">
-          <span>FROM FEATURES TO PRACTICE</span>
-          <strong>Choose a service line. Explore the application.</strong>
-          <small>Find Microsoft updates by product, release stage and date. Selected announcements include researched guides.</small>
+      <aside class="hero-visual" aria-label="Archive at a glance">
+        <p class="hero-panel-kicker">ARCHIVE AT A GLANCE</p>
+        <div class="hero-stats">
+          <div><strong id="hero-total">—</strong><span>Microsoft updates</span></div>
+          <div><strong id="hero-guides">—</strong><span>Industry analyses</span></div>
         </div>
-      </div>
+        <p class="hero-panel-note">Updates include announcements, release notes and guidance—not just individual releases. Selected items include a source-based industry analysis.</p>
+        <a href="?guides=1#explore">Explore industry analyses <span aria-hidden="true">→</span></a>
+      </aside>
     </section>
     <section class="explorer" id="explore" aria-labelledby="explorer-heading">
       <div class="section-heading">
@@ -87,26 +71,26 @@
       <div class="section-heading topic-heading">
         <p class="explorer-kicker">REFINE BY AVAILABILITY</p>
         <h2>Choose a release stage</h2>
-        <p>Stages are inferred from announcement titles, not verified per feature. Confirm availability in the original source.</p>
+        <p>Stages come from announcement titles, not verified feature status. “Everything else” includes updates without a clear stage in the title.</p>
       </div>
       <div class="filter-options topic-options" role="group" aria-label="Release stage">
         <button type="button" data-filter="explorer-stage" data-value="" aria-pressed="true">All stages</button>
         <button type="button" data-filter="explorer-stage" data-value="Private preview" aria-pressed="false">Private preview</button>
         <button type="button" data-filter="explorer-stage" data-value="Preview" aria-pressed="false">Preview</button>
         <button type="button" data-filter="explorer-stage" data-value="Generally available" aria-pressed="false">Generally available</button>
-        <button type="button" data-filter="explorer-stage" data-value="Unspecified" aria-pressed="false">Unspecified</button>
+        <button type="button" data-filter="explorer-stage" data-value="Unspecified" aria-pressed="false">Everything else</button>
       </div>
       <label class="sr-only" for="explorer-stage">Release stage</label>
-      <select class="sr-only" id="explorer-stage" tabindex="-1" aria-hidden="true"><option value="">All stages</option><option>Private preview</option><option>Preview</option><option>Generally available</option><option>Unspecified</option></select>
+      <select class="sr-only" id="explorer-stage" tabindex="-1" aria-hidden="true"><option value="">All stages</option><option>Private preview</option><option>Preview</option><option>Generally available</option><option value="Unspecified">Everything else</option></select>
       <div class="date-panel">
-        <div><label for="explorer-date">Publication date <span>Optional</span></label><p>Leave empty for all dates. Month-only updates appear in the all-dates view.</p></div>
-        <input id="explorer-date" type="date">
+        <div><label for="explorer-period">When was it published?</label><p>Choose a recent period or a month. Dates reflect available sources, not complete coverage.</p></div>
+        <select id="explorer-period"><option value="">All available dates</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
         <button type="button" id="explorer-clear">Clear filters</button>
       </div>
-      <div class="explorer-dates date-nav"><button type="button" id="explorer-prev">← Previous available date</button><button type="button" id="explorer-next">Next available date →</button></div>
-      <label class="guide-filter"><input type="checkbox" id="explorer-guides"> Show researched guides only</label>
+      <details class="exact-date"><summary>Choose a specific day</summary><label for="explorer-date">Publication day</label> <input id="explorer-date" type="date"><p>Month-only updates are excluded from day and recent-period filters.</p></details>
+      <label class="guide-filter"><input type="checkbox" id="explorer-guides"> Detailed industry analyzed only</label>
       <div class="explorer-results-heading"><h3 id="explorer-count" aria-live="polite">Loading announcements…</h3><p id="explorer-status" role="status"></p></div>
-      <p class="preview-note" id="guide-status">Some announcements have researched guides; others have automatically assembled briefings.</p>
+      <p class="preview-note" id="guide-status">Some announcements have industry analysis; others have automatically assembled briefings.</p>
       <div id="explorer-results" class="explorer-results"></div>
       <details class="official-sources">
         <summary>Official Microsoft sources scanned</summary>
@@ -121,7 +105,7 @@
     </section>
   </main>
   <footer class="page-width">Satish Paul Brief · Microsoft announcements and practical perspectives · Not an official Microsoft website</footer>
-  <script src="../assets/js/announcement-data.js?v=guides-4"></script>
-  <script src="../assets/js/announcement-explorer.js?v=guides-4"></script>
+  <script src="../assets/js/announcement-data.js?v=clear-filters-1"></script>
+  <script src="../assets/js/announcement-explorer.js?v=clear-filters-1"></script>
 </body>
 </html>
