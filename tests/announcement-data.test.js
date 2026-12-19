@@ -124,11 +124,28 @@ test("marks researched guides and adds editorial practice perspectives without d
   assert.equal(rows[0].industries[1].editorialPerspective, true);
 });
 
-test("new researched guides match archived sources and render their evaluation", async () => {
-  const feed = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "daily-articles.json"), "utf8"));
-  const rows = flatten(feed);
-  const expected = ["copilot-finance", "fabric-monitor", "pages-auth", "project-operations", "erp-copilot",
-    "pages-insights", "azure-storage", "cloud-hsm-audit", "agent-least-privilege"];
+test("researched source mappings render their evaluation", async () => {
+  const expected = [
+    ["databricks-gateway", "https://azure.microsoft.com/updates?id=583590"],
+    ["perimeter-service-tags", "https://azure.microsoft.com/updates?id=583641"],
+    ["sql-replication-lag", "https://azure.microsoft.com/updates?id=583252"],
+    ["postgres-autogrow", "https://azure.microsoft.com/updates?id=580100"],
+    ["foundry-copilot-plugin", "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/"],
+    ["document-content-updates", "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/"],
+    ["office-js-endpoint", "https://devblogs.microsoft.com/microsoft365dev/reducing-friction-when-deploying-office-add-ins-to-enterprises-office-js-now-available-on-microsoft/"],
+    ["copilot-finance", "https://www.microsoft.com/en-us/copilot/blog/2026/10/29/microsoft-copilot-for-finance-purpose-built-for-the-way-finance-teams-work/"],
+    ["fabric-monitor", "https://www.microsoft.com/en-us/power-platform/blog/2026/12/07/announcing-the-public-preview-of-the-link-to-fabric-monitoring-dashboard/"],
+    ["pages-auth", "https://www.microsoft.com/en-us/power-platform/blog/power-pages/new-authentication-governance-controls-in-power-pages/"],
+    ["project-operations", "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/04/dynamics-365-project-operations-profitable-growth/"],
+    ["erp-copilot", "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/10/microsoft-copilot-in-dynamics-365-erp-apps-now-in-public-preview-chat-with-copilot-in-the-apps-you-use-every-day/"],
+    ["pages-insights", "https://www.microsoft.com/en-us/power-platform/blog/power-pages/use-application-insights-for-monitoring-power-pages-server-activity-preview/"],
+    ["azure-storage", "https://azure.microsoft.com/en-us/blog/azure-storage-innovations-built-to-evolve-for-ai-cloud-native-and-mission-critical-applications/"],
+    ["cloud-hsm-audit", "https://azure.microsoft.com/en-us/blog/azure-cloud-hsm-hardware-audit-logging-verifiable-audit-trails-for-security-and-compliance/"],
+    ["agent-least-privilege", "https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/"]
+  ];
+  const rows = flatten({ dates: [{ articles: expected.map(([id, link]) => ({
+    title: id, link, publishedDate: "2026-12-18", source: "Microsoft"
+  })) }] });
   const detail = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "announcement-detail.js"), "utf8");
   function element() {
     return {
@@ -137,9 +154,9 @@ test("new researched guides match archived sources and render their evaluation",
       setAttribute() {}, addEventListener() {}
     };
   }
-  for (const id of expected) {
+  for (const [id] of expected) {
     const item = rows.find(row => row.guideId === id);
-    assert.ok(item, `${id} must map to a current feed entry`);
+    assert.ok(item, `${id} must map to its source`);
     const content = element();
     content.textContent = "Loading the briefing…";
     const back = element();

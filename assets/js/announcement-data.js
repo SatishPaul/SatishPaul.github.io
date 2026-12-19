@@ -21,6 +21,27 @@
   }];
 
   const guides = {
+    "https://azure.microsoft.com/updates?id=583590": {
+      id: "databricks-gateway", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://azure.microsoft.com/updates?id=583641": {
+      id: "perimeter-service-tags", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://azure.microsoft.com/updates?id=583252": {
+      id: "sql-replication-lag", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://azure.microsoft.com/updates?id=580100": {
+      id: "postgres-autogrow", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://devblogs.microsoft.com/foundry/plugin-for-microsoft-foundry-is-now-generally-available-in-the-github-copilot-app/": {
+      id: "foundry-copilot-plugin", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://devblogs.microsoft.com/foundry/trusted-agents-need-trusted-content-whats-new-in-azure-document-intelligence-and-content-understanding/": {
+      id: "document-content-updates", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
+    "https://devblogs.microsoft.com/microsoft365dev/reducing-friction-when-deploying-office-add-ins-to-enterprises-office-js-now-available-on-microsoft/": {
+      id: "office-js-endpoint", practices: ["Tax", "Audit", "Advisory", "IT Consulting"]
+    },
     "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/12/16/business-central-expense-agent/": {
       id: "expense-agent",
       practices: ["Tax", "Audit", "Advisory", "IT Consulting"]

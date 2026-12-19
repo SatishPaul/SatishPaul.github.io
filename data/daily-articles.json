@@ -1,7 +1,104 @@
 {
-  "generatedAt": "2026-12-18T20:42:46.988Z",
+  "generatedAt": "2026-12-19T06:33:49.844Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-19",
+      "scannedAtUtc": "2026-12-19T06:33:49.844Z",
+      "articles": [
+        {
+          "title": "Strengthening security through modernization",
+          "link": "https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/",
+          "source": "Azure Blog",
+          "publishedDate": "2026-12-18",
+          "summary": "Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog .",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
+              "detailedWriteUp": "Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Advisory",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for advisory teams because it can improve risk, deals, and performance-transformation outcomes (modernization).",
+              "detailedWriteUp": "Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog . For Advisory teams, this can influence risk posture, transformation sequencing, and value-realization choices in client programs. Primary fit: core service delivery workstreams. Key signal: modernization.",
+              "applicationAngles": [
+                "Position Advisory in transformation roadmaps tied to executive KPIs.",
+                "Use this update in value-creation discussions for risk and performance outcomes.",
+                "Create a near-term pilot and define success metrics before scale-out."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Advisory weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Cloud & Platform Engineering"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure). Service lines: Cloud & Platform Engineering.",
+              "detailedWriteUp": "Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering. Key signal: azure.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sovereignty you can verify: How Microsoft and Intel® build trust into every layer",
+          "link": "https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/",
+          "source": "Azure Blog",
+          "publishedDate": "2026-12-16",
+          "summary": "AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can verify: How Microsoft and Intel® build trust into every layer…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 2,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can verify: How Microsoft and Intel® build trust into every layer… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure and ai.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-18",
       "scannedAtUtc": "2026-12-18T20:42:46.988Z",
@@ -37515,52 +37612,6 @@
               ],
               "recommendedActions": [
                 "Add this announcement to your Advisory weekly client update narrative.",
-                "Identify one active engagement where this capability can be piloted immediately.",
-                "Prepare a client conversation starter focused on measurable business outcomes."
-              ]
-            }
-          ]
-        },
-        {
-          "title": "New Microsoft e-book: 3 reasons point solutions are holding you back",
-          "link": "https://www.microsoft.com/en-us/security/blog/2025/12/18/new-microsoft-e-book-3-reasons-point-solutions-are-holding-you-back/",
-          "source": "Microsoft Security Blog",
-          "publishedDate": "2025-12-18",
-          "summary": "Explore the new Microsoft e-book on how a unified, AI-ready platform delivers speed, resilience, and measurable security gains. The post New Microsoft e-book: 3 reasons point solutions are holding you back appeared first on Microsoft Security Blog .",
-          "industries": [
-            {
-              "name": "IT Consulting",
-              "score": 2,
-              "serviceLines": [
-                "Cloud & Platform Engineering",
-                "Data & AI Transformation"
-              ],
-              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai, platform). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
-              "detailedWriteUp": "Explore the new Microsoft e-book on how a unified, AI-ready platform delivers speed, resilience, and measurable security gains. The post New Microsoft e-book: 3 reasons point solutions are holding you back appeared first on Microsoft Security Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: ai and platform.",
-              "applicationAngles": [
-                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
-                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
-                "Embed this capability in managed-service offers and modernization sprints."
-              ],
-              "recommendedActions": [
-                "Add this announcement to your IT Consulting weekly client update narrative.",
-                "Identify one active engagement where this capability can be piloted immediately.",
-                "Prepare a client conversation starter focused on measurable business outcomes."
-              ]
-            },
-            {
-              "name": "Audit",
-              "score": 1,
-              "serviceLines": [],
-              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
-              "detailedWriteUp": "Explore the new Microsoft e-book on how a unified, AI-ready platform delivers speed, resilience, and measurable security gains. The post New Microsoft e-book: 3 reasons point solutions are holding you back appeared first on Microsoft Security Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
-              "applicationAngles": [
-                "Map Audit use cases to strengthen control testing and evidence traceability.",
-                "Prioritize engagements with recurring documentation bottlenecks.",
-                "Design an assurance-ready operating cadence with explicit quality checkpoints."
-              ],
-              "recommendedActions": [
-                "Add this announcement to your Audit weekly client update narrative.",
                 "Identify one active engagement where this capability can be piloted immediately.",
                 "Prepare a client conversation starter focused on measurable business outcomes."
               ]

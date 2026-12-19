@@ -17,6 +17,104 @@
     "Other": "Confirm the relevant product, availability, prerequisites, and limitations in the original Microsoft source."
   };
   const guides = {
+    "databricks-gateway": {
+      reported: "Microsoft's Azure Updates feed announced general availability on December 18, 2026. A private network gateway connects Azure Databricks serverless compute to resources in a customer's virtual network and connected networks. Microsoft Learn states that the Premium plan is required and billing began December 1, 2026.",
+      scenario: "A consulting team could route serverless analytics requests to an approved client-hosted database through a delegated subnet and a connected private network, subject to the client's network and identity controls. Test a representative read-only workload before expanding access.",
+      perspectives: {
+        "Tax": "Assess whether an authorized analytics workload needs access to a private tax-data source; limit the database permissions independently of network reachability.",
+        "Audit": "Evaluate documented network paths and test whether unauthorized destinations and identities are blocked; connectivity alone does not establish access control effectiveness.",
+        "Advisory": "Compare the operating model, connectivity and ongoing cost against existing per-resource private endpoints.",
+        "IT Consulting": "Design the delegated subnet, routing, DNS, firewall and network connectivity configuration; verify supported regions and account limits."
+      },
+      controls: ["Private endpoint rules and service endpoints take precedence. Azure Storage traffic cannot be forced through the gateway; use the documented private-endpoint rules for private Storage access.", "Choose explicit destinations where possible, enforce data permissions separately and inspect routing before production.", "Check Premium plan charges, regional availability and capacity limits; the gateway and delegated subnet must match the network connectivity configuration's region."],
+      value: "Illustrative example: eliminating 15 minutes of manual connectivity checks on 120 approved deployments would release 30 hours. At $100 per hour, gross capacity value is $3,000, excluding gateway charges, configuration and support. This is a hypothesis, not a benchmark, cash saving or ROI.",
+      steps: ["Map the source workload, private destination, DNS, permitted traffic and current operating cost.", "Configure a test gateway in an eligible region and test allowed and blocked destinations as well as storage traffic separately.", "Record routing evidence, data permissions and cost before approving production use."],
+      documentation: "https://learn.microsoft.com/en-us/azure/databricks/security/network/serverless-network-security/private-network-gateway"
+    },
+    "perimeter-service-tags": {
+      reported: "Microsoft's Azure Updates feed announced general availability on December 17, 2026 for service tags in network security perimeter inbound rules. A tag represents service IP prefixes maintained by Microsoft; supported resources and tags are limited.",
+      scenario: "A cloud team could test a Power Platform service-tag inbound rule for an eligible resource in a nonproduction perimeter and compare observed traffic with the approved integration design before enforcing it.",
+      perspectives: {
+        "Tax": "Check whether a tax application's upstream service needs the proposed network access and keep client data authorization separate.",
+        "Audit": "Inspect rule approval, tested traffic and subsequent log review; a broad service tag is not proof of client-specific isolation.",
+        "Advisory": "Assess whether simpler address maintenance justifies the trust and exposure model for each integration.",
+        "IT Consulting": "Validate supported resources and tags, regional scope and transition-mode logs before enforcement."
+      },
+      controls: ["Service tags can include multiple service instances and multitenant workloads; a tag is not a tenant identity or a least-privilege substitute.", "Microsoft Learn says Azure Storage does not generally support service tags as inbound rules, with a documented Databricks exception; confirm target support.", "Use the narrowest applicable tag, test in transition mode and review perimeter logs before removing existing rules."],
+      value: "Illustrative scenario: 60 firewall-rule maintenance reviews each year taking 5 minutes less would release 5 hours. At $100 per hour, gross capacity value is $500. This excludes testing, operations and platform costs and does not quantify security improvement or ROI.",
+      steps: ["Identify an eligible perimeter resource, integration owner and minimum required source.", "Create a scoped test rule, verify allowed and denied connections and inspect logs.", "Review the trust boundary and obtain change approval before enforcing the rule."],
+      documentation: "https://learn.microsoft.com/en-us/azure/private-link/configure-network-security-perimeter-service-tag"
+    },
+    "sql-replication-lag": {
+      reported: "Microsoft's Azure Updates feed announced general availability on December 15, 2026 for viewing Azure SQL Database geo-replication lag in Azure Monitor. The replication_lag_seconds metric measures how far a secondary is behind and is available on the primary database.",
+      scenario: "A team running a client-facing engagement database could monitor replication lag on the primary and investigate unusual increases against its documented recovery objectives. A displayed metric does not ensure a successful failover or establish that a specific report is current.",
+      perspectives: {
+        "Tax": "Check business continuity expectations for filing-period systems and communicate any unresolved data-freshness risk.",
+        "Audit": "Review alert configuration, investigation records and recovery-test evidence; distinguish reported lag from verified recovery capability.",
+        "Advisory": "Compare observed replication behavior with business recovery objectives and identify process owners for exceptions.",
+        "IT Consulting": "Configure metric views and alerts on the primary, segment by replica and test escalation and failover separately."
+      },
+      controls: ["This metric is available on the primary database; validate the secondary dimensions and monitor for missing data.", "Replication lag does not guarantee recovery point or failover completion; perform separate recovery tests and investigate redo lag where relevant.", "Define alert thresholds from the client's requirements rather than assuming a universal acceptable value."],
+      value: "Illustrative example: 100 checks annually taking 6 minutes less would release 10 hours. At $100 per hour, gross capacity value is $1,000, excluding monitoring, operations and incident costs; it is not avoided-loss value or ROI.",
+      steps: ["Document primary and secondary resources, recovery objectives and current monitoring.", "Inspect the metric on the primary and compare a representative alert with other replica diagnostics.", "Test ownership, escalation and recovery procedures before depending on the monitoring view."],
+      documentation: "https://learn.microsoft.com/en-us/azure/azure-sql/database/monitoring-sql-database-azure-monitor-reference"
+    },
+    "postgres-autogrow": {
+      reported: "Microsoft's Azure Updates feed announced general availability on December 14, 2026 for storage autogrow with Premium SSD v2 on Azure Database for PostgreSQL. Microsoft Learn confirms support for this tier and notes that allocated storage can increase but cannot be scaled down.",
+      scenario: "For an engagement portal with variable database growth, an IT team could evaluate autogrow on an eligible test server alongside capacity alerts and a budget. A separate response plan remains necessary for write-ahead-log growth and other capacity risks.",
+      perspectives: {
+        "Tax": "Assess growth and business-continuity needs for tax applications during seasonal peaks, without assuming automatic scaling eliminates outages.",
+        "Audit": "Review capacity alerts, approval, budget oversight and evidence of recovery testing for the application.",
+        "Advisory": "Model how variable data volumes affect operating costs and support responsibilities.",
+        "IT Consulting": "Verify tier and region eligibility, storage limits and alerts, test growth safely, and investigate WAL usage separately."
+      },
+      controls: ["Allocated storage cannot be scaled down; review budget and maximum capacity before enabling growth.", "The PostgreSQL storage documentation notes that high WAL usage does not trigger autogrow; monitor and remediate it separately.", "Confirm current SSD v2-specific behavior and available regions; do not assume tier-specific thresholds or downtime characteristics from a different disk type."],
+      value: "Illustrative scenario: 24 capacity checks per year taking 10 minutes less would release 4 hours. At $100 per hour, gross capacity value is $400, excluding storage growth charges, setup and support. This is not a claim that outages are prevented or an ROI estimate.",
+      steps: ["Baseline storage, WAL growth, alert thresholds and cost for a representative nonproduction server.", "Enable the supported setting and validate alerting and response procedures using a safe capacity test.", "Review ongoing storage charges and growth trends before broader use."],
+      documentation: "https://learn.microsoft.com/en-us/azure/postgresql/compute-storage/concepts-storage-premium-ssd-v2"
+    },
+    "foundry-copilot-plugin": {
+      reported: "Microsoft announced the Microsoft Foundry plugin generally available in the GitHub Copilot app on December 14, 2026. The scenario gallery requires version 1.0.18 or later. Support for prompt agents using the Microsoft Copilot harness is identified separately as public preview.",
+      scenario: "A consulting developer could customize a template for an internal helpdesk assistant, review the generated instructions and build a hosted agent against approved test data. The hosted agent can be inspected locally before deployment; prompt-agent testing follows a different path.",
+      perspectives: {
+        "Tax": "Use a template only as a starting point for an authorized tax-support workflow; validate access and professional review.",
+        "Audit": "Examine test evidence, source permissions, deployment approval and traceability rather than treating an agent answer as audit evidence.",
+        "Advisory": "Assess whether the proposed agent has an accountable owner, defined success criteria and an acceptable operating model.",
+        "IT Consulting": "Confirm plugin version, Foundry project access, agent type, runtime and deployment prerequisites."
+      },
+      controls: ["The plugin is GA, but the Copilot-harness prompt-agent capability is preview. Verify feature and tenant eligibility separately.", "Templates are not predeployed solutions. Review generated instructions, tool permissions and data boundaries before use.", "Test with representative cases and record approval before deployment; do not expose client data without authorization."],
+      value: "Illustrative scenario: 12 prototypes annually requiring 2 hours less setup each would release 24 hours. At $100 per hour, gross capacity value is $2,400. It excludes subscriptions, development, verification and deployment costs and is not ROI.",
+      steps: ["Select a low-risk scenario and establish baseline setup and evaluation time.", "Install an eligible plugin version, choose the correct agent type and review the template and permissions.", "Test hosted agents locally or follow the documented prompt-agent deployment path; compare quality and total effort."],
+      documentation: "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/foundry-canvas"
+    },
+    "document-content-updates": {
+      reported: "Microsoft's December 11, 2026 overview describes a unified Document Intelligence and Content Understanding experience. It identifies data-zone and global processing as generally available, while the unified prebuilt experience, Advanced Contextualization, CLI and new K-1 and Minnesota M1 analyzers are preview.",
+      scenario: "A tax technology team could compare approved versions of a 1040 analyzer on synthetic sample forms, trace extracted fields back to source pages and document reviewer corrections. Processing location and deployment configuration need independent review; this is not automated tax advice.",
+      perspectives: {
+        "Tax": "Compare extracted form fields with source documents and retain qualified review of tax treatment and exceptions.",
+        "Audit": "Evaluate source traceability, accuracy testing and reviewer evidence; model confidence alone does not establish reliable audit evidence.",
+        "Advisory": "Map document volumes, exception handling and privacy requirements before proposing process changes.",
+        "IT Consulting": "Assess analyzer versions, data-processing geography, APIs, access and costs; isolate preview features from production commitments."
+      },
+      controls: ["Do not describe the new K-1 or Minnesota M1 analyzers, Advanced Contextualization or unified prebuilt experience as GA; Microsoft identified them as preview.", "Data-zone availability is not by itself a complete data-residency or regulatory compliance determination; confirm configuration and terms.", "Compare field extraction with source documents and independently review material or low-confidence results."],
+      value: "Illustrative scenario: 1,200 documents a year taking 2 minutes less including review would release 40 hours. At $80 per hour, gross capacity value is $3,200. This excludes analyzer, implementation and exception costs and is not an accuracy claim or ROI.",
+      steps: ["Choose representative synthetic documents and establish manual processing and review baselines.", "Compare eligible analyzer versions and track field-level errors and corrections.", "Confirm processing location, costs and preview terms before any production decision."],
+      documentation: "https://learn.microsoft.com/en-us/azure/ai-services/content-understanding/choosing-right-ai-tool"
+    },
+    "office-js-endpoint": {
+      reported: "Microsoft's December 10, 2026 announcement makes Office.js available through a new .microsoft CDN endpoint and asks developers to validate their add-ins. New Marketplace submissions will require the endpoint; Microsoft plans to require it for updates to existing add-ins in May 2027. Sovereign-cloud endpoints were to be announced separately.",
+      scenario: "A firm that distributes an Excel workpaper add-in could test a nonproduction build against the new endpoint, verify command registration and review network and content-security policies before an approved release.",
+      perspectives: {
+        "Tax": "Inventory tax workpaper add-ins and schedule regression testing outside critical filing deadlines.",
+        "Audit": "Review change approval, supported-client testing and evidence that workpaper controls still operate after the endpoint change.",
+        "Advisory": "Assess deployment and support dependencies across the client's Office add-in portfolio.",
+        "IT Consulting": "Test ExecuteFunction registration, Microsoft Ajax dependencies, Trusted Types, CSP and network policies on supported hosts."
+      },
+      controls: ["The new endpoint no longer automatically loads Microsoft Ajax; applications relying on it must manage or remove that dependency.", "ExecuteFunction handlers must be registered with Office.actions.associate; restrictive CSP and Trusted Types configurations require testing.", "Check the latest Marketplace deadlines and sovereign-cloud guidance before changing deployment; do not broaden network allowlists without review."],
+      value: "Illustrative example: 30 add-in deployments with 20 fewer minutes of network coordination each would release 10 hours. At $100 per hour, gross capacity value is $1,000, excluding testing, remediation and ongoing costs. This is not ROI or a promised time reduction.",
+      steps: ["Inventory add-ins, runtime dependencies, supported Office hosts and current network rules.", "Update a test build, register command handlers and exercise activation, commands and dialogs.", "Record test results and get change approval before deploying to users."],
+      documentation: "https://learn.microsoft.com/en-us/office/dev/add-ins/develop/referencing-the-javascript-api-for-office-library-from-its-cdn"
+    },
     "azure-storage": {
       reported: "Microsoft's December 9, 2026 Azure Storage overview covers multiple products at different stages. Blob Storage Turbo tier and Blob over RDMA are described as preview; user-bound user delegation SAS and Storage Actions Mock Run are described as generally available. Performance figures in the article are scenario-specific, not guarantees.",
       scenario: "An IT consulting team could evaluate a Storage Actions Mock Run on a representative, approved storage task before applying changes to engagement data. Review the proposed impact against the task definition and keep a separate recovery plan; a mock run is not a substitute for backup or authorization.",
