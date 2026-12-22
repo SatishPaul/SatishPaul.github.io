@@ -1,7 +1,157 @@
 {
-  "generatedAt": "2026-12-21T20:21:46.649Z",
+  "generatedAt": "2026-12-22T17:37:32.182Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-22",
+      "scannedAtUtc": "2026-12-22T17:37:32.182Z",
+      "articles": [
+        {
+          "title": "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-22",
+          "summary": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog .",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 2,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security, defender).",
+              "detailedWriteUp": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security and defender.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation. The post Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX appeared first on Microsoft Security Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Secure by design: Share smart, govern with confidence with SharePoint Embedded – Part 3",
+          "link": "https://devblogs.microsoft.com/microsoft365dev/secure-by-design-share-smart-govern-with-confidence-with-sharepoint-embedded-part-3/",
+          "source": "Microsoft 365 Developer Blog",
+          "publishedDate": "2026-12-21",
+          "summary": "With this three-part series, we do a deep dive into how SharePoint Embedded is designed so that the content an application stores for you lives inside your own Microsoft 365 tenant, under your policies, your identities and your audit log. We take you through the full path: container types, registration and consent,…",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [
+                "External Audit Enablement"
+              ],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (audit). Service lines: External Audit Enablement.",
+              "detailedWriteUp": "With this three-part series, we do a deep dive into how SharePoint Embedded is designed so that the content an application stores for you lives inside your own Microsoft 365 tenant, under your policies, your identities and your audit log. We take you through the full path: container types, registration and consent,… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: External Audit Enablement. Key signal: audit.",
+              "applicationAngles": [
+                "Map External Audit Enablement use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "With this three-part series, we do a deep dive into how SharePoint Embedded is designed so that the content an application stores for you lives inside your own Microsoft 365 tenant, under your policies, your identities and your audit log. We take you through the full path: container types, registration and consent,… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Disable Preview Features on the Foundry Project API",
+          "link": "https://devblogs.microsoft.com/foundry/disable-preview-features-on-the-foundry-project-api/",
+          "source": "Microsoft Foundry Blog",
+          "publishedDate": "2026-12-18",
+          "summary": "Microsoft Foundry resource administrators can now block preview calls to the Foundry project API. For teams that need to keep production or regulated workloads on GA capabilities, hiding previews in the portal isn’t enough. Applications can still call preview APIs through SDKs, REST clients, or custom integrations.…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (integration).",
+              "detailedWriteUp": "Microsoft Foundry resource administrators can now block preview calls to the Foundry project API. For teams that need to keep production or regulated workloads on GA capabilities, hiding previews in the portal isn’t enough. Applications can still call preview APIs through SDKs, REST clients, or custom integrations.… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: core service delivery workstreams. Key signal: integration.",
+              "applicationAngles": [
+                "Apply IT Consulting to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Upcoming security change to Microsoft Graph PowerShell interactive sign-in",
+          "link": "https://devblogs.microsoft.com/microsoft365dev/upcoming-security-change-to-microsoft-graph-powershell-interactive-sign-in/",
+          "source": "Microsoft 365 Developer Blog",
+          "publishedDate": "2026-12-17",
+          "summary": "Microsoft is strengthening browser-based interactive sign-in for the default Microsoft Graph PowerShell application. Starting February 23, 2027, we will require a secure browser response that restricts authorization codes from being returned in localhost URL query strings. If you use Microsoft Graph PowerShell version…",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
+              "detailedWriteUp": "Microsoft is strengthening browser-based interactive sign-in for the default Microsoft Graph PowerShell application. Starting February 23, 2027, we will require a secure browser response that restricts authorization codes from being returned in localhost URL query strings. If you use Microsoft Graph PowerShell version… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-21",
       "scannedAtUtc": "2026-12-21T20:21:46.649Z",
