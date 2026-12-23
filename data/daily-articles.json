@@ -1,7 +1,132 @@
 {
-  "generatedAt": "2026-12-22T18:05:19.277Z",
+  "generatedAt": "2026-12-23T17:28:59.024Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-23",
+      "scannedAtUtc": "2026-12-23T17:28:59.023Z",
+      "articles": [
+        {
+          "title": "Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-23",
+          "summary": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 2,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai, integration). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai and integration.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
+              "detailedWriteUp": "Storm-3429 used valid Ivanti-linked app secrets to sign in to Microsoft Entra tenants and search mailboxes. Learn how to investigate, contain, and recover. The post Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access appeared first on Microsoft Security… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Defending against a critical JSON.parse vulnerability in Node.js",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-23",
+          "summary": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog .",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
+              "detailedWriteUp": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "CVE-2026-143945 lets unauthenticated attackers crash Node.js apps and, under specific conditions, run code. Learn how to find, patch, and protect affected apps. The post Defending against a critical JSON.parse vulnerability in Node.js appeared first on Microsoft Security Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust",
+          "link": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+          "source": "Azure Blog",
+          "publishedDate": "2026-12-21",
+          "summary": "OpenAI's GPT-Ada arrives in Microsoft Foundry in private preview for a select group of customers. The post GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust appeared first on Microsoft Azure Blog .",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 2,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "OpenAI's GPT-Ada arrives in Microsoft Foundry in private preview for a select group of customers. The post GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust appeared first on Microsoft Azure Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure and ai.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-22",
       "scannedAtUtc": "2026-12-22T18:05:19.277Z",
