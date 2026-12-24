@@ -1,7 +1,58 @@
 {
-  "generatedAt": "2026-12-23T18:01:46.254Z",
+  "generatedAt": "2026-12-24T17:22:59.856Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-24",
+      "scannedAtUtc": "2026-12-24T17:22:59.856Z",
+      "articles": [
+        {
+          "title": "Behind the prompts: What agentic attackers’ own conversations reveal",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-23",
+          "summary": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog .",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security).",
+              "detailedWriteUp": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes. The post Behind the prompts: What agentic attackers’ own conversations reveal appeared first on Microsoft Security Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-23",
       "scannedAtUtc": "2026-12-23T18:01:46.254Z",
