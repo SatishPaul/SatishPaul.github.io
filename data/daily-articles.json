@@ -1,7 +1,12 @@
 {
-  "generatedAt": "2026-12-26T16:55:29.995Z",
+  "generatedAt": "2026-12-27T17:01:47.830Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-27",
+      "scannedAtUtc": "2026-12-27T17:01:47.830Z",
+      "articles": []
+    },
     {
       "date": "2026-12-26",
       "scannedAtUtc": "2026-12-26T16:55:29.995Z",
