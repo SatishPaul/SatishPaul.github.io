@@ -1,7 +1,180 @@
 {
-  "generatedAt": "2026-12-27T17:27:39.387Z",
+  "generatedAt": "2026-12-28T20:57:27.617Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-28",
+      "scannedAtUtc": "2026-12-28T20:57:27.617Z",
+      "articles": [
+        {
+          "title": "Plan your Fabric governance architecture with policies (Preview)",
+          "link": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448",
+          "source": "Microsoft Fabric Blog",
+          "publishedDate": "2026-12-28",
+          "summary": "<P><STRONG>Co-author with Arunas Baubinas (Senior Consultant, Microsoft)</STRONG></P> <P>Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 5,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation",
+                "Managed Services Modernization"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (architecture, deployment, automation). Service lines: Cloud & Platform Engineering, Data & AI Transformation, Managed Services Modernization.",
+              "detailedWriteUp": "<P><STRONG>Co-author with Arunas Baubinas (Senior Consultant, Microsoft)</STRONG></P> <P>Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation, Managed Services Modernization. Key signal: architecture and deployment.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Audit",
+              "score": 4,
+              "serviceLines": [
+                "Internal Audit & Controls",
+                "Audit Data & Analytics"
+              ],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (governance, risk, identity). Service lines: Internal Audit & Controls, Audit Data & Analytics.",
+              "detailedWriteUp": "<P><STRONG>Co-author with Arunas Baubinas (Senior Consultant, Microsoft)</STRONG></P> <P>Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: Internal Audit & Controls, Audit Data & Analytics. Key signal: governance and risk.",
+              "applicationAngles": [
+                "Map Internal Audit & Controls use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Advisory",
+              "score": 4,
+              "serviceLines": [
+                "Risk Advisory",
+                "Performance Improvement"
+              ],
+              "whyItMatters": "Useful for advisory teams because it can improve risk, deals, and performance-transformation outcomes (risk, transformation, operations). Service lines: Risk Advisory, Performance Improvement.",
+              "detailedWriteUp": "<P><STRONG>Co-author with Arunas Baubinas (Senior Consultant, Microsoft)</STRONG></P> <P>Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric… For Advisory teams, this can influence risk posture, transformation sequencing, and value-realization choices in client programs. Primary fit: Risk Advisory, Performance Improvement. Key signal: risk and transformation.",
+              "applicationAngles": [
+                "Position Risk Advisory in transformation roadmaps tied to executive KPIs.",
+                "Use this update in value-creation discussions for risk and performance outcomes.",
+                "Create a near-term pilot and define success metrics before scale-out."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Advisory weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Tax",
+              "score": 2,
+              "serviceLines": [
+                "Tax Technology Transformation",
+                "Transfer Pricing & Cross-border"
+              ],
+              "whyItMatters": "Useful for tax teams because it impacts compliance, provision quality, or tax technology workflows (governance, risk). Service lines: Tax Technology Transformation, Transfer Pricing & Cross-border.",
+              "detailedWriteUp": "<P><STRONG>Co-author with Arunas Baubinas (Senior Consultant, Microsoft)</STRONG></P> <P>Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric… For Tax teams, this announcement can be translated into better compliance execution, stronger evidence continuity, and more scalable tax-technology operating models. Primary fit: Tax Technology Transformation, Transfer Pricing & Cross-border. Key signal: governance and risk.",
+              "applicationAngles": [
+                "Map Tax Technology Transformation opportunities where workflow automation or control evidence is still manual.",
+                "Use this as a trigger to refine your tax-data governance and close-calendar playbook.",
+                "Package a pilot use case with measurable cycle-time and quality outcomes."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Tax weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "[In preview] Public Preview: One click upgrade to Hyperscale",
+          "link": "https://azure.microsoft.com/updates?id=583246",
+          "source": "Azure Updates",
+          "publishedDate": "2026-12-28",
+          "summary": "The new upgrade to Azure SQL Database Hyperscale experience in SQL Server Management Studio (SSMS) provides an integrated, end-to-end path to modernize SQL Server databases to Azure. Directly from SSMS, you can assess your databases for Hyperscale readine",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (azure). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "The new upgrade to Azure SQL Database Hyperscale experience in SQL Server Management Studio (SSMS) provides an integrated, end-to-end path to modernize SQL Server databases to Azure. Directly from SSMS, you can assess your databases for Hyperscale readine For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: azure.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        },
+        {
+          "title": "[Launched] Generally Available: IPv6 support for Application Gateway WAF",
+          "link": "https://azure.microsoft.com/updates?id=573861",
+          "source": "Azure Updates",
+          "publishedDate": "2026-10-05",
+          "summary": "Pv6 support for Azure Application Gateway Web Application Firewall (WAF) is now generally available. WAF inspects and enforces policy on IPv6 traffic in dual-stack Application Gateway v2 deployments, so you can adopt IPv6 with the same protection you use",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 3,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (deployment, azure, ai). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "Pv6 support for Azure Application Gateway Web Application Firewall (WAF) is now generally available. WAF inspects and enforces policy on IPv6 traffic in dual-stack Application Gateway v2 deployments, so you can adopt IPv6 with the same protection you use For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: deployment and azure.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Audit",
+              "score": 1,
+              "serviceLines": [
+                "Internal Audit & Controls"
+              ],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (policy). Service lines: Internal Audit & Controls.",
+              "detailedWriteUp": "Pv6 support for Azure Application Gateway Web Application Firewall (WAF) is now generally available. WAF inspects and enforces policy on IPv6 traffic in dual-stack Application Gateway v2 deployments, so you can adopt IPv6 with the same protection you use For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: Internal Audit & Controls. Key signal: policy.",
+              "applicationAngles": [
+                "Map Internal Audit & Controls use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-27",
       "scannedAtUtc": "2026-12-27T17:27:39.386Z",
