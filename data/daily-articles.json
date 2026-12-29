@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-29T18:10:45.524Z",
+  "generatedAt": "2026-12-29T18:58:29.906Z",
   "failedSources": [],
   "dates": [
     {
       "date": "2026-12-29",
-      "scannedAtUtc": "2026-12-29T18:10:45.523Z",
+      "scannedAtUtc": "2026-12-29T18:58:29.906Z",
       "articles": [
         {
           "title": "[Launched] Generally Available: IPv6 support for Application Gateway WAF",
