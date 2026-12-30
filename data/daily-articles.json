@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T17:51:42.349Z",
+  "generatedAt": "2026-12-30T20:04:05.679Z",
   "failedSources": [],
   "dates": [
     {
       "date": "2026-12-30",
-      "scannedAtUtc": "2026-12-30T17:51:42.349Z",
+      "scannedAtUtc": "2026-12-30T20:04:05.679Z",
       "articles": [
         {
           "title": "Customize Power Pages with Client API: Generally Available",
