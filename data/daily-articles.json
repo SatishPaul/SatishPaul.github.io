@@ -1,7 +1,42 @@
 {
-  "generatedAt": "2026-12-29T18:58:29.906Z",
+  "generatedAt": "2026-12-30T17:51:42.349Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-30",
+      "scannedAtUtc": "2026-12-30T17:51:42.349Z",
+      "articles": [
+        {
+          "title": "Customize Power Pages with Client API: Generally Available",
+          "link": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/customize-power-pages-with-client-api-generally-available/",
+          "source": "Power Platform Blog",
+          "publishedDate": "2026-12-30",
+          "summary": "The Power Pages client API is generally available, giving your scripts a supported way to work with a page without depending on its HTML structure. If you’ve written custom JavaScript code for a Power Pages site, you’ve probably used selectors that find a field by its position in the markup. The post Customize Power…",
+          "industries": [
+            {
+              "name": "IT Consulting",
+              "score": 4,
+              "serviceLines": [
+                "Cloud & Platform Engineering",
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai, power platform, platform). Service lines: Cloud & Platform Engineering, Data & AI Transformation.",
+              "detailedWriteUp": "The Power Pages client API is generally available, giving your scripts a supported way to work with a page without depending on its HTML structure. If you’ve written custom JavaScript code for a Power Pages site, you’ve probably used selectors that find a field by its position in the markup. The post Customize Power… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Cloud & Platform Engineering, Data & AI Transformation. Key signal: ai and power platform.",
+              "applicationAngles": [
+                "Apply Cloud & Platform Engineering to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "scannedAtUtc": "2026-12-29T18:58:29.906Z",
