@@ -1,7 +1,58 @@
 {
-  "generatedAt": "2026-12-30T20:04:05.679Z",
+  "generatedAt": "2026-12-31T17:59:12.145Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2026-12-31",
+      "scannedAtUtc": "2026-12-31T17:59:12.145Z",
+      "articles": [
+        {
+          "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-30",
+          "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses…",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 2,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security, defender).",
+              "detailedWriteUp": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses… For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security and defender.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses… For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "scannedAtUtc": "2026-12-30T20:04:05.679Z",
