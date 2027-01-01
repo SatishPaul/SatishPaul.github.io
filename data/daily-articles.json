@@ -1,7 +1,77 @@
 {
-  "generatedAt": "2026-12-31T18:54:52.535Z",
+  "generatedAt": "2027-01-01T18:22:24.372Z",
   "failedSources": [],
   "dates": [
+    {
+      "date": "2027-01-01",
+      "scannedAtUtc": "2027-01-01T18:22:24.372Z",
+      "articles": [
+        {
+          "title": "Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash",
+          "link": "https://www.microsoft.com/en-us/security/blog/2026/12/31/changing-the-economics-of-agentic-cybersecurity-with-mai-cyber-2-flash/",
+          "source": "Microsoft Security Blog",
+          "publishedDate": "2026-12-31",
+          "summary": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog .",
+          "industries": [
+            {
+              "name": "Audit",
+              "score": 2,
+              "serviceLines": [],
+              "whyItMatters": "Useful for audit teams because it strengthens controls, evidence quality, and assurance readiness (security, defender).",
+              "detailedWriteUp": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog . For Audit teams, this improves how controls are monitored, how evidence is gathered, and how assurance quality can be sustained across engagements. Primary fit: core service delivery workstreams. Key signal: security and defender.",
+              "applicationAngles": [
+                "Map Audit use cases to strengthen control testing and evidence traceability.",
+                "Prioritize engagements with recurring documentation bottlenecks.",
+                "Design an assurance-ready operating cadence with explicit quality checkpoints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Audit weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "Advisory",
+              "score": 1,
+              "serviceLines": [
+                "Performance Improvement"
+              ],
+              "whyItMatters": "Useful for advisory teams because it can improve risk, deals, and performance-transformation outcomes (cost). Service lines: Performance Improvement.",
+              "detailedWriteUp": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog . For Advisory teams, this can influence risk posture, transformation sequencing, and value-realization choices in client programs. Primary fit: Performance Improvement. Key signal: cost.",
+              "applicationAngles": [
+                "Position Performance Improvement in transformation roadmaps tied to executive KPIs.",
+                "Use this update in value-creation discussions for risk and performance outcomes.",
+                "Create a near-term pilot and define success metrics before scale-out."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your Advisory weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            },
+            {
+              "name": "IT Consulting",
+              "score": 1,
+              "serviceLines": [
+                "Data & AI Transformation"
+              ],
+              "whyItMatters": "Useful for IT consulting because it can accelerate cloud, data/AI, and managed service transformations (ai). Service lines: Data & AI Transformation.",
+              "detailedWriteUp": "AI is lowering attack costs. Learn how MAI Cyber 2 Flash in MDASH helps defenders identify vulnerabilities, expand pen testing, and optimize model costs. The post Changing the economics of agentic cybersecurity with MAI Cyber 2 Flash appeared first on Microsoft Security Blog . For IT Consulting teams, this announcement informs architecture, implementation priorities, and managed-service modernization decisions. Primary fit: Data & AI Transformation. Key signal: ai.",
+              "applicationAngles": [
+                "Apply Data & AI Transformation to cloud, data, and AI delivery accelerators for current clients.",
+                "Prioritize architecture and operating-model changes with clear ROI hypotheses.",
+                "Embed this capability in managed-service offers and modernization sprints."
+              ],
+              "recommendedActions": [
+                "Add this announcement to your IT Consulting weekly client update narrative.",
+                "Identify one active engagement where this capability can be piloted immediately.",
+                "Prepare a client conversation starter focused on measurable business outcomes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "scannedAtUtc": "2026-12-31T18:54:52.535Z",
